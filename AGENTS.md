@@ -61,6 +61,7 @@ Read these before changing architecture or scope:
   - `.agents/skills/pr/SKILL.md` (+ `CREDITS.md`) — concise PR template (Summary visual, Before/After Evidence, Merge Danger).
 - **Precedence:** `AGENTS.md` rules always override installed skills — including `Branch → PR → Squash Merge`, `Closes #<issue>`, `docs/05-engineering-log.md` updates, `npx vercel` read-only checks, zero-secrets hygiene, quota-safe Playwright, and locked `docs/03-spec.md` seams.
 - **Discovery skills excluded:** `wayfinder`, `to-spec`, `to-tickets`, and `setup-matt-pocock-skills` are intentionally NOT installed and remain reserved for genuinely new or ambiguous features — never re-run planning discovery on already-locked `P0` tickets `T3`–`T9`.
+- Planning/architecture sessions (Carbon/Opus) stay read-only; execution runs in a fresh session on a lighter model; never spawn subagents without explicit user approval.
 
 ## Ticket Done Gate
 Before committing any ticket:
