@@ -58,10 +58,10 @@ function findDuplicateOf(
 function LockedScorecardSummary({ scorecard }: { scorecard: Scorecard }) {
   const { setActiveStep } = useProoflineStore();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-evidence-border bg-evidence/60 px-4 py-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-          <Lock className="mr-1 size-3" />
+        <Badge className="border border-evidence-border bg-evidence text-evidence-ink">
+          <Lock className="mr-1 size-3 text-evidence-solid" />
           Locked Scorecard
         </Badge>
         <span className="font-semibold text-foreground">
@@ -72,12 +72,16 @@ function LockedScorecardSummary({ scorecard }: { scorecard: Scorecard }) {
           const crit = scorecard.criteria.find((c) => c.id === cid);
           if (!crit) return null;
           return (
-            <Badge key={cid} variant="outline" className="text-[11px]">
+            <Badge
+              key={cid}
+              variant="outline"
+              className="border-border bg-card text-[11px]"
+            >
               {crit.name} ({crit.weight})
             </Badge>
           );
         })}
-        <span className="font-mono text-[11px] text-muted-foreground">
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
           sha256:{scorecard.hash.slice(0, 12)}
         </span>
       </div>
@@ -98,10 +102,10 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
   return (
     <div className="flex flex-col gap-5">
       <LockedScorecardSummary scorecard={scorecard} />
-      <Card>
+      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <FileText className="size-4 text-muted-foreground" />
+            <FileText className="size-4 text-primary" />
             <CardTitle className="text-lg">
               Posting Studio — Unlocked from Locked Scorecard
             </CardTitle>
@@ -115,23 +119,30 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border p-3.5">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Locked Priorities
               </div>
-              <ul className="mt-2 space-y-1.5 text-sm">
+              <ul className="mt-2.5 space-y-1.5 text-sm">
                 {scorecard.criteria.map((c) => (
                   <li
                     key={c.id}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span>
+                    <span className="min-w-0">
                       <span className="font-mono text-xs text-muted-foreground">
                         {c.id}
                       </span>{' '}
                       {c.name}
                     </span>
-                    <Badge variant={c.dealbreaker ? 'destructive' : 'outline'}>
+                    <Badge
+                      variant="outline"
+                      className={
+                        c.dealbreaker
+                          ? 'border-gate-border bg-gate font-mono tabular-nums text-gate-ink'
+                          : 'border-border bg-card font-mono tabular-nums text-foreground'
+                      }
+                    >
                       {c.dealbreaker
                         ? c.weight === 0
                           ? `Gate ≥${c.gateMin}`
@@ -143,15 +154,15 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
               </ul>
             </div>
 
-            <div className="rounded-lg border p-3.5">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Role Impact Workflows
               </div>
-              <ul className="mt-2 space-y-2 text-sm">
+              <ul className="mt-2.5 space-y-2 text-sm">
                 {scorecard.impactNodes.map((n) => (
                   <li key={n.id}>
-                    <div className="font-medium">{n.label}</div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="font-medium text-foreground">{n.label}</div>
+                    <div className="text-xs leading-relaxed text-muted-foreground">
                       {n.workflow}
                     </div>
                   </li>
@@ -160,9 +171,11 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
             </div>
           </div>
 
-          <Alert>
-            <AlertTitle>Ready for Ticket 6 (Posting Studio)</AlertTitle>
-            <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+          <Alert className="border-trace-border bg-trace text-trace-ink">
+            <AlertTitle className="text-trace-ink">
+              Ready for Ticket 6 (Posting Studio)
+            </AlertTitle>
+            <AlertDescription className="flex flex-wrap items-center justify-between gap-3 text-trace-ink/90">
               <span>
                 The Posting Studio generator, inclusive lint panel, and
                 Pool Diagnostics rewrite loop wire directly onto this locked
@@ -263,18 +276,20 @@ export function ScreenUnlockedView({ scorecard }: { scorecard: Scorecard }) {
     <div className="flex flex-col gap-5">
       <LockedScorecardSummary scorecard={scorecard} />
 
-      <Alert>
-        <AlertTitle>Privacy Notice (Google AI Studio)</AlertTitle>
-        <AlertDescription>
+      <Alert className="border-border bg-surface-subtle">
+        <AlertTitle className="text-xs font-semibold text-foreground">
+          Privacy Notice (Google AI Studio)
+        </AlertTitle>
+        <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
           Live AI scoring uses Google AI Studio. Do not upload real personal
           resumes—use the built-in fictional fixtures or synthetic resumes only.
         </AlertDescription>
       </Alert>
 
-      <Card>
+      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Upload className="size-4 text-muted-foreground" />
+            <Upload className="size-4 text-primary" />
             <CardTitle className="text-lg">
               Screen Resumes (Guarded Parse Active · Batch Scoring in T3)
             </CardTitle>
@@ -298,7 +313,7 @@ export function ScreenUnlockedView({ scorecard }: { scorecard: Scorecard }) {
                 }
                 event.target.value = '';
               }}
-              className="text-sm file:mr-3 file:rounded-md file:border file:border-input file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-medium"
+              className="max-w-full min-w-0 text-sm file:mr-3 file:rounded-md file:border file:border-input file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-medium"
             />
           </div>
 
@@ -317,14 +332,16 @@ export function ScreenUnlockedView({ scorecard }: { scorecard: Scorecard }) {
           </div>
 
           {parseError && (
-            <Alert variant="destructive">
-              <AlertTitle>Parse error</AlertTitle>
-              <AlertDescription>{parseError}</AlertDescription>
+            <Alert className="border-gate-border bg-gate text-gate-ink">
+              <AlertTitle className="text-gate-ink">Parse error</AlertTitle>
+              <AlertDescription className="text-gate-ink/90">
+                {parseError}
+              </AlertDescription>
             </Alert>
           )}
 
           {records.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t pt-3">
+            <div className="flex flex-wrap gap-2 border-t border-border pt-3">
               {records.map((rec) => (
                 <Button
                   key={rec.id}
@@ -340,34 +357,42 @@ export function ScreenUnlockedView({ scorecard }: { scorecard: Scorecard }) {
           )}
 
           {activeRecord && (
-            <div className="flex flex-col gap-3 rounded-lg border bg-muted/20 p-4">
+            <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface-subtle p-4">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-semibold text-foreground">
                   {activeRecord.label}
                 </span>
-                <Badge variant="outline">{activeRecord.result.kind}</Badge>
+                <Badge variant="outline" className="bg-card font-mono text-[11px]">
+                  {activeRecord.result.kind}
+                </Badge>
                 <Badge
-                  variant={
+                  variant="outline"
+                  className={
                     activeRecord.result.quality.level === 'fail'
-                      ? 'destructive'
+                      ? 'border-gate-border bg-gate text-gate-ink'
                       : activeRecord.result.quality.level === 'warn'
-                        ? 'secondary'
-                        : 'default'
+                        ? 'border-conflict-border bg-conflict text-conflict-ink'
+                        : 'border-evidence-border bg-evidence text-evidence-ink'
                   }
                 >
                   quality: {activeRecord.result.quality.level}
                 </Badge>
-                <Badge variant="outline">{activeRecord.latencyMs} ms</Badge>
+                <Badge variant="outline" className="bg-card font-mono text-[11px] tabular-nums">
+                  {activeRecord.latencyMs} ms
+                </Badge>
                 {activeRecord.duplicateOf && (
-                  <Badge variant="secondary">
+                  <Badge
+                    variant="outline"
+                    className="border-duplicate-border bg-duplicate text-duplicate-ink"
+                  >
                     ⧉ Duplicate of {activeRecord.duplicateOf}
                   </Badge>
                 )}
               </div>
 
               {activeRecord.result.quality.level === 'fail' ? (
-                <div className="flex flex-col gap-2 rounded-md border border-destructive/40 bg-background p-3">
-                  <p className="text-sm font-medium text-destructive">
+                <div className="flex flex-col gap-2 rounded-md border border-gate-border bg-card p-3">
+                  <p className="text-sm font-medium text-gate-ink">
                     We couldn&apos;t read this file reliably. Paste the resume
                     text below to continue.
                   </p>
@@ -388,7 +413,7 @@ export function ScreenUnlockedView({ scorecard }: { scorecard: Scorecard }) {
                   </div>
                 </div>
               ) : (
-                <pre className="max-h-60 overflow-auto whitespace-pre-wrap rounded-md border bg-background p-3 text-xs leading-relaxed">
+                <pre className="max-h-60 overflow-auto whitespace-pre-wrap rounded-md border border-border bg-card p-3 font-mono text-xs leading-relaxed text-foreground">
                   {activeRecord.result.text}
                 </pre>
               )}
