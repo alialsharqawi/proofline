@@ -1,9 +1,5 @@
-import { T1Workbench } from '@/components/t1-workbench';
+import { AppShell } from '@/components/app-shell';
 
 export default function HomePage() {
-  return (
-    <main className="min-h-screen">
-      <T1Workbench />
-    </main>
-  );
+  return <AppShell />;
 }
