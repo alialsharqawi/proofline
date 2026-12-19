@@ -31,10 +31,16 @@ export type StructuredCallParams<TSchema extends z.ZodType> = {
    * model reasoning on `LLM_STRONG_MODEL`. Set true only for lightweight tasks.
    */
   useMinimalThinking?: boolean;
-  /** Primary timeout in ms (default 35s for strong w/ fallback, 45s for fast). */
+  /** Primary timeout in ms (default 32s for strong w/ fallback, 42s for fast). */
   timeoutMs?: number;
-  /** Fallback timeout in ms when strong falls back to fast (default 20s). */
+  /** Fallback timeout in ms when strong falls back to fast (default 18s). */
   fallbackTimeoutMs?: number;
+  /** Shared wall-clock deadline (performance.now() timestamp) across multi-pass routes. */
+  deadlineAtMs?: number;
+  /** Default route wall-clock cap when deadlineAtMs is omitted (default 52s < Vercel 60s). */
+  maxWallTimeMs?: number;
+  /** Explicit SDK maxRetries override for the primary attempt. */
+  maxRetries?: number;
   /** Dependency-injection hooks for unit testing. */
   env?: AppEnv;
   modelsOverride?: ResolvedModels;
@@ -56,6 +62,7 @@ export type StructuredCallFailure = {
   message: string;
   status: number;
   retryable: boolean;
+  retryAfterSeconds?: number;
 };
 
 export type StructuredCallResult<T> =
@@ -69,7 +76,29 @@ type ClassifiedLlmError = {
   transientForFallback: boolean;
   reason: string;
   message: string;
+  retryAfterSeconds?: number;
 };
+
+const DEFAULT_MAX_WALL_TIME_MS = 52_000;
+const MIN_ATTEMPT_BUDGET_MS = 1_500;
+
+function parseRetryAfterHeader(
+  headers: Record<string, string> | undefined,
+): number | undefined {
+  if (!headers) return undefined;
+  const raw =
+    headers['retry-after'] ??
+    headers['Retry-After'] ??
+    Object.entries(headers).find(
+      ([k]) => k.toLowerCase() === 'retry-after',
+    )?.[1];
+  if (!raw) return undefined;
+  const seconds = Number.parseInt(raw.trim(), 10);
+  if (Number.isFinite(seconds) && seconds > 0) {
+    return Math.min(120, Math.max(1, seconds));
+  }
+  return undefined;
+}
 
 function unwrapError(err: unknown): unknown {
   if (RetryError.isInstance(err) && err.lastError !== undefined) {
@@ -138,6 +167,7 @@ export function classifyLlmError(rawErr: unknown): ClassifiedLlmError {
       };
     }
     if (status === 429) {
+      const retryAfterSeconds = parseRetryAfterHeader(err.responseHeaders);
       return {
         code: 'rate_limited',
         status: 429,
@@ -145,6 +175,7 @@ export function classifyLlmError(rawErr: unknown): ClassifiedLlmError {
         transientForFallback: true,
         reason: 'http_429_rate_limit',
         message: 'Google AI Studio rate or quota limit reached (HTTP 429). Please wait and retry.',
+        ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
       };
     }
     if (status === 401 || status === 403) {
@@ -196,6 +227,13 @@ function estimateCostUsd(
   return null;
 }
 
+class WallClockExhaustedError extends Error {
+  constructor() {
+    super('Route wall-clock deadline exhausted.');
+    this.name = 'TimeoutError';
+  }
+}
+
 async function runSingleTierAttempt<TSchema extends z.ZodType>(params: {
   model: ResolvedModels['fast'];
   modelId: string;
@@ -205,6 +243,8 @@ async function runSingleTierAttempt<TSchema extends z.ZodType>(params: {
   prompt: string;
   useMinimalThinking: boolean;
   timeoutMs: number;
+  deadlineAtMs: number;
+  maxRetries: number;
   generateTextFn: typeof generateText;
 }): Promise<{
   output: z.infer<TSchema>;
@@ -215,7 +255,13 @@ async function runSingleTierAttempt<TSchema extends z.ZodType>(params: {
     ? getMinimalThinkingProviderOptions(params.modelId)
     : undefined;
 
-  const callOnce = async (promptText: string) => {
+  const callOnce = async (promptText: string, retries: number) => {
+    const remainingMs = Math.floor(params.deadlineAtMs - performance.now());
+    if (remainingMs < MIN_ATTEMPT_BUDGET_MS) {
+      throw new WallClockExhaustedError();
+    }
+    const effectiveTimeoutMs = Math.min(params.timeoutMs, remainingMs);
+
     const result = await params.generateTextFn({
       model: params.model,
       instructions: params.instructions,
@@ -225,9 +271,9 @@ async function runSingleTierAttempt<TSchema extends z.ZodType>(params: {
         name: params.schemaName,
       }),
       temperature: 0,
-      maxRetries: 1,
+      maxRetries: retries,
       ...(providerOptions ? { providerOptions } : {}),
-      abortSignal: AbortSignal.timeout(params.timeoutMs),
+      abortSignal: AbortSignal.timeout(effectiveTimeoutMs),
     });
 
     if (!result.output) {
@@ -252,13 +298,21 @@ async function runSingleTierAttempt<TSchema extends z.ZodType>(params: {
     };
   };
 
-  // Per spec §1: NoObjectGeneratedError triggers one retry before returning schema_invalid.
+  // Per spec §1: NoObjectGeneratedError triggers one retry before returning schema_invalid,
+  // bounded strictly by the shared route deadline.
   try {
-    return await callOnce(params.prompt);
+    return await callOnce(params.prompt, params.maxRetries);
   } catch (err) {
     if (NoObjectGeneratedError.isInstance(unwrapError(err))) {
+      const remainingForSchemaRetry = Math.floor(
+        params.deadlineAtMs - performance.now(),
+      );
+      if (remainingForSchemaRetry < MIN_ATTEMPT_BUDGET_MS) {
+        throw err;
+      }
       return await callOnce(
         `${params.prompt}\n\nIMPORTANT: Return valid JSON matching every required key in the schema.`,
+        0,
       );
     }
     throw err;
@@ -309,6 +363,21 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
   }
 
   const startedAt = performance.now();
+  const deadlineAtMs =
+    params.deadlineAtMs ??
+    startedAt + (params.maxWallTimeMs ?? DEFAULT_MAX_WALL_TIME_MS);
+
+  if (Math.floor(deadlineAtMs - startedAt) < MIN_ATTEMPT_BUDGET_MS) {
+    return {
+      ok: false,
+      code: 'upstream_timeout',
+      message:
+        'The AI model timed out while generating a response. Please retry.',
+      status: 504,
+      retryable: true,
+    };
+  }
+
   const primaryModel = params.tier === 'strong' ? models.strong : models.fast;
   const primaryModelId =
     params.tier === 'strong' ? models.strongModelId : models.fastModelId;
@@ -316,8 +385,10 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
     params.tier === 'strong' && models.fastModelId !== models.strongModelId;
 
   const primaryTimeoutMs =
-    params.timeoutMs ?? (canFallback ? 35_000 : 45_000);
-  const fallbackTimeoutMs = params.fallbackTimeoutMs ?? 20_000;
+    params.timeoutMs ?? (canFallback ? 32_000 : 42_000);
+  const fallbackTimeoutMs = params.fallbackTimeoutMs ?? 18_000;
+  // Fail fast on primary `strong` when fallback to `fast` is enabled so 503/429 does not burn an SDK retry loop.
+  const primaryMaxRetries = params.maxRetries ?? (canFallback ? 0 : 1);
 
   try {
     const attempt = await runSingleTierAttempt({
@@ -329,6 +400,8 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
       prompt: params.prompt,
       useMinimalThinking,
       timeoutMs: primaryTimeoutMs,
+      deadlineAtMs,
+      maxRetries: primaryMaxRetries,
       generateTextFn,
     });
 
@@ -369,6 +442,20 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
         message: classified.message,
         status: classified.status,
         retryable: classified.retryable,
+        ...(classified.retryAfterSeconds !== undefined
+          ? { retryAfterSeconds: classified.retryAfterSeconds }
+          : {}),
+      };
+    }
+
+    if (Math.floor(deadlineAtMs - performance.now()) < MIN_ATTEMPT_BUDGET_MS) {
+      return {
+        ok: false,
+        code: 'upstream_timeout',
+        message:
+          'The AI model timed out while generating a response. Please retry.',
+        status: 504,
+        retryable: true,
       };
     }
 
@@ -407,6 +494,8 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
         prompt: params.prompt,
         useMinimalThinking,
         timeoutMs: fallbackTimeoutMs,
+        deadlineAtMs,
+        maxRetries: 1,
         generateTextFn,
       });
 
@@ -448,6 +537,9 @@ export async function generateStructuredObject<TSchema extends z.ZodType>(
         message: fallbackClassified.message,
         status: fallbackClassified.status,
         retryable: fallbackClassified.retryable,
+        ...(fallbackClassified.retryAfterSeconds !== undefined
+          ? { retryAfterSeconds: fallbackClassified.retryAfterSeconds }
+          : {}),
       };
     }
   }

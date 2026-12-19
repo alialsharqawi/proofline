@@ -1,0 +1,20 @@
+PRIYA SUBRAMANIAN
+Senior Full-Stack Engineer | Remote (UTC+1, 5h daily overlap with US Eastern)
+Email: priya.subramanian@example.com | Phone: +1 (646) 555-0194
+GitHub Profile: https://github.com/lanternfield-priya
+
+SUMMARY
+Full-stack engineer with 6.5 years shipping TypeScript, Next.js, and API integration systems in small distributed SaaS teams, with 2 years shipping production LLM document extraction and triage tools.
+
+EXPERIENCE
+Senior Full-Stack Engineer — Veloce Intake Systems (Remote, 12-person team) | 2022-09 to present
+- Architected and shipped a structured LLM intake summarization and triage workflow in TypeScript and Next.js processing 28,000 financial-services form submissions per month.
+- Built bi-directional webhook integrations connecting custom Node.js APIs with Pipedrive, HubSpot, and Slack notifications with exponential backoff and idempotency keys.
+- Owned feature delivery end-to-end from customer discovery calls to production telemetry and SQL funnel queries.
+
+Full-Stack Software Engineer — MetricGrid (Remote) | 2019-06 to 2022-08
+- Built React, TypeScript, and PostgreSQL analytics portals tracking customer acquisition cohorts for 320 B2B subscribers.
+- Maintained REST webhook consumers and scheduled Node.js ETL jobs with 99.5% uptime.
+
+SKILLS
+TypeScript, Next.js, Node.js, PostgreSQL, SQL, Webhook Integrations, Structured LLM Outputs, GitHub Actions.

@@ -1,0 +1,20 @@
+MARCUS VANCE
+AI Architect & Full-Stack Visionary | Remote (US Eastern)
+Email: marcus.vance@example.com | Phone: +1 (512) 555-0163
+GitHub: https://github.com/lanternfield-demo/ai-automation-fork
+
+SUMMARY
+High-velocity AI builder passionate about next-generation autonomous agents, prompt ecosystems, and modern JavaScript web experiences.
+
+EXPERIENCE
+Lead AI Solutions Developer — Vance Digital Labs (Remote) | 2024-02 to present
+- Built AI automations and autonomous multi-agent lead pipelines showcased at https://github.com/lanternfield-demo/ai-automation-fork for modern growth workflows.
+- Worked with OpenAI and Gemini prompt templates and explored RAG prototypes for internal team brainstorming.
+- Built client marketing websites and landing pages using React, TypeScript, and Tailwind CSS for 6 local businesses.
+
+Frontend Developer — PixelPulse Creative (Austin, TX) | 2021-07 to 2024-01
+- Developed responsive React and Next.js marketing frontends and connected basic contact forms to email notifications.
+- Collaborated with designers to improve page load scores and UI component styling across agency microsites.
+
+SKILLS
+TypeScript, React, Next.js, Tailwind CSS, Prompt Engineering, AI Agents, Git.

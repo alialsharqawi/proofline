@@ -62,6 +62,7 @@ describe('generateStructuredObject', () => {
     expect(result.trace.outputTokens).toBe(45);
 
     // Default reasoning preserved: providerOptions should NOT be passed.
+    // Primary strong call uses maxRetries: 0 when fast fallback is available so 503/429 fails fast.
     const firstCallArg = generateTextFn.mock.calls[0][0] as Record<
       string,
       unknown
@@ -69,6 +70,71 @@ describe('generateStructuredObject', () => {
     expect(firstCallArg.providerOptions).toBeUndefined();
     expect(firstCallArg.instructions).toBe('Return structured output.');
     expect(firstCallArg.system).toBeUndefined();
+    expect(firstCallArg.maxRetries).toBe(0);
+  });
+
+  it('enforces shared deadlineAtMs budget and returns clean upstream_timeout when wall-clock budget is exhausted', async () => {
+    const generateTextFn = vi.fn().mockResolvedValue({
+      output: { ok: true, note: 'too-late' },
+      usage: { inputTokens: 10, outputTokens: 5 },
+      response: {},
+      finishReason: 'stop',
+    });
+
+    const alreadyExpiredDeadline = performance.now() + 200; // < 1500ms minimum attempt budget
+
+    const result = await generateStructuredObject({
+      tier: 'fast',
+      stage: 'entail',
+      schema: DemoSchema,
+      schemaName: 'demo_entail',
+      instructions: 'Check entailment.',
+      prompt: 'Claim prompt.',
+      promptVersion: 'entail-v1',
+      deadlineAtMs: alreadyExpiredDeadline,
+      modelsOverride: mockModels,
+      generateTextFn: generateTextFn as unknown as typeof import('ai').generateText,
+      skipDailyBudget: true,
+    });
+
+    expect(generateTextFn).not.toHaveBeenCalled();
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe('upstream_timeout');
+    expect(result.status).toBe(504);
+    expect(result.retryable).toBe(true);
+  });
+
+  it('extracts retryAfterSeconds from 429 response headers when fast tier hits rate limit', async () => {
+    const rateLimitErr = new APICallError({
+      message: 'HTTP 429 Too Many Requests',
+      url: 'https://generativelanguage.googleapis.com/v1beta/models',
+      requestBodyValues: {},
+      statusCode: 429,
+      responseHeaders: { 'retry-after': '7' },
+      isRetryable: true,
+    });
+
+    const generateTextFn = vi.fn().mockRejectedValue(rateLimitErr);
+
+    const result = await generateStructuredObject({
+      tier: 'fast',
+      stage: 'score',
+      schema: DemoSchema,
+      schemaName: 'demo_score',
+      instructions: 'Score resume.',
+      prompt: 'Resume prompt.',
+      promptVersion: 'score-v1',
+      modelsOverride: mockModels,
+      generateTextFn: generateTextFn as unknown as typeof import('ai').generateText,
+      skipDailyBudget: true,
+    });
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe('rate_limited');
+    expect(result.status).toBe(429);
+    expect(result.retryAfterSeconds).toBe(7);
   });
 
   it('falls back single-step from strong to fast on transient 503 (including RetryError) and records modelUsed + fallbackReason', async () => {

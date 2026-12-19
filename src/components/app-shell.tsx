@@ -9,10 +9,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  LockedScorecardSummary,
   PostingUnlockedView,
-  ScreenUnlockedView,
 } from '@/components/locked-step-views';
 import { RoleIntakeFlow } from '@/components/role-intake-flow';
+import { RankedCandidatesCard } from '@/components/screen/ranked-candidates-card';
+import { ScreenBatchView } from '@/components/screen/screen-batch-view';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -39,6 +41,7 @@ export function AppShell() {
   const {
     activeStep,
     scorecard,
+    candidates,
     scoredCount,
     persistWarning,
     hasHydrated,
@@ -126,7 +129,9 @@ export function AppShell() {
             {STEPPER_ITEMS.map((item, idx) => {
               const enabled = isStepEnabled(item.id);
               const isActive = displayedStep === item.id;
-              const isCompleted = item.id === 'role' && isLocked;
+              const isCompleted =
+                (item.id === 'role' && isLocked) ||
+                (item.id === 'screen' && scoredCount >= 1);
 
               return (
                 <div key={item.id} className="flex items-center">
@@ -304,8 +309,20 @@ export function AppShell() {
         )}
 
         {displayedStep === 'screen' && scorecard && isLocked && (
-          <ScreenUnlockedView scorecard={scorecard} />
+          <ScreenBatchView scorecard={scorecard} health={health} />
         )}
+
+        {(displayedStep === 'review' || displayedStep === 'brief') &&
+          scorecard &&
+          scoredCount >= 1 && (
+            <div className="flex flex-col gap-5">
+              <LockedScorecardSummary scorecard={scorecard} />
+              <RankedCandidatesCard
+                scorecard={scorecard}
+                candidates={candidates}
+              />
+            </div>
+          )}
       </main>
 
       <footer className="mt-8 border-t border-border bg-card/60 py-5">

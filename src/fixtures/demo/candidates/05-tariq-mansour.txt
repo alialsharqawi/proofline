@@ -1,0 +1,17 @@
+TARIQ MANSOUR
+Full-Stack & Integrations Engineer | Remote (Halifax, Canada — US Eastern overlap)
+Email: tariq.mansour@example.com | Phone: +1 (902) 555-0177
+
+PROFILE
+Pragmatic backend-leaning TypeScript engineer (5 years). Keeps CVs brief; happy to walk through recent production systems live.
+
+EXPERIENCE
+Senior Software Engineer — Clearpath Systems (Remote, 9-person team) | 2022-11 to present
+- Built fault-tolerant HubSpot and Salesforce webhook ingestion workers in TypeScript and Next.js processing 65,000 events/month with PostgreSQL outbox queues and zero dropped payloads over 18 months.
+- Owned internal routing services and AI triage tooling end-to-end from spec to production deploys.
+
+Software Engineer — EastCoast Web Works (Remote) | 2020-05 to 2022-10
+- Built Node.js REST APIs, React admin consoles, and Stripe webhook integrations for SMB accounts.
+
+STACK
+TypeScript, Next.js, Node.js, PostgreSQL, Webhooks, Git.
