@@ -62,7 +62,7 @@ export function LockedScorecardSummary({
             <Badge
               key={cid}
               variant="outline"
-              className="border-border bg-card text-[11px]"
+              className="border-border bg-card text-[12.5px]"
             >
               <span>{crit.name}</span>
               <span className="ml-1 font-mono tabular-nums text-muted-foreground">
@@ -75,12 +75,12 @@ export function LockedScorecardSummary({
           <Badge
             variant="outline"
             title={summaryTitle}
-            className="border-evidence-border bg-card/80 font-mono text-[11px] tabular-nums text-evidence-ink"
+            className="border-evidence-border bg-card/80 font-mono text-[12.5px] tabular-nums text-evidence-ink"
           >
             {extraLabel}
           </Badge>
         )}
-        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+        <span className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
           sha256:{scorecard.hash.slice(0, 12)}
         </span>
       </div>
@@ -119,7 +119,7 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
         <CardContent className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+              <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Locked Priorities
               </div>
               <ul className="mt-2.5 space-y-1.5 text-sm">
@@ -154,7 +154,7 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
             </div>
 
             <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+              <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Role Impact Workflows
               </div>
               <ul className="mt-2.5 space-y-2 text-sm">

@@ -125,7 +125,7 @@ export function AppShell() {
               <div className="text-sm font-semibold leading-none tracking-tight text-foreground">
                 Proofline
               </div>
-              <div className="mt-1 text-[11px] text-muted-foreground">
+              <div className="mt-1 text-[12.5px] text-muted-foreground">
                 Evidence-backed hiring
               </div>
             </div>
@@ -163,7 +163,7 @@ export function AppShell() {
                     ) : !enabled ? (
                       <Lock className="size-3" />
                     ) : (
-                      <span className="font-mono text-[10px] tabular-nums opacity-75">
+                      <span className="font-mono text-xs tabular-nums opacity-75">
                         {idx + 1}
                       </span>
                     )}
@@ -188,8 +188,8 @@ export function AppShell() {
                 variant="outline"
                 className={
                   health.keyConfigured
-                    ? 'border-evidence-border bg-evidence text-[11px] font-medium text-evidence-ink'
-                    : 'border-duplicate-border bg-duplicate text-[11px] font-medium text-duplicate-ink'
+                    ? 'border-evidence-border bg-evidence text-[12.5px] font-medium text-evidence-ink'
+                    : 'border-duplicate-border bg-duplicate text-[12.5px] font-medium text-duplicate-ink'
                 }
               >
                 {health.keyConfigured ? 'Live AI Ready' : 'Offline Mode'}
@@ -221,7 +221,7 @@ export function AppShell() {
             <div className="space-y-5">
               <Badge
                 variant="outline"
-                className="w-fit border-border bg-card font-mono text-[11px] text-muted-foreground"
+                className="w-fit border-border bg-card font-mono text-[12.5px] text-muted-foreground"
               >
                 Proofline · Auditable Candidate Screening
               </Badge>
@@ -279,7 +279,7 @@ export function AppShell() {
             <div className="grid gap-3 sm:grid-cols-3">
               <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="py-5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
+                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Reality-Check
                   </div>
                   <p className="mt-2 text-[13px] leading-relaxed text-foreground">
@@ -290,7 +290,7 @@ export function AppShell() {
               </Card>
               <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="py-5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
+                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Anchored Rubric
                   </div>
                   <p className="mt-2 text-[13px] leading-relaxed text-foreground">
@@ -301,7 +301,7 @@ export function AppShell() {
               </Card>
               <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="py-5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
+                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Deterministic Math
                   </div>
                   <p className="mt-2 text-[13px] leading-relaxed text-foreground">

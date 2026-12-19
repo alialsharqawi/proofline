@@ -135,8 +135,8 @@ export function ProofLens({
       className="rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Eye className="size-4 text-primary" />
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Eye className="size-4 shrink-0 text-primary" />
           <h2 className="text-sm font-semibold tracking-tight text-foreground">
             Proof Lens
           </h2>
@@ -145,7 +145,7 @@ export function ProofLens({
           </span>
           <Badge
             variant="outline"
-            className="border-border bg-surface-subtle font-mono text-[11px] tabular-nums text-foreground"
+            className="max-w-full whitespace-normal border-border bg-surface-subtle text-left font-mono text-[12.5px] tabular-nums text-foreground"
           >
             {topCriterion.id} · {topCriterion.name} ({topWeight})
           </Badge>
@@ -195,7 +195,7 @@ export function ProofLens({
                   <span className="truncate text-xs font-semibold text-foreground">
                     {entry.record.scoreData!.llm.candidate.displayName}
                   </span>
-                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span className="shrink-0 font-mono text-[12.5px] tabular-nums text-muted-foreground">
                     #{entry.rank}
                   </span>
                 </div>

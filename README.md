@@ -27,6 +27,31 @@ Most resume screeners take a PDF and return a magic `Match 84%` with a two-line 
 
 ---
 
+## App Screens
+
+Captured directly from the pre-recorded `$0` **Lanternfield Growth** demo (`1440×900`, `2x` DPR, zero live LLM calls):
+
+| Landing | Review & Proof Lens |
+|---|---|
+| ![Landing screen](docs/assets/screens/01-landing.png) | ![Review and Proof Lens screen](docs/assets/screens/05-review.png) |
+
+### 1 Role — Intake Reality-Check & Locked Scorecard
+![Role Intake and Locked Scorecard](docs/assets/screens/02-role.png)
+
+### 2 Posting — Studio, Platform Picks, Lint & Rewrite Changelog
+![Posting Studio with Diagnose and Rewrite changelog](docs/assets/screens/03-posting.png)
+
+### 3 Screen — `$0` Guards, Paste Recovery & Ranked Shortlist
+![Batch Screen and Ranked Shortlist](docs/assets/screens/04-screen.png)
+
+### Eval Readout (Pre-Cached Offline Smoke Test)
+![Offline Eval readout](docs/assets/screens/06-eval.png)
+
+### 5 Brief — Stateless `/brief#d=` Shareable Hiring-Manager Brief
+![Shareable Hiring-Manager Brief](docs/assets/screens/07-brief.png)
+
+---
+
 ## Problem → Solution → Architecture
 
 - **Problem:** Messy JDs contradict hiring-manager expectations (`Austin` in-office vs. remote with `4h` ET overlap, `5+` yrs production LLM, vague buzzwords like *"rockstar"*). Meanwhile, single-pass LLM screeners rubber-stamp buzzwords, hallucinate scores, and leave hiring managers without defensible reasoning.

@@ -47,7 +47,7 @@ export function AgentTracePanel({
         <Badge
           variant="outline"
           data-testid="trace-cost-badge"
-          className="border-trace-border bg-trace font-mono text-[11px] tabular-nums text-trace-ink"
+          className="border-trace-border bg-trace font-mono text-[12.5px] tabular-nums text-trace-ink"
         >
           Cost: {summary.costLabel}
         </Badge>
@@ -56,7 +56,7 @@ export function AgentTracePanel({
       {/* KPI Summary Strip */}
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Quote Verified Rate
           </div>
           <div
@@ -71,7 +71,7 @@ export function AgentTracePanel({
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Entailment Rate
           </div>
           <div
@@ -86,7 +86,7 @@ export function AgentTracePanel({
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Recorded Latency
           </div>
           <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
@@ -94,7 +94,7 @@ export function AgentTracePanel({
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Tokens (In / Out)
           </div>
           <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
@@ -123,7 +123,7 @@ export function AgentTracePanel({
         <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
-              <tr className="border-b border-border text-[10px] uppercase tracking-[0.05em] text-muted-foreground">
+              <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">
                 <th className="px-3 py-2 font-semibold">Stage</th>
                 <th className="px-3 py-2 font-semibold">Model</th>
                 <th className="px-3 py-2 font-semibold">Cache</th>
@@ -143,16 +143,16 @@ export function AgentTracePanel({
                       : 'tokens only';
                 return (
                   <tr key={`${t.stage}-${idx}`} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2 font-mono text-[11px] font-medium text-primary">
+                    <td className="whitespace-nowrap px-3 py-2 font-mono text-[12.5px] font-medium text-primary">
                       {t.stage}
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-foreground">
+                    <td className="px-3 py-2 font-mono text-[12.5px] text-foreground">
                       {t.model ?? 'deterministic'}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2">
                       <Badge
                         variant="outline"
-                        className={`font-mono text-[10px] ${
+                        className={`font-mono text-xs ${
                           t.cache === 'fixture'
                             ? 'border-evidence-border bg-evidence text-evidence-ink'
                             : t.cache === 'hit'
@@ -163,18 +163,18 @@ export function AgentTracePanel({
                         {t.cache}
                       </Badge>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[11px] tabular-nums text-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-foreground">
                       {t.latencyMs} ms
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-muted-foreground">
                       {t.inputTokens !== null || t.outputTokens !== null
                         ? `${t.inputTokens ?? '—'} / ${t.outputTokens ?? '—'}`
                         : '—'}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[11px] tabular-nums text-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-foreground">
                       {rowCost}
                     </td>
-                    <td className="px-3 py-2 text-[11px] text-muted-foreground">
+                    <td className="px-3 py-2 text-[12.5px] text-muted-foreground">
                       <span className="font-mono">{t.promptVersion}</span>
                       {t.fallbackReason && (
                         <span className="mt-0.5 block break-words text-trace-ink">

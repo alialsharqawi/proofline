@@ -88,12 +88,12 @@
 :root {
     /* Warm Archival Stone Neutrals */
     --background: #F7F6F3;
-    --foreground: #16181A;
+    --foreground: #111315;
     --card: #FFFFFF;
-    --card-foreground: #16181A;
+    --card-foreground: #111315;
     --surface-subtle: #FAF9F7;
     --popover: #FFFFFF;
-    --popover-foreground: #16181A;
+    --popover-foreground: #111315;
 
     /* Restrained Deep Spruce Primary */
     --primary: #134E4A;
@@ -101,9 +101,9 @@
     --primary-foreground: #F8FAFC;
 
     --secondary: #EFECE6;
-    --secondary-foreground: #16181A;
+    --secondary-foreground: #111315;
     --muted: #EFECE6;
-    --muted-foreground: #545B63;
+    --muted-foreground: #3A4149;
     --accent: #EAF2F1;
     --accent-foreground: #0F3F3C;
 
@@ -177,7 +177,7 @@
     --secondary: #262A2C;
     --secondary-foreground: #F3F2EE;
     --muted: #262A2C;
-    --muted-foreground: #A6ADB5;
+    --muted-foreground: #BCC2CA;
     --accent: #1B3331;
     --accent-foreground: #CCFBF1;
 
@@ -236,12 +236,14 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
   html {
     @apply font-sans;
+    font-size: 16.5px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-weight: 500;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 

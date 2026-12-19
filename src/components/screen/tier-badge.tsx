@@ -44,7 +44,7 @@ export function TierBadge({ tier }: { tier: CandidateTier }) {
       data-testid={`tier-badge-${tier}`}
       className={`gap-1 text-xs ${meta.className}`}
     >
-      <span aria-hidden="true" className="text-[10px]">
+      <span aria-hidden="true" className="text-xs">
         {meta.dot}
       </span>
       <span>{meta.label}</span>

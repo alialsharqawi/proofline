@@ -224,7 +224,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
             {weightsOverride !== null && (
               <Badge
                 variant="outline"
-                className="border-primary/35 bg-accent text-[10px] text-accent-foreground"
+                className="border-primary/35 bg-accent text-xs text-accent-foreground"
               >
                 Calibrated weights
               </Badge>
@@ -235,7 +235,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
             <Badge
               variant="outline"
               data-testid="brief-hash-budget-badge"
-              className={`font-mono text-[11px] tabular-nums ${
+              className={`font-mono text-[12.5px] tabular-nums ${
                 encoded.withinLimit
                   ? 'border-evidence-border bg-evidence text-evidence-ink'
                   : 'border-gate-border bg-gate text-gate-ink'
@@ -247,7 +247,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
             {encoded.trimLevel > 0 && (
               <Badge
                 variant="outline"
-                className="border-conflict-border bg-conflict font-mono text-[10px] text-conflict-ink"
+                className="border-conflict-border bg-conflict font-mono text-xs text-conflict-ink"
               >
                 Trimmed L{encoded.trimLevel}
               </Badge>
@@ -261,7 +261,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
           numbers, and raw resume text are excluded before encoding.
         </p>
 
-        <div className="min-w-0 break-all rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-[11px] text-muted-foreground">
+        <div className="min-w-0 break-all rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-[12.5px] text-muted-foreground">
           {sharePath}
         </div>
 
