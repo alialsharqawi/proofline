@@ -1,0 +1,15 @@
+ELENA ROSTOVA
+Full-Stack & AI Workflow Consultant | Remote (US Eastern overlap)
+Email: elena.rostova@example.com | Phone: +1 (212) 555-0158
+
+CAPABILITIES PROFILE (FUNCTIONAL / UNDATED SUMMARY)
+Independent software architect and consultant with background across TypeScript web applications, CRM workflow integrations, and LLM classification prototypes for boutique service businesses.
+
+SELECTED ENGAGEMENTS & DELIVERABLES (DATES OMITTED)
+- Lead Qualification Prototype: Designed an LLM lead-scoring service in TypeScript and Next.js connecting web intake forms to HubSpot deals for a regional mortgage group.
+- CRM Sync Architecture: Built webhook synchronization handlers between Salesforce, Stripe, and PostgreSQL reporting tables reducing manual CSV imports across 12 client accounts.
+- Attribution Views: Authored SQL queries tracking paid-search conversion rates for agency account leads.
+
+CAREER HISTORY SUMMARY
+- Independent Technology Advisor & Systems Consultant — Rostova Advisory (Remote, engagement dates not listed)
+- Full-Stack Software Engineer — Meridian Web Partners (Remote, historical tenure dates omitted)

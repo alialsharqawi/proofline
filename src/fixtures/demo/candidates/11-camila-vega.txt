@@ -1,0 +1,19 @@
+CAMILA VEGA
+Growth Operations & Automation Engineer | Remote (Austin, TX — US Central)
+Email: camila.vega@example.com | Phone: +1 (737) 555-0181
+
+SUMMARY
+Marketing-ops turned TypeScript automation engineer (4.5 years) shipping CRM webhooks, SQL attribution reporting, and lightweight LLM lead-enrichment scripts inside an 11-person remote performance agency.
+
+EXPERIENCE
+Growth Automation Engineer — Sunbelt Acquisition Partners (Remote, 11-person agency) | 2022-08 to present
+- Built and maintained Node.js, TypeScript, and n8n webhook pipelines routing 55,000 monthly leads across HubSpot, GoHighLevel, and Salesforce for 35 home-services and dental clients.
+- Shipped an internal LLM lead-note summarizer in TypeScript that tags call transcripts with service urgency before posting to client Slack channels.
+- Owned SQL attribution tables in BigQuery and PostgreSQL reconciling Google Local Services Ads spend against booked appointments.
+- Built lightweight Next.js internal status pages for account managers to inspect failed webhook payloads.
+
+Marketing Operations Analyst — BrightPath Local | 2021-03 to 2022-07
+- Configured Zapier automations, HubSpot lifecycle stages, and weekly SQL pipeline conversion reports across 20 SMB accounts.
+
+STACK
+TypeScript, Node.js, SQL, PostgreSQL, HubSpot/Salesforce Webhooks, Next.js (internal tools), n8n, Zapier.

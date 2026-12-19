@@ -1,0 +1,18 @@
+DR. ARJUN MEHTA
+Postdoctoral Machine Learning Researcher | Remote (Pittsburgh, PA — US Eastern)
+Email: arjun.mehta@example.com | Phone: +1 (412) 555-0126
+
+SUMMARY
+Academic NLP and deep learning researcher (4 years) specializing in transformer fine-tuning, sparse attention benchmarks, and PyTorch distributed training loops.
+
+RESEARCH EXPERIENCE
+Postdoctoral Research Fellow — Keystone Institute for Language Technologies | 2023-09 to present
+- Authored Python and PyTorch training pipelines evaluating parameter-efficient LoRA fine-tuning across 4 open-weight language models on offline academic reasoning benchmarks.
+- Co-authored 3 peer-reviewed conference papers on token pruning and synthetic dataset curation using SLURM GPU clusters.
+- Maintained reproducible Python evaluation notebooks and LaTeX result tables for lab collaborators.
+
+Graduate Research Assistant — Computational Linguistics Lab | 2020-08 to 2023-08
+- Implemented custom PyTorch loss functions and tokenization scripts for domain-specific named-entity recognition corpora.
+
+TECHNICAL STACK
+Python, PyTorch, HuggingFace Transformers, CUDA, SLURM, LaTeX, Jupyter. (No commercial TypeScript, Next.js, CRM webhook, or marketing agency production experience.)

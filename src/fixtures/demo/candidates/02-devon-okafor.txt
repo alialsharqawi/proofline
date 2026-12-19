@@ -1,0 +1,21 @@
+DEVON OKAFOR
+Full-Stack TypeScript & Growth Automation Engineer | Remote (Chicago, IL — US Central)
+Email: devon.okafor@example.com | Phone: (312) 555-0188
+Portfolio: https://devon-okafor.example.com
+
+SUMMARY
+Product-focused software engineer with 6 years building TypeScript web platforms, CRM integrations, and production LLM assistants for remote digital marketing agencies.
+
+EXPERIENCE
+Staff-Track Full-Stack Engineer — Cedarline Digital (Remote, 16-person agency) | 2022-06 to present
+- Shipped an LLM-assisted lead qualification and campaign QA pipeline in Next.js and Node.js used daily by 24 account managers across 90 home-services client accounts.
+- Built HubSpot, Salesforce, and Meta Lead Ads webhook pipelines syncing 110,000 monthly leads with 99.7% delivery reliability, dead-letter replay, and schema checks.
+- Designed PostgreSQL multi-touch attribution views and client reporting dashboards that reduced weekly agency reporting prep from 14 hours to 2 hours.
+- Acted as sole technical owner from intake spec with account leads through Vercel/Node deployment and production on-call.
+
+Software Engineer — Harborlight Commerce (Remote) | 2020-02 to 2022-05
+- Developed React, TypeScript, and Express APIs powering checkout conversion analytics and automated lifecycle CRM triggers for 8,500 merchants.
+- Led migration to strict TypeScript and CI integration tests across 14 backend webhook handlers.
+
+EDUCATION & STACK
+TypeScript, Next.js, React, Node.js, PostgreSQL, SQL, HubSpot API, Salesforce Webhooks, Vitest.

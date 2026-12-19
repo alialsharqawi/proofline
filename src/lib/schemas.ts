@@ -339,3 +339,224 @@ export const HealthDataSchema = z.object({
     .optional(),
 });
 export type HealthData = z.infer<typeof HealthDataSchema>;
+
+// ---------- Per-resume scoring, pass 1 (fast model -> normalizeScoreLLMOutput) ----------
+export const EvidenceStateSchema = z.enum(['present', 'absent', 'contradicted']);
+export type EvidenceState = z.infer<typeof EvidenceStateSchema>;
+
+export const LLMQuoteStrengthSchema = z.enum([
+  'concrete_scope_or_metric',
+  'buzzword_only',
+  'none',
+]);
+export type LLMQuoteStrength = z.infer<typeof LLMQuoteStrengthSchema>;
+
+export const CriterionEvalSchema = z.object({
+  criterionId: z.string().regex(/^C[1-8]$/),
+  score: z.number().int().min(0).max(3),
+  evidenceState: EvidenceStateSchema,
+  quote: z.string().max(300),
+  evidenceStrength: LLMQuoteStrengthSchema,
+  rationale: z.string().max(240),
+});
+export type CriterionEval = z.infer<typeof CriterionEvalSchema>;
+
+export const CandidateProfileSchema = z.object({
+  displayName: z.string().min(1).max(80),
+  headline: z.string().max(120),
+  yearsExperience: z.number().nonnegative().max(60).nullable(),
+  location: z.string().max(80).nullable(),
+  roleFamily: z.string().min(1).max(40),
+});
+export type CandidateProfile = z.infer<typeof CandidateProfileSchema>;
+
+export const CandidateRoleHistorySchema = z.object({
+  title: z.string().max(80),
+  org: z.string().max(80),
+  start: z.string().max(20).nullable(),
+  end: z.string().max(20).nullable(),
+  fullTime: z.boolean(),
+});
+export type CandidateRoleHistory = z.infer<typeof CandidateRoleHistorySchema>;
+
+export const ScoreOutputSchema = z.object({
+  candidate: CandidateProfileSchema,
+  criteria: z.array(CriterionEvalSchema).min(4).max(8),
+  roles: z.array(CandidateRoleHistorySchema).max(12),
+  claimedExpertSkills: z.array(z.string().max(40)).max(30),
+  whyLine: z.string().max(200),
+});
+export type ScoreOutput = z.infer<typeof ScoreOutputSchema>;
+
+/**
+ * Strict-mode friendly LLM-facing schema for per-resume pass 1 scoring
+ * (plain objects, all keys required, `.nullable()` instead of `.optional()`, no `.refine`).
+ */
+export const CriterionEvalLLMSchema = z.object({
+  criterionId: z.string(),
+  score: z.number(),
+  evidenceState: EvidenceStateSchema,
+  quote: z.string(),
+  evidenceStrength: LLMQuoteStrengthSchema,
+  rationale: z.string(),
+});
+export type CriterionEvalLLM = z.infer<typeof CriterionEvalLLMSchema>;
+
+export const ScoreLLMOutputSchema = z.object({
+  candidate: z.object({
+    displayName: z.string(),
+    headline: z.string(),
+    yearsExperience: z.number().nullable(),
+    location: z.string().nullable(),
+    roleFamily: z.string(),
+  }),
+  criteria: z.array(CriterionEvalLLMSchema),
+  roles: z.array(
+    z.object({
+      title: z.string(),
+      org: z.string(),
+      start: z.string().nullable(),
+      end: z.string().nullable(),
+      fullTime: z.boolean(),
+    }),
+  ),
+  claimedExpertSkills: z.array(z.string()),
+  whyLine: z.string(),
+});
+export type ScoreLLMOutput = z.infer<typeof ScoreLLMOutputSchema>;
+
+// ---------- Blind entailment, pass 2 (fast model) ----------
+export const EntailInputClaimSchema = z.object({
+  claimId: IdSchema,
+  requirement: z.string().max(300),
+  quote: z.string().max(300),
+  context: z.string().max(700),
+});
+export type EntailInputClaim = z.infer<typeof EntailInputClaimSchema>;
+
+export const EntailVerdictLLMSchema = z.enum([
+  'entails',
+  'partial',
+  'weak_or_unrelated',
+]);
+export type EntailVerdictLLM = z.infer<typeof EntailVerdictLLMSchema>;
+
+export const EntailLLMOutputSchema = z.object({
+  results: z.array(
+    z.object({
+      claimId: z.string(),
+      entailment: EntailVerdictLLMSchema,
+      reason: z.string(),
+    }),
+  ),
+});
+export type EntailLLMOutput = z.infer<typeof EntailLLMOutputSchema>;
+
+// ---------- Verification, links & evaluation record (app-side) ----------
+export const EntailmentSchema = z.enum([
+  'entails',
+  'partial',
+  'weak_or_unrelated',
+  'no_evidence',
+  'unchecked',
+]);
+export type Entailment = z.infer<typeof EntailmentSchema>;
+
+export const QuoteStateSchema = z.enum(['verified_span', 'unverified', 'none']);
+export type QuoteState = z.infer<typeof QuoteStateSchema>;
+
+export const QuoteSpanSchema = z.object({
+  start: z.number().int().nonnegative(),
+  end: z.number().int().nonnegative(),
+  similarity: z.number().min(0).max(1),
+});
+export type QuoteSpan = z.infer<typeof QuoteSpanSchema>;
+
+export const EvidenceStrengthSchema = z.enum([
+  'concrete_scope_or_metric',
+  'buzzword_only',
+  'artifact_verified',
+  'none',
+]);
+export type EvidenceStrength = z.infer<typeof EvidenceStrengthSchema>;
+
+export const ArtifactVerdictSchema = z.enum([
+  'verified_in_artifact',
+  'claim_only',
+  'contradiction',
+  'none',
+]);
+export type ArtifactVerdict = z.infer<typeof ArtifactVerdictSchema>;
+
+export const CriterionVerificationSchema = z.object({
+  criterionId: z.string().regex(/^C[1-8]$/),
+  quoteState: QuoteStateSchema,
+  span: QuoteSpanSchema.nullable(),
+  entailment: EntailmentSchema,
+  entailmentReason: z.string().max(160).nullable().optional(),
+  strength: EvidenceStrengthSchema,
+  artifact: ArtifactVerdictSchema,
+});
+export type CriterionVerification = z.infer<typeof CriterionVerificationSchema>;
+
+export const ConsistencyFlagKindSchema = z.enum([
+  'expert_unbacked',
+  'timeline_overlap',
+  'date_inversion',
+  'future_date',
+  'instruction_like_text',
+]);
+export type ConsistencyFlagKind = z.infer<typeof ConsistencyFlagKindSchema>;
+
+export const ConsistencyFlagSchema = z.object({
+  kind: ConsistencyFlagKindSchema,
+  detail: z.string().max(200),
+});
+export type ConsistencyFlag = z.infer<typeof ConsistencyFlagSchema>;
+
+export const LinkKindSchema = z.enum(['github_repo', 'github_profile', 'web']);
+export type LinkKind = z.infer<typeof LinkKindSchema>;
+
+export const ExtractedLinkSchema = z.object({
+  url: z.string().max(2048),
+  kind: LinkKindSchema,
+  claimText: z.string().max(500),
+  criterionIds: z.array(z.string().regex(/^C[1-8]$/)),
+});
+export type ExtractedLink = z.infer<typeof ExtractedLinkSchema>;
+
+export const CandidateTierSchema = z.enum([
+  'strong_yes',
+  'worth_a_call',
+  'needs_human_check',
+  'not_a_fit',
+]);
+export type CandidateTier = z.infer<typeof CandidateTierSchema>;
+
+export const DealbreakerGateStatusSchema = z.enum(['pass', 'fail', 'unknown']);
+export type DealbreakerGateStatus = z.infer<typeof DealbreakerGateStatusSchema>;
+
+export const ScoreRequestSchema = z.object({
+  scorecard: ScorecardSchema,
+  candidateId: IdSchema,
+  text: z
+    .string()
+    .min(1, 'Resume text cannot be empty.')
+    .max(30_000, 'Resume text must be 30,000 characters or fewer.'),
+  parseQuality: z.enum(['ok', 'warn', 'fail']).optional().default('ok'),
+  directiveHits: z.number().int().nonnegative().optional().default(0),
+  asOf: z
+    .string()
+    .regex(/^\d{4}-\d{2}(-\d{2})?$/)
+    .optional(),
+});
+export type ScoreRequest = z.infer<typeof ScoreRequestSchema>;
+
+export const ScoreResponseDataSchema = z.object({
+  llm: ScoreOutputSchema,
+  verification: z.array(CriterionVerificationSchema),
+  consistency: z.array(ConsistencyFlagSchema),
+  links: z.array(ExtractedLinkSchema),
+  missingCriterionIds: z.array(z.string()),
+});
+export type ScoreResponseData = z.infer<typeof ScoreResponseDataSchema>;

@@ -1,0 +1,22 @@
+NADIA HADDAD
+AI-First Full-Stack Engineer | Remote (UTC+2, 5h daily US Eastern overlap)
+Email: nadia.haddad@example.com | Phone: +1 (415) 555-0142
+GitHub: https://github.com/lanternfield-demo/lead-router-agent
+
+SUMMARY
+Full-stack TypeScript engineer with 5 years of production experience shipping Next.js web applications, CRM webhook automations, and structured LLM workflows end-to-end inside 8-to-15 person fully remote teams.
+
+EXPERIENCE
+Senior Product Engineer — Northstar Field Ops (Remote) | 2023-04 to present
+- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript, cutting manual triage time by 64% across 18 local service clients.
+- Owned production LLM classification and structured extraction service handling 42,000 inbound leads per month with schema validation, deterministic fallback routing, and weekly eval regression checks.
+- Designed idempotent webhook sync pipelines across HubSpot, Twilio, and PostgreSQL with 99.8% delivery reliability and automated Slack anomaly alerts.
+- Built client attribution reporting dashboards in SQL and React showing weekly cost-per-qualified-lead across Google Ads and Meta paid campaigns.
+
+Full-Stack Engineer — Brightloop Studio (Remote) | 2021-01 to 2023-03
+- Shipped multi-tenant Next.js and Node.js APIs serving 12,000 monthly active users for SMB marketing teams.
+- Integrated Zapier, Stripe webhooks, and custom TypeScript background workers to automate client onboarding sequences and campaign status notifications.
+- Wrote automated test suites in Vitest and Playwright covering 85% of lead-intake and billing workflows.
+
+SELECTED OPEN-SOURCE ARTIFACT
+- lead-router-agent (https://github.com/lanternfield-demo/lead-router-agent): TypeScript lead qualification agent and CRM webhook worker with Zod schemas, retry queues, README architecture docs, and Vitest unit tests.

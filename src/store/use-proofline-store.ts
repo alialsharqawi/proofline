@@ -7,6 +7,7 @@ import {
   type StateStorage,
 } from 'zustand/middleware';
 import roleFixture from '@/fixtures/demo/role.json';
+import { MAX_SESSION_CANDIDATES } from '@/lib/client/batch-queue';
 import {
   computeScorecardHash,
   deriveTopPriorities,
@@ -16,7 +17,9 @@ import type {
   Criterion,
   ImpactNode,
   Intake,
+  ParseResult,
   Scorecard,
+  ScoreResponseData,
   TraceStage,
 } from '@/lib/schemas';
 
@@ -28,6 +31,32 @@ export type WorkflowStep =
   | 'review'
   | 'brief';
 
+export type CandidateQueueStatus =
+  | 'queued'
+  | 'parsing'
+  | 'parsed_ready'
+  | 'scoring'
+  | 'scored'
+  | 'duplicate'
+  | 'parse_failed'
+  | 'error';
+
+export type CandidateRecord = {
+  id: string;
+  filename: string;
+  status: CandidateQueueStatus;
+  parse: ParseResult | null;
+  duplicateOfId: string | null;
+  duplicateOfLabel: string | null;
+  scoreData: ScoreResponseData | null;
+  scoredAgainstHash: string | null;
+  traces: TraceStage[];
+  errorMessage: string | null;
+  retryable: boolean;
+  attempts: number;
+  addedAt: string;
+};
+
 export type ProoflineState = {
   activeStep: WorkflowStep;
   jd: string;
@@ -35,6 +64,8 @@ export type ProoflineState = {
   intake: Intake | null;
   framingAnswers: Record<string, string>;
   scorecard: Scorecard | null;
+  candidates: CandidateRecord[];
+  selectedCandidateId: string | null;
   traces: TraceStage[];
   scoredCount: number;
   persistWarning: string | null;
@@ -61,12 +92,54 @@ export type ProoflineState = {
   normalizeDraftScorecard: () => void;
   lockScorecard: () => Scorecard | null;
   unlockScorecard: () => void;
+  enqueueCandidates: (
+    entries: ReadonlyArray<{ id: string; filename: string }>,
+  ) => { acceptedIds: string[]; cappedCount: number };
+  updateCandidate: (
+    candidateId: string,
+    patch: Partial<Omit<CandidateRecord, 'id'>>,
+    appendTraces?: TraceStage[],
+  ) => void;
+  removeCandidate: (candidateId: string) => void;
+  clearCandidates: () => void;
+  setSelectedCandidateId: (candidateId: string | null) => void;
   resetRole: () => void;
   setPersistWarning: (warning: string | null) => void;
   setHasHydrated: (hydrated: boolean) => void;
 };
 
-let lastPersistError: string | null = null;
+function compactPersistedPayload(serialized: string): string | null {
+  try {
+    const parsed = JSON.parse(serialized) as {
+      state?: {
+        candidates?: Array<{
+          status?: string;
+          parse?: { text?: string } | null;
+        }>;
+      };
+    };
+    const candidates = parsed?.state?.candidates;
+    if (!Array.isArray(candidates)) return null;
+
+    let droppedAny = false;
+    for (const cand of candidates) {
+      if (
+        cand.status === 'scored' &&
+        cand.parse &&
+        typeof cand.parse.text === 'string' &&
+        cand.parse.text.length > 0
+      ) {
+        cand.parse.text = '';
+        droppedAny = true;
+      }
+    }
+    return droppedAny ? JSON.stringify(parsed) : null;
+  } catch {
+    return null;
+  }
+}
+
+let notifyPersistWarning: ((msg: string | null) => void) | null = null;
 
 const safeLocalStorage: StateStorage = {
   getItem: (name) => {
@@ -81,10 +154,27 @@ const safeLocalStorage: StateStorage = {
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.setItem(name, value);
-      lastPersistError = null;
     } catch {
-      lastPersistError =
-        'Browser storage quota reached; session stays live in memory for this tab.';
+      // Spec §9: on localStorage quota overflow, drop cached raw resume text first while keeping evaluations.
+      const compacted = compactPersistedPayload(value);
+      if (compacted) {
+        try {
+          window.localStorage.setItem(name, compacted);
+          queueMicrotask(() => {
+            notifyPersistWarning?.(
+              'Browser storage neared quota; raw source texts were compacted while keeping all candidate evaluations.',
+            );
+          });
+          return;
+        } catch {
+          // Fall through to full in-memory fallback warning.
+        }
+      }
+      queueMicrotask(() => {
+        notifyPersistWarning?.(
+          'Browser storage quota reached; session stays live in memory for this tab.',
+        );
+      });
     }
   },
   removeItem: (name) => {
@@ -107,6 +197,12 @@ function recomputeDraftDerived(scorecard: Scorecard): Scorecard {
   };
 }
 
+function countScoredCandidates(candidates: ReadonlyArray<CandidateRecord>): number {
+  return candidates.filter(
+    (c) => c.status === 'scored' && c.scoreData !== null,
+  ).length;
+}
+
 export const useProoflineStore = create<ProoflineState>()(
   persist(
     (set, get) => ({
@@ -116,6 +212,8 @@ export const useProoflineStore = create<ProoflineState>()(
       intake: null,
       framingAnswers: {},
       scorecard: null,
+      candidates: [],
+      selectedCandidateId: null,
       traces: [],
       scoredCount: 0,
       persistWarning: null,
@@ -130,13 +228,12 @@ export const useProoflineStore = create<ProoflineState>()(
         if ((step === 'review' || step === 'brief') && scoredCount < 1) {
           return;
         }
-        set({ activeStep: step, persistWarning: lastPersistError });
+        set({ activeStep: step });
       },
 
-      setJd: (jd) => set({ jd, persistWarning: lastPersistError }),
+      setJd: (jd) => set({ jd }),
 
-      setHmNotes: (hmNotes) =>
-        set({ hmNotes, persistWarning: lastPersistError }),
+      setHmNotes: (hmNotes) => set({ hmNotes }),
 
       loadRoleFixture: () =>
         set({
@@ -146,7 +243,9 @@ export const useProoflineStore = create<ProoflineState>()(
           intake: null,
           framingAnswers: {},
           scorecard: null,
-          persistWarning: lastPersistError,
+          candidates: [],
+          selectedCandidateId: null,
+          scoredCount: 0,
         }),
 
       setIntake: (intake, trace = []) => {
@@ -158,8 +257,10 @@ export const useProoflineStore = create<ProoflineState>()(
           intake,
           framingAnswers: defaults,
           scorecard: null,
-          traces: [...state.traces, ...trace].slice(-25),
-          persistWarning: lastPersistError,
+          candidates: [],
+          selectedCandidateId: null,
+          scoredCount: 0,
+          traces: [...state.traces, ...trace].slice(-40),
         }));
       },
 
@@ -169,7 +270,6 @@ export const useProoflineStore = create<ProoflineState>()(
             ...state.framingAnswers,
             [questionId]: answer,
           },
-          persistWarning: lastPersistError,
         })),
 
       setScorecard: (scorecard, trace = []) => {
@@ -178,8 +278,7 @@ export const useProoflineStore = create<ProoflineState>()(
         });
         set((state) => ({
           scorecard: normalized,
-          traces: [...state.traces, ...trace].slice(-25),
-          persistWarning: lastPersistError,
+          traces: [...state.traces, ...trace].slice(-40),
         }));
       },
 
@@ -196,7 +295,6 @@ export const useProoflineStore = create<ProoflineState>()(
                 ? { roleTitle: patch.roleTitle.slice(0, 80) }
                 : {}),
             },
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -249,7 +347,6 @@ export const useProoflineStore = create<ProoflineState>()(
               ...state.scorecard,
               criteria: nextCriteria,
             }),
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -283,7 +380,6 @@ export const useProoflineStore = create<ProoflineState>()(
           );
           return {
             scorecard: normalized,
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -303,7 +399,6 @@ export const useProoflineStore = create<ProoflineState>()(
           );
           return {
             scorecard: normalized,
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -332,7 +427,6 @@ export const useProoflineStore = create<ProoflineState>()(
               ...state.scorecard,
               impactNodes: nextNodes,
             },
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -341,7 +435,6 @@ export const useProoflineStore = create<ProoflineState>()(
           if (!state.scorecard || state.scorecard.lockedAt) return state;
           return {
             scorecard: normalizeScorecard(state.scorecard, { lockedAt: null }),
-            persistWarning: lastPersistError,
           };
         }),
 
@@ -351,10 +444,7 @@ export const useProoflineStore = create<ProoflineState>()(
         const locked = normalizeScorecard(current, {
           lockedAt: new Date().toISOString(),
         });
-        set({
-          scorecard: locked,
-          persistWarning: lastPersistError,
-        });
+        set({ scorecard: locked });
         return locked;
       },
 
@@ -367,9 +457,107 @@ export const useProoflineStore = create<ProoflineState>()(
               lockedAt: null,
             },
             activeStep: 'role',
-            persistWarning: lastPersistError,
           };
         }),
+
+      enqueueCandidates: (entries) => {
+        const current = get().candidates;
+        const availableSlots = Math.max(
+          0,
+          MAX_SESSION_CANDIDATES - current.length,
+        );
+        const accepted = entries.slice(0, availableSlots);
+        const cappedCount = Math.max(0, entries.length - accepted.length);
+
+        if (accepted.length === 0) {
+          return { acceptedIds: [], cappedCount };
+        }
+
+        const nowIso = new Date().toISOString();
+        const newRecords: CandidateRecord[] = accepted.map((entry) => ({
+          id: entry.id,
+          filename: entry.filename,
+          status: 'queued',
+          parse: null,
+          duplicateOfId: null,
+          duplicateOfLabel: null,
+          scoreData: null,
+          scoredAgainstHash: null,
+          traces: [],
+          errorMessage: null,
+          retryable: false,
+          attempts: 0,
+          addedAt: nowIso,
+        }));
+
+        set((state) => {
+          const nextCandidates = [...state.candidates, ...newRecords];
+          return {
+            candidates: nextCandidates,
+            scoredCount: countScoredCandidates(nextCandidates),
+            selectedCandidateId:
+              state.selectedCandidateId ?? newRecords[0]?.id ?? null,
+          };
+        });
+
+        return {
+          acceptedIds: accepted.map((e) => e.id),
+          cappedCount,
+        };
+      },
+
+      updateCandidate: (candidateId, patch, appendTraces = []) =>
+        set((state) => {
+          const nextCandidates = state.candidates.map((cand) => {
+            if (cand.id !== candidateId) return cand;
+            const mergedTraces =
+              patch.traces !== undefined
+                ? patch.traces
+                : appendTraces.length > 0
+                  ? [...cand.traces, ...appendTraces]
+                  : cand.traces;
+            return {
+              ...cand,
+              ...patch,
+              traces: mergedTraces,
+            };
+          });
+
+          return {
+            candidates: nextCandidates,
+            scoredCount: countScoredCandidates(nextCandidates),
+            traces:
+              appendTraces.length > 0
+                ? [...state.traces, ...appendTraces].slice(-40)
+                : state.traces,
+          };
+        }),
+
+      removeCandidate: (candidateId) =>
+        set((state) => {
+          const nextCandidates = state.candidates.filter(
+            (c) => c.id !== candidateId,
+          );
+          const nextScoredCount = countScoredCandidates(nextCandidates);
+          return {
+            candidates: nextCandidates,
+            scoredCount: nextScoredCount,
+            selectedCandidateId:
+              state.selectedCandidateId === candidateId
+                ? nextCandidates[0]?.id ?? null
+                : state.selectedCandidateId,
+          };
+        }),
+
+      clearCandidates: () =>
+        set({
+          candidates: [],
+          scoredCount: 0,
+          selectedCandidateId: null,
+        }),
+
+      setSelectedCandidateId: (selectedCandidateId) =>
+        set({ selectedCandidateId }),
 
       resetRole: () =>
         set({
@@ -378,9 +566,10 @@ export const useProoflineStore = create<ProoflineState>()(
           intake: null,
           framingAnswers: {},
           scorecard: null,
+          candidates: [],
+          selectedCandidateId: null,
           traces: [],
           scoredCount: 0,
-          persistWarning: lastPersistError,
         }),
 
       setPersistWarning: (persistWarning) => set({ persistWarning }),
@@ -388,7 +577,19 @@ export const useProoflineStore = create<ProoflineState>()(
     }),
     {
       name: 'proofline-store-v1',
-      version: 1,
+      version: 2,
+      migrate: (persistedState: unknown) => {
+        const prev = (persistedState ?? {}) as Partial<ProoflineState>;
+        const candidates = Array.isArray(prev.candidates)
+          ? prev.candidates
+          : [];
+        return {
+          ...prev,
+          candidates,
+          selectedCandidateId: prev.selectedCandidateId ?? null,
+          scoredCount: countScoredCandidates(candidates),
+        } as ProoflineState;
+      },
       storage: createJSONStorage(() => safeLocalStorage),
       partialize: (state) => ({
         activeStep: state.activeStep,
@@ -397,6 +598,8 @@ export const useProoflineStore = create<ProoflineState>()(
         intake: state.intake,
         framingAnswers: state.framingAnswers,
         scorecard: state.scorecard,
+        candidates: state.candidates,
+        selectedCandidateId: state.selectedCandidateId,
         traces: state.traces,
         scoredCount: state.scoredCount,
       }),
@@ -406,3 +609,9 @@ export const useProoflineStore = create<ProoflineState>()(
     },
   ),
 );
+
+notifyPersistWarning = (msg) => {
+  if (msg) {
+    useProoflineStore.getState().setPersistWarning(msg);
+  }
+};

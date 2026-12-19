@@ -1,0 +1,20 @@
+JORDAN BLAKE
+10x AI Rockstar & Full-Stack Ninja | Remote
+Email: jordan.blake@example.com | Phone: +1 (305) 555-0119
+Project Link: https://github.com/lanternfield-demo/stealth-ai-engine
+
+EXPERT SKILLS (MASTER LEVEL)
+Kubernetes, Rust, Solidity, Terraform, Elixir, Kafka, Cassandra, Ray, CUDA, Haskell, Erlang, Zig, GraphQL, Snowflake, Databricks, Scala, WebAssembly, OCaml, Flink, CockroachDB, TypeScript, React.
+
+EXPERIENCE
+Chief AI Full-Stack Engineer — HyperScale AI Syndicate (Full-Time, Remote) | 2023-02 to present
+- Built AI automations leveraging cutting-edge neural synergy and omnichannel LLM orchestration (https://github.com/lanternfield-demo/stealth-ai-engine).
+- Leveraged next-gen full-stack cloud paradigms and synergistic API ecosystems across enterprise verticals.
+- Spearheaded dynamic digital transformation workflows and cross-functional stakeholder alignment.
+
+Senior Full-Stack Developer — Apex Web Builders (Full-Time, Miami, FL) | 2023-04 to 2024-11
+- Maintained internal React dashboards and updated JSON endpoints in TypeScript for internal ticketing forms.
+- Participated in sprint standups and fixed UI bugs across legacy PHP and JavaScript portals.
+
+Junior Web Developer — SunCoast Media | 2021-06 to 2023-01
+- Edited HTML/CSS email templates and WordPress landing pages.

@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import type { ApiEnvelope } from '@/lib/api/envelope';
+import { useElapsedSeconds } from '@/lib/client/use-elapsed-seconds';
 import type {
   Criterion,
   HealthData,
@@ -117,6 +118,9 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
   const [expandedAnchors, setExpandedAnchors] = useState<
     Record<string, boolean>
   >({});
+
+  const intakeElapsed = useElapsedSeconds(intakeLoading);
+  const scorecardElapsed = useElapsedSeconds(scorecardLoading);
 
   const liveDisabled = health !== null && !health.keyConfigured;
   const isLocked = Boolean(scorecard?.lockedAt);
@@ -370,7 +374,9 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                 {intakeLoading ? (
                   <>
                     <RefreshCw className="size-4 animate-spin" />
-                    Running Reality-Check…
+                    <span className="tabular-nums">
+                      Running Reality-Check… {intakeElapsed}s
+                    </span>
                   </>
                 ) : intake ? (
                   'Re-run Intake Reality-Check'
@@ -643,7 +649,9 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                   {scorecardLoading ? (
                     <>
                       <RefreshCw className="size-4 animate-spin" />
-                      Generating Anchored Scorecard…
+                      <span className="tabular-nums">
+                        Generating Anchored Scorecard… {scorecardElapsed}s
+                      </span>
                     </>
                   ) : scorecard ? (
                     'Regenerate Scorecard'

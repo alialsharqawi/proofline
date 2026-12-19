@@ -1,0 +1,18 @@
+RICHARD STERLING
+Vice President of Engineering | Remote (Boston, MA — US Eastern)
+Email: richard.sterling@example.com | Phone: +1 (617) 555-0130
+
+EXECUTIVE SUMMARY
+Seasoned engineering executive with 18 years leading software organizations across AdTech, CRM automation, and marketing analytics platforms.
+
+EXPERIENCE
+VP of Engineering — Apex Cloud Growth (Remote) | 2021-01 to present
+- Executive org leadership across 45 engineers and 4 engineering managers; transitioned completely out of hands-on coding and individual code commits in early 2021 to focus 100% on org strategy, hiring, and vendor budgets.
+- Sponsored company-wide adoption of LLM customer-support triage and HubSpot CRM pipeline reporting delivered by the platform engineering squad.
+- Managed $6.4M annual cloud and AI vendor budget and presented quarterly attribution KPIs to the board.
+
+Director of Engineering — LeadStream Media | 2017-05 to 2020-12
+- Managed 3 full-stack teams building Node.js, TypeScript, and SQL marketing attribution products for financial-services advertisers; last hands-on production code commits were in late 2020.
+
+Principal Software Engineer — AdVantage Systems | 2008-06 to 2017-04
+- Built high-throughput Java and early Node.js webhook ingestion and SQL reporting services.

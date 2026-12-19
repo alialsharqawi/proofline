@@ -1,0 +1,14 @@
+NADIA HADDAD — UPDATED CV (2026)
+Contact: NADIA.HADDAD@example.com | Tel: +1-415-555-0142
+Repo: https://github.com/lanternfield-demo/lead-router-agent
+
+PROFILE
+Full-stack TypeScript engineer specializing in Next.js, CRM webhook automation, and production LLM workflows for remote growth teams.
+
+RECENT WORK
+Senior Product Engineer, Northstar Field Ops (2023-04 - present)
+- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript, reducing manual triage time by 64% across 18 clients.
+- Maintained webhook ingestion processing 42,000 monthly events with PostgreSQL audit trails and weekly SQL attribution reports.
+
+Full-Stack Engineer, Brightloop Studio (2021-01 - 2023-03)
+- Delivered TypeScript and Next.js applications for 12,000 monthly active users with automated onboarding and Stripe webhook sync.
