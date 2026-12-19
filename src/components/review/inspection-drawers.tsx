@@ -255,7 +255,7 @@ export function InspectionDrawers({
       {activeDrawer === 'rubric' && (
         <div
           data-testid="drawer-panel-rubric"
-          className="min-w-0 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter min-w-0 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div>
@@ -382,7 +382,7 @@ export function InspectionDrawers({
       {activeDrawer === 'proof' && (
         <div
           data-testid="drawer-panel-proof"
-          className="grid gap-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)] lg:grid-cols-2"
+          className="pl-stage-enter grid gap-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)] lg:grid-cols-2"
         >
           <div className="space-y-3 min-w-0">
             <div>
@@ -529,7 +529,7 @@ export function InspectionDrawers({
       {activeDrawer === 'source' && (
         <div
           data-testid="drawer-panel-source"
-          className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div>
@@ -598,7 +598,7 @@ export function InspectionDrawers({
       {activeDrawer === 'calibrate' && (
         <div
           data-testid="drawer-panel-calibrate"
-          className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>

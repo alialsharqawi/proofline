@@ -29,7 +29,8 @@ export function ScreenKitTray({
     return (
       <div
         data-testid="screen-kit-loading"
-        className="mt-2 rounded-md border border-trace-border bg-trace/50 p-3 text-xs text-trace-ink"
+        aria-busy="true"
+        className="pl-stage-enter mt-2 space-y-2 rounded-md border border-trace-border bg-trace/50 p-3 text-xs text-trace-ink"
       >
         <div className="flex items-center gap-2">
           <RefreshCw className="size-3.5 animate-spin text-trace-solid" />
@@ -37,10 +38,15 @@ export function ScreenKitTray({
             Generating Screen Kit… {elapsedSeconds}s
           </span>
         </div>
-        <p className="mt-1 text-[11px] text-trace-ink/85">
+        <p className="text-[11px] text-trace-ink/85">
           Uses fast tier with approved verified quotes only (zero raw resume
           text).
         </p>
+        <div className="space-y-1.5 pt-1" aria-hidden="true">
+          <div className="h-3 w-full animate-pulse rounded bg-trace-border/60" />
+          <div className="h-3 w-5/6 animate-pulse rounded bg-trace-border/50" />
+          <div className="h-3 w-2/3 animate-pulse rounded bg-trace-border/40" />
+        </div>
       </div>
     );
   }
@@ -65,7 +71,7 @@ export function ScreenKitTray({
   return (
     <div
       data-testid="screen-kit-tray"
-      className="mt-2 space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5"
+      className="pl-stage-enter mt-2 space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">

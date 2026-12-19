@@ -1,6 +1,6 @@
 import { sanitizeDocumentText } from '@/lib/security/sanitize';
 
-export const INTAKE_PROMPT_VERSION = 'intake-v1';
+export const INTAKE_PROMPT_VERSION = 'intake-v2';
 
 export const INTAKE_SYSTEM_INSTRUCTIONS = `You are Proofline's Hiring Intake Analyst.
 Your job is to perform an honest, concrete Reality-Check on a Job Description (JD) and optional Hiring Manager (HM) notes before a hiring scorecard is built.
@@ -26,7 +26,9 @@ Output quality rules:
    - NEVER invent market percentages, candidate pool statistics, or unverified time/cost numbers. Keep reasons and suggestions strictly qualitative.
    - If not triggered, set triggered=false, reasons=[], relaxSuggestion=null.
 7. framingQuestions (EXACTLY 3 items, ids "Q1", "Q2", "Q3"):
-   - Ask the 3 highest-leverage trade-off questions that resolve ambiguities before building the anchored scorecard (e.g. primary technical priority, dealbreaker gate policy, remote/overlap or domain trade-off).
+   - Ask the 3 highest-leverage trade-off questions that resolve ambiguities before building the anchored scorecard (e.g. primary technical weighting priority, dealbreaker gate policy, remote/overlap or domain trade-off).
+   - Reserve the word "dealbreaker" strictly for hard must-pass gates; frame top priority trade-offs as "primary weighting priority".
+   - For experience or tenure questions, use contiguous, non-overlapping year bands (never skip intermediate years like 3–4 yrs) and align recommendedOption with conflicts[].suggestedResolution and HM notes.
    - Each question needs: id, question (<= 160 chars), whyItMatters (<= 160 chars), options (2 to 4 concise options, <= 80 chars each), and recommendedOption (MUST match one of the options verbatim).`;
 
 function escapeBoundaryTag(text: string, tagName: string): string {

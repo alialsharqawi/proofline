@@ -49,7 +49,7 @@ export function PoolDiagnosticsPanel({
   return (
     <div
       data-testid="pool-diagnostics-panel"
-      className="min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="pl-stage-enter min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
     >
       {/* Header Stats */}
       <div className="flex flex-wrap items-start justify-between gap-3">

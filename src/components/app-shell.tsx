@@ -109,7 +109,7 @@ export function AppShell() {
         : activeStep;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Top Bar + 5-Stage Stepper */}
       <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -199,7 +199,7 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
         {persistWarning && (
           <Alert className="border-conflict-border bg-conflict text-conflict-ink">
             <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-xs text-conflict-ink">
@@ -217,7 +217,7 @@ export function AppShell() {
         )}
 
         {displayedStep === 'landing' && (
-          <section className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-6 sm:py-10">
+          <section className="pl-stage-enter mx-auto flex w-full max-w-3xl flex-col gap-8 py-8 sm:py-14">
             <div className="space-y-5">
               <Badge
                 variant="outline"
@@ -225,8 +225,9 @@ export function AppShell() {
               >
                 Proofline · Auditable Candidate Screening
               </Badge>
-              <h1 className="text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-4xl">
-                Don&apos;t just shortlist talent. Build the case for the hire.
+              <h1 className="text-balance text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-4xl">
+                Don&apos;t just shortlist talent.{' '}
+                <span className="sm:block">Build the case for the hire.</span>
               </h1>
 
               {/* 3-line narrative strip */}
@@ -276,8 +277,8 @@ export function AppShell() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="pt-4">
+              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+                <CardContent className="py-5">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Reality-Check
                   </div>
@@ -287,8 +288,8 @@ export function AppShell() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="pt-4">
+              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+                <CardContent className="py-5">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Anchored Rubric
                   </div>
@@ -298,8 +299,8 @@ export function AppShell() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="pt-4">
+              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+                <CardContent className="py-5">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Deterministic Math
                   </div>
@@ -313,22 +314,34 @@ export function AppShell() {
           </section>
         )}
 
-        {displayedStep === 'role' && <RoleIntakeFlow health={health} />}
+        {displayedStep === 'role' && (
+          <div key="role" className="pl-stage-enter">
+            <RoleIntakeFlow health={health} />
+          </div>
+        )}
 
         {displayedStep === 'posting' && scorecard && isLocked && (
-          <PostingStudio scorecard={scorecard} health={health} />
+          <div key="posting" className="pl-stage-enter">
+            <PostingStudio scorecard={scorecard} health={health} />
+          </div>
         )}
 
         {displayedStep === 'screen' && scorecard && isLocked && (
-          <ScreenBatchView scorecard={scorecard} health={health} />
+          <div key="screen" className="pl-stage-enter">
+            <ScreenBatchView scorecard={scorecard} health={health} />
+          </div>
         )}
 
         {displayedStep === 'review' && scorecard && scoredCount >= 1 && (
-          <ReviewWorkbench scorecard={scorecard} candidates={candidates} />
+          <div key="review" className="pl-stage-enter">
+            <ReviewWorkbench scorecard={scorecard} candidates={candidates} />
+          </div>
         )}
 
         {displayedStep === 'brief' && scorecard && scoredCount >= 1 && (
-          <BriefStudio scorecard={scorecard} candidates={candidates} />
+          <div key="brief" className="pl-stage-enter">
+            <BriefStudio scorecard={scorecard} candidates={candidates} />
+          </div>
         )}
       </main>
 

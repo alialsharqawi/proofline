@@ -103,14 +103,15 @@ function MiniBar({
   value: number;
   tone: 'primary' | 'evidence';
 }) {
-  const clamped = Math.max(0, Math.min(100, value));
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const ratio = Math.max(0, Math.min(100, safeValue)) / 100;
   return (
     <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
       <div
-        className={`h-full rounded-full transition-colors duration-150 ${
+        className={`h-full w-full origin-left rounded-full transition-[transform,background-color] duration-200 ease-out ${
           tone === 'evidence' ? 'bg-evidence-solid' : 'bg-primary'
         }`}
-        style={{ width: `${clamped}%` }}
+        style={{ transform: `scaleX(${ratio})` }}
       />
     </div>
   );
@@ -1029,7 +1030,7 @@ export function ReviewWorkbench({
               {activeMessageMode === 'next_step' && (
                 <div
                   data-testid="message-panel-next-step"
-                  className="space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                  className="pl-stage-enter space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1097,7 +1098,7 @@ export function ReviewWorkbench({
               {activeMessageMode === 'not_selected' && (
                 <div
                   data-testid="message-panel-not-selected"
-                  className="space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                  className="pl-stage-enter space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1220,7 +1221,10 @@ export function ReviewWorkbench({
         </div>
 
         {activePoolTab === 'diagnostics' && (
-          <div data-testid="global-panel-pool-diagnostics" className="space-y-3">
+          <div
+            data-testid="global-panel-pool-diagnostics"
+            className="pl-stage-enter space-y-3"
+          >
             <PoolDiagnosticsPanel
               diagnostics={poolDiagnostics}
               calibrated={weightsOverride !== null}

@@ -628,7 +628,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
 
       <Alert className="border-border bg-surface-subtle">
         <AlertTitle className="text-xs font-semibold text-foreground">
-          Privacy Notice (Google AI Studio)
+          Privacy notice (Google AI Studio)
         </AlertTitle>
         <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
           Live AI scoring sends sanitized resume text to Google AI Studio. Do
@@ -753,7 +753,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-xs text-muted-foreground">
-              Individual fixtures:
+              Parser check fixtures (01–04):
             </span>
             {PARSER_FIXTURES.map((fixture) => (
               <Button

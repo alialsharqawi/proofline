@@ -63,7 +63,7 @@
     "framingQuestions": [
       {
         "id": "Q1",
-        "question": "Which is the primary dealbreaker: deep LLM agent expertise or reliable CRM/automation engineering?",
+        "question": "Which is the primary weighting priority: deep LLM agent expertise or reliable CRM/automation engineering?",
         "whyItMatters": "The JD emphasizes AI, but HM notes suggest lead routing and CRM reliability are the actual top priorities.",
         "options": [
           "Deep LLM/Agent Expertise",
@@ -76,11 +76,11 @@
         "question": "What is the absolute minimum years of hands-on production experience required for this role?",
         "whyItMatters": "The JD says 6+, the HM says 'don't need 6+', and 'junior-friendly' is also mentioned.",
         "options": [
-          "2-3 years (Mid)",
-          "4-5 years (Senior)",
-          "6+ years (Staff)"
+          "1–2 years (Junior/Mid)",
+          "3–5 years (Mid/Senior)",
+          "6+ years (Senior/Staff)"
         ],
-        "recommendedOption": "4-5 years (Senior)"
+        "recommendedOption": "3–5 years (Mid/Senior)"
       },
       {
         "id": "Q3",
@@ -97,7 +97,7 @@
   },
   "framingAnswers": {
     "Q1": "Reliable CRM/Automation Engineering",
-    "Q2": "4-5 years (Senior)",
+    "Q2": "3–5 years (Mid/Senior)",
     "Q3": "Nice to have (Will train)"
   },
   "scorecard": {

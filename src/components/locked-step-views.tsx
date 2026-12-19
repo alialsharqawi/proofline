@@ -20,6 +20,30 @@ export function LockedScorecardSummary({
   scorecard: Scorecard;
 }) {
   const { setActiveStep } = useProoflineStore();
+  const topSet = new Set(scorecard.topPriorities);
+  const remaining = scorecard.criteria.filter((c) => !topSet.has(c.id));
+  const hiddenGateCount = remaining.filter((c) => c.dealbreaker).length;
+  const totalGateCount = scorecard.criteria.filter((c) => c.dealbreaker).length;
+  const summaryTitle = `All ${scorecard.criteria.length} criteria (${totalGateCount} ${
+    totalGateCount === 1 ? 'gate' : 'gates'
+  }): ${scorecard.criteria
+    .map(
+      (c) =>
+        `${c.id} ${c.name} (${c.dealbreaker ? `gate ≥${c.gateMin}, wt ${c.weight}` : `wt ${c.weight}`})`,
+    )
+    .join(' · ')}`;
+
+  const extraLabel =
+    remaining.length > 0
+      ? hiddenGateCount > 0
+        ? `+${remaining.length} more (incl. ${hiddenGateCount} ${hiddenGateCount === 1 ? 'gate' : 'gates'})`
+        : totalGateCount > 0
+          ? `+${remaining.length} more (${totalGateCount} ${totalGateCount === 1 ? 'gate' : 'gates'} in top 3)`
+          : `+${remaining.length} more`
+      : totalGateCount > 0
+        ? `${totalGateCount} ${totalGateCount === 1 ? 'gate' : 'gates'}`
+        : null;
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-evidence-border bg-evidence/60 px-4 py-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -47,6 +71,15 @@ export function LockedScorecardSummary({
             </Badge>
           );
         })}
+        {extraLabel && (
+          <Badge
+            variant="outline"
+            title={summaryTitle}
+            className="border-evidence-border bg-card/80 font-mono text-[11px] tabular-nums text-evidence-ink"
+          >
+            {extraLabel}
+          </Badge>
+        )}
         <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
           sha256:{scorecard.hash.slice(0, 12)}
         </span>
