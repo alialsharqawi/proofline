@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "recordedAt": "2026-12-19T17:14:14.881Z",
+  "recordedAt": "2026-12-19T17:45:06.974Z",
   "asOf": "2026-12-01",
   "jd": "AI-First Full-Stack Engineer — Lanternfield Growth\n\nAbout Lanternfield Growth:\nLanternfield Growth is a 14-person growth agency running lead generation, paid acquisition, and CRM automation for local financial-services and home-services firms across North America.\n\nAbout the Role:\nWe are looking for a junior-friendly rockstar full-stack builder who can own our AI workflows, client lead-routing pipelines, and internal reporting tools. You will work directly with account leads and engineering in a fast-paced self-starter environment.\n\nRequirements:\n- 6+ years of production full-stack software engineering experience with TypeScript, Next.js, and Node.js APIs\n- 5+ years building and shipping production LLM features, AI agents, and prompt evaluation workflows\n- Proven track record building CRM integrations, webhooks, and workflow automations (HubSpot, Salesforce, Zapier/n8n, or custom APIs)\n- Strong SQL and marketing attribution reporting skills\n- Bachelor's degree in Computer Science or equivalent required\n- Strong communication skills and culture fit with a small agency team\n\nLocation & Work Style:\nRemote-first role with occasional in-office collaboration days at our Austin, TX hub.\n\nWhat You Will Work On:\n- Lead Routing: qualify and route inbound client leads in real time using LLM classification and CRM webhooks\n- Campaign Ops: keep ad-platform, landing-page, and CRM webhook syncs reliable across client accounts\n- Client Reporting: maintain TypeScript and SQL attribution dashboards showing pipeline conversion\n- Internal AI Tools: build small internal AI helpers that cut manual QA and briefing work for account managers",
   "hmNotes": "Slack dump from #hiring-eng (Sam, Head of Engineering):\n- Ignore the CS degree line in the JD — degree doesn't matter at all, we only care about shipped production work.\n- Real priority #1 is shipping reliable automations for lead routing, CRM webhooks, and practical LLM features in production. Don't need 5+ years of LLM experience (almost nobody has that) or strictly 6+ years overall — a strong mid/senior builder who ships end-to-end in a small remote team is ideal.\n- We are 100% remote — nobody goes into Austin (that in-office line was left over from an old template). What we actually require is >= 4 h daily overlap with US Eastern business hours.\n- Nice to have: SQL/attribution reporting and growth/marketing agency familiarity, not dealbreakers.\n- Hard dealbreaker: candidate must have written hands-on production code within the last 2 years (not purely VP/director oversight without recent shipping).",
@@ -3055,6 +3055,372 @@
       ]
     }
   ],
+  "postings": {
+    "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+    "baseline": {
+      "global_remote": {
+        "linkedinPost": {
+          "hook": "Ship production LLM workflows and CRM automations for a fast-growing agency. 100% remote (Global).",
+          "body": "Lanternfield Growth is looking for a Senior AI-First Full-Stack Engineer to own our production lead-routing pipelines and internal AI tools. We aren't building toy prototypes—we're shipping real-world LLM classification, extraction, and routing workflows that power lead generation for clients across North America. You will work autonomously in a small remote team, building end-to-end with TypeScript, Next.js, and Node.js. Your work will directly impact how we qualify leads in real-time and sync data across CRMs like HubSpot and Salesforce. What we're looking for: - Senior-level experience with TypeScript/Next.js APIs. - Proven track record of shipping LLM features in production. - Expertise in workflow automation and CRM integrations. - Ability to overlap at least 4 hours daily with US Eastern Time.",
+          "cta": "Apply now to build the future of automated growth operations.",
+          "hashtags": [
+            "#FullStack",
+            "#AIEngineering",
+            "#RemoteWork"
+          ]
+        },
+        "jobBoard": {
+          "title": "Senior AI-First Full-Stack Engineer",
+          "summary": "Lanternfield Growth is a growth agency running lead generation and CRM automation for financial and home-services firms. We are seeking a hands-on Senior Full-Stack Engineer to own production LLM workflows, TypeScript APIs, and complex CRM integrations that power our core business operations.",
+          "responsibilities": [
+            "Build and operate production LLM workflows for real-time lead classification and routing.",
+            "Develop and maintain typed APIs and database-backed services using TypeScript and Next.js.",
+            "Design reliable CRM and webhook automations for HubSpot, Salesforce, and ad platforms.",
+            "Maintain SQL attribution dashboards and reporting views to track pipeline conversion.",
+            "Create internal AI tools to automate manual QA and briefing tasks for account managers.",
+            "Ensure reliable data synchronization across landing pages, CRMs, and marketing tools."
+          ],
+          "mustHaves": [
+            "3-5 years of production full-stack experience with TypeScript, Next.js, and Node.js.",
+            "1-2 years of experience shipping LLM features (classification, extraction, or evals) to real users.",
+            "Proven ability to build complex integrations via webhooks and APIs (e.g., HubSpot, Salesforce).",
+            "Hands-on production coding experience within the last 2 years.",
+            "Ability to provide 4+ hours of daily overlap with US Eastern Time (UTC-5)."
+          ],
+          "niceToHaves": [
+            "Experience with SQL reporting and marketing attribution tracking.",
+            "Familiarity with the growth marketing domain or agency operations.",
+            "Experience with automation tools like n8n or Zapier for custom worker flows."
+          ],
+          "compensation": null,
+          "locationPolicy": "100% Remote (Global). Requires 4 hours of daily overlap with US Eastern Time.",
+          "howToApply": "Submit your resume and a brief summary of a production LLM feature or CRM integration you have shipped end-to-end."
+        },
+        "hnLine": "Lanternfield Growth | Senior AI-First Full-Stack Engineer | Global | Remote | TS, Next.js, LLMs | Apply via website",
+        "platforms": [
+          {
+            "platformId": "linkedin",
+            "rank": 1,
+            "why": "High concentration of senior TypeScript talent and active AI engineering communities.",
+            "signalVsNoise": "medium",
+            "postingTip": "Focus on the 'Production LLM' aspect in the headline to attract engineers tired of building prototypes."
+          },
+          {
+            "platformId": "hn_whos_hiring",
+            "rank": 2,
+            "why": "The HN community highly values 'hands-on builder' roles in small, autonomous teams.",
+            "signalVsNoise": "high",
+            "postingTip": "Keep the tech stack (TS/Next.js/LLM) prominent and mention the 4h US Eastern overlap clearly."
+          },
+          {
+            "platformId": "weworkremotely",
+            "rank": 3,
+            "why": "Top-tier platform for reaching experienced remote engineers globally.",
+            "signalVsNoise": "medium",
+            "postingTip": "Explicitly tag as 'Global' but reiterate the timezone overlap requirement in the first paragraph."
+          },
+          {
+            "platformId": "wellfound",
+            "rank": 4,
+            "why": "Strong for agency/startup-minded engineers who prefer small, high-impact teams.",
+            "signalVsNoise": "medium",
+            "postingTip": "Highlight the 'Ownership' and 'Small Team' aspects of the scorecard."
+          }
+        ],
+        "changelog": []
+      },
+      "india": {
+        "linkedinPost": {
+          "hook": "Build production AI workflows for a fast-growing agency. We're hiring a Senior AI-First Full-Stack Engineer (Remote, India).",
+          "body": "Lanternfield Growth is scaling lead-gen and CRM automation for North American firms. We need a hands-on builder to own our LLM routing and TypeScript APIs. You'll ship real-world AI features—not just prototypes—integrating HubSpot, Salesforce, and custom webhooks. We value production experience over degrees and are looking for a senior engineer who thrives in small, autonomous remote teams.",
+          "cta": "Apply now to build the future of growth automation. Link in comments.",
+          "hashtags": [
+            "#FullStack",
+            "#AI",
+            "#RemoteJobs"
+          ]
+        },
+        "jobBoard": {
+          "title": "Senior AI-First Full-Stack Engineer (Remote, India)",
+          "summary": "Join Lanternfield Growth to build and own production LLM workflows, TypeScript APIs, and CRM integrations. We are a 14-person agency automating lead generation for North American firms, looking for a senior builder to drive our technical automation roadmap.",
+          "responsibilities": [
+            "Build and operate production LLM workflows for lead classification, extraction, and routing.",
+            "Develop and maintain TypeScript/Next.js APIs and database-backed services end-to-end.",
+            "Design reliable CRM and webhook automations using HubSpot, Salesforce, or custom workers.",
+            "Maintain SQL attribution dashboards and client reporting views to track pipeline conversion.",
+            "Create internal AI tools to automate QA and briefing tasks for account managers.",
+            "Ensure reliable syncs between ad-platforms, landing pages, and CRM webhooks."
+          ],
+          "mustHaves": [
+            "3-5 years of production full-stack experience with TypeScript, Next.js, and Node.js.",
+            "1-2 years of experience shipping LLM features (classification, extraction, or routing) to production.",
+            "Proven experience building CRM integrations and webhook-based automations.",
+            "Ability to work remotely with at least 4 hours of daily overlap with US Eastern Time.",
+            "Hands-on production coding experience within the last 2 years."
+          ],
+          "niceToHaves": [
+            "Experience with SQL reporting and marketing attribution tracking.",
+            "Familiarity with growth marketing, lead generation, or agency operations."
+          ],
+          "compensation": null,
+          "locationPolicy": "100% Remote (India-based). Requires 4+ hours of daily overlap with US Eastern Time (EST).",
+          "howToApply": "Submit your portfolio or GitHub showing production work and a brief summary of your LLM experience."
+        },
+        "hnLine": "Lanternfield Growth | Senior AI Full-Stack Engineer | Remote (India) | TypeScript, Next.js, LLMs, CRM | 4h US Eastern overlap | Apply via link",
+        "platforms": [
+          {
+            "platformId": "instahyre",
+            "rank": 1,
+            "why": "High-signal platform specifically for tech talent in India with strong filtering for senior roles.",
+            "signalVsNoise": "high",
+            "postingTip": "Highlight your production LLM experience in the 'Achievements' section to stand out."
+          },
+          {
+            "platformId": "linkedin",
+            "rank": 2,
+            "why": "Essential for reaching the broad senior developer market in India.",
+            "signalVsNoise": "medium",
+            "postingTip": "Use the 'Remote' location filter and specify the US Eastern overlap in the first two lines."
+          },
+          {
+            "platformId": "cutshort",
+            "rank": 3,
+            "why": "Effective for finding senior developers in India who are active in the startup ecosystem.",
+            "signalVsNoise": "high",
+            "postingTip": "Focus on the 'AI-First' aspect of the role to attract developers looking for modern tech stacks."
+          },
+          {
+            "platformId": "wellfound",
+            "rank": 4,
+            "why": "Strong for agency and startup-minded builders who value autonomy.",
+            "signalVsNoise": "medium",
+            "postingTip": "Clearly state that no degree is required to attract high-quality self-taught talent."
+          }
+        ],
+        "changelog": []
+      },
+      "mena_us": {
+        "linkedinPost": {
+          "hook": "Build the AI-driven engine behind high-growth lead generation.",
+          "body": "Lanternfield Growth is hiring a Senior AI-First Full-Stack Engineer to own production LLM workflows and CRM integrations. We are a 14-person agency scaling lead generation for North American services. You will build real-time routing, automated campaign operations, and internal AI tools using TypeScript and Next.js. This is a 100% remote role requiring 4+ hours of daily overlap with US Eastern time. We value shipped production code over degrees or buzzwords.",
+          "cta": "Apply now to build production-grade AI workflows in a high-ownership environment.",
+          "hashtags": [
+            "#FullStack",
+            "#LLM",
+            "#RemoteWork"
+          ]
+        },
+        "jobBoard": {
+          "title": "Senior AI-First Full-Stack Engineer",
+          "summary": "Join Lanternfield Growth to build and scale production LLM workflows, TypeScript APIs, and CRM integrations. You will own the technical infrastructure that qualifies and routes leads for North American financial and home-services firms in a high-autonomy, remote-first environment.",
+          "responsibilities": [
+            "Qualify and route inbound leads in real time using LLM classification and CRM webhooks.",
+            "Maintain reliable syncs between ad platforms, landing pages, and CRM systems.",
+            "Build internal AI tools to automate QA and briefing tasks for account managers.",
+            "Develop and maintain TypeScript and SQL dashboards for marketing attribution.",
+            "Ship features autonomously in a small, fast-paced remote team environment."
+          ],
+          "mustHaves": [
+            "3-5 years of production full-stack experience with TypeScript, Next.js, and Node.js.",
+            "1-2 years of experience shipping production LLM features (classification, routing, or evals).",
+            "Proven track record building CRM integrations and webhook automations (HubSpot, Salesforce, or n8n).",
+            "Ability to overlap at least 4 hours daily with US Eastern Time (UTC-5).",
+            "Hands-on production coding experience within the last 2 years."
+          ],
+          "niceToHaves": [
+            "Experience with SQL reporting and marketing attribution tracking.",
+            "Familiarity with the growth marketing or lead generation domain."
+          ],
+          "compensation": null,
+          "locationPolicy": "100% Remote. Candidates must be based in MENA or US regions with 4+ hours daily overlap with US Eastern Time.",
+          "howToApply": "Submit your portfolio or GitHub profile highlighting production LLM and integration work via our careers page."
+        },
+        "hnLine": "Lanternfield Growth | Senior AI-First Full-Stack Engineer | MENA/US | Remote | https://lanternfield.growth/careers",
+        "platforms": [
+          {
+            "platformId": "linkedin",
+            "rank": 1,
+            "why": "Primary channel for reaching senior full-stack talent in both US and MENA regions.",
+            "signalVsNoise": "high",
+            "postingTip": "Focus on the 'AI-First' aspect in the headline to attract engineers moving away from legacy CRUD work."
+          },
+          {
+            "platformId": "wellfound",
+            "rank": 2,
+            "why": "Strongest platform for startup-minded engineers who value autonomy and remote work.",
+            "signalVsNoise": "high",
+            "postingTip": "Tag the role with 'Generative AI' and 'Automation' to hit relevant candidate filters."
+          },
+          {
+            "platformId": "hn_whos_hiring",
+            "rank": 3,
+            "why": "Direct access to high-signal technical talent interested in production LLM implementations.",
+            "signalVsNoise": "high",
+            "postingTip": "Ensure the tech stack (TS/Next.js) is prominent in the first sentence."
+          },
+          {
+            "platformId": "weworkremotely",
+            "rank": 4,
+            "why": "Top-tier board for global remote talent specifically looking for US-based companies.",
+            "signalVsNoise": "medium",
+            "postingTip": "Clearly state the 4-hour US Eastern overlap requirement to filter out incompatible timezones early."
+          },
+          {
+            "platformId": "bayt",
+            "rank": 5,
+            "why": "Leading platform for reaching experienced engineering talent within the MENA region.",
+            "signalVsNoise": "medium",
+            "postingTip": "Highlight the US-based client work and the remote nature of the role."
+          }
+        ],
+        "changelog": []
+      }
+    },
+    "rewritten": {
+      "global_remote": {
+        "linkedinPost": {
+          "hook": "Own production LLM workflows end-to-end. We are hiring a Senior Full-Stack Engineer for a high-autonomy, 100% remote role.",
+          "body": "Lanternfield Growth is looking for a Senior AI-First Full-Stack Engineer who thrives in small, autonomous remote teams. We are not building toy prototypes—we are shipping production LLM classification, extraction, and routing workflows that power lead generation for clients across North America. You will have full ownership of our TypeScript/Next.js stack, building reliable CRM integrations and internal AI tools without hand-holding. If you are a hands-on builder who has shipped real-world AI features and enjoys the independence of a 14-person agency, let's talk. Requirements: Senior-level TypeScript/Next.js expertise, 1-2 years of production LLM experience, and a track record of shipping autonomously in remote environments. Must overlap 4+ hours daily with US Eastern Time.",
+          "cta": "Apply now to take full ownership of our AI-driven growth engine.",
+          "hashtags": [
+            "#RemoteEngineering",
+            "#AIOps",
+            "#TypeScript"
+          ]
+        },
+        "jobBoard": {
+          "title": "Senior AI-First Full-Stack Engineer (Global Remote)",
+          "summary": "Lanternfield Growth is a high-impact growth agency. We are seeking a Senior Full-Stack Engineer to take full ownership of our production AI workflows and CRM integrations. This is a role for a self-directed builder who excels in small remote teams and wants to own the entire lifecycle of LLM-powered lead routing and automation tools.",
+          "responsibilities": [
+            "Own the end-to-end development of production LLM workflows for real-time lead classification.",
+            "Architect and maintain typed APIs and database services using TypeScript and Next.js.",
+            "Design and ship autonomous CRM integrations (HubSpot, Salesforce) and webhook automations.",
+            "Build internal AI helpers to automate manual QA and briefing tasks for account managers.",
+            "Maintain SQL attribution dashboards to provide clear visibility into pipeline conversion.",
+            "Operate with high autonomy in a small team, ensuring 4+ hours of daily US Eastern overlap."
+          ],
+          "mustHaves": [
+            "3-5 years of production full-stack experience with TypeScript, Next.js, and Node.js.",
+            "1-2 years of experience shipping production LLM features (classification, extraction, or evals).",
+            "Proven track record of ownership and autonomous delivery in small remote teams.",
+            "Hands-on production coding experience within the last 24 months.",
+            "Ability to overlap at least 4 hours daily with US Eastern Time (UTC-5)."
+          ],
+          "niceToHaves": [
+            "Experience with SQL reporting and marketing attribution tracking.",
+            "Familiarity with growth marketing funnels or agency operations.",
+            "Experience with custom worker flows or automation platforms like n8n/Zapier."
+          ],
+          "compensation": null,
+          "locationPolicy": "100% Remote (Global). Requires 4 hours of daily overlap with US Eastern Time.",
+          "howToApply": "Submit your resume and a brief description of a production LLM feature or CRM integration you shipped autonomously in the last 2 years."
+        },
+        "hnLine": "Lanternfield Growth | Senior AI-First Full-Stack Engineer | Global | Remote | TS, Next.js, LLMs | Ownership-focused role",
+        "platforms": [
+          {
+            "platformId": "weworkremotely",
+            "rank": 1,
+            "why": "Top-tier for finding senior engineers who value the autonomy and ownership emphasized in this role.",
+            "signalVsNoise": "high",
+            "postingTip": "Highlight the 'Ownership' and 'Small Team' aspects in the first two sentences."
+          },
+          {
+            "platformId": "hn_whos_hiring",
+            "rank": 2,
+            "why": "The HN audience responds well to 'no-fluff' roles that prioritize shipping production code over management.",
+            "signalVsNoise": "high",
+            "postingTip": "Lead with the tech stack and the fact that these are production LLM workflows, not prototypes."
+          },
+          {
+            "platformId": "linkedin",
+            "rank": 3,
+            "why": "Broad reach for senior TypeScript talent, though requires careful filtering for the remote ownership requirement.",
+            "signalVsNoise": "medium",
+            "postingTip": "Use the 'Senior' seniority filter and explicitly mention the US Eastern overlap in the header."
+          },
+          {
+            "platformId": "wellfound",
+            "rank": 4,
+            "why": "Strong for agency and startup-minded builders who are comfortable with the 14-person team size.",
+            "signalVsNoise": "medium",
+            "postingTip": "Emphasize the direct impact on business workflow nodes like Lead Routing and Campaign Ops."
+          }
+        ],
+        "changelog": [
+          {
+            "change": "Added explicit 'ownership' and 'autonomous delivery' language to the summary and must-haves to attract candidates with small-team experience.",
+            "diagnosticKey": "gapRate_C4"
+          },
+          {
+            "change": "Clarified that LLM experience must be 'production' (classification/extraction) rather than prototypes to filter for higher-signal candidates.",
+            "diagnosticKey": "gapRate_C1"
+          },
+          {
+            "change": "Removed all 'junior-friendly' and 'rockstar' references, anchoring the role strictly at the Senior level to reduce mismatch.",
+            "diagnosticKey": "seniorityMismatchRate"
+          },
+          {
+            "change": "Added a specific 'How to Apply' prompt asking for recent production work to verify hands-on status early in the funnel.",
+            "diagnosticKey": "unknownRate_C7"
+          }
+        ]
+      }
+    },
+    "traces": {
+      "baseline": {
+        "global_remote": [
+          {
+            "stage": "posting",
+            "model": "gemini-3-flash-preview",
+            "latencyMs": 9299,
+            "inputTokens": 2128,
+            "outputTokens": 1701,
+            "estCostUsd": null,
+            "cache": "fixture",
+            "promptVersion": "posting-v1"
+          }
+        ],
+        "india": [
+          {
+            "stage": "posting",
+            "model": "gemini-3-flash-preview",
+            "latencyMs": 9731,
+            "inputTokens": 2122,
+            "outputTokens": 2064,
+            "estCostUsd": null,
+            "cache": "fixture",
+            "promptVersion": "posting-v1"
+          }
+        ],
+        "mena_us": [
+          {
+            "stage": "posting",
+            "model": "gemini-3-flash-preview",
+            "latencyMs": 12004,
+            "inputTokens": 2133,
+            "outputTokens": 2527,
+            "estCostUsd": null,
+            "cache": "fixture",
+            "promptVersion": "posting-v1"
+          }
+        ]
+      },
+      "rewritten": {
+        "global_remote": [
+          {
+            "stage": "posting",
+            "model": "gemini-3-flash-preview",
+            "latencyMs": 10942,
+            "inputTokens": 3534,
+            "outputTokens": 2178,
+            "estCostUsd": null,
+            "cache": "fixture",
+            "promptVersion": "posting-v1"
+          }
+        ]
+      }
+    }
+  },
   "traces": [
     {
       "stage": "intake",

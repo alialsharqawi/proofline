@@ -128,6 +128,49 @@ type RecordedCandidate = {
   traces: TraceStage[];
 };
 
+type Region = 'global_remote' | 'india' | 'mena_us';
+
+type Posting = {
+  linkedinPost: {
+    hook: string;
+    body: string;
+    cta: string;
+    hashtags: string[];
+  };
+  jobBoard: {
+    title: string;
+    summary: string;
+    responsibilities: string[];
+    mustHaves: string[];
+    niceToHaves: string[];
+    compensation: string | null;
+    locationPolicy: string;
+    howToApply: string;
+  };
+  hnLine: string;
+  platforms: Array<{
+    platformId: string;
+    rank: number;
+    why: string;
+    signalVsNoise: 'high' | 'medium' | 'low';
+    postingTip: string;
+  }>;
+  changelog: Array<{
+    change: string;
+    diagnosticKey: string;
+  }>;
+};
+
+type RecordedPostings = {
+  scorecardHash: string;
+  baseline: Partial<Record<Region, Posting>>;
+  rewritten: Partial<Record<Region, Posting>>;
+  traces: {
+    baseline: Partial<Record<Region, TraceStage[]>>;
+    rewritten: Partial<Record<Region, TraceStage[]>>;
+  };
+};
+
 type RecordedDemo = {
   version: 1;
   recordedAt: string;
@@ -164,6 +207,7 @@ type RecordedDemo = {
     hash: string;
   };
   candidates: RecordedCandidate[];
+  postings?: RecordedPostings;
   traces: TraceStage[];
 };
 
@@ -424,6 +468,361 @@ function applyLinkVerdictsLocal(
   });
 }
 
+const ENTAIL_FACTORS: Record<string, number> = {
+  entails: 1,
+  partial: 0.6,
+  unchecked: 0.8,
+  weak_or_unrelated: 0,
+  no_evidence: 0,
+};
+
+const STRENGTH_FACTORS: Record<string, number> = {
+  artifact_verified: 1,
+  concrete_scope_or_metric: 1,
+  buzzword_only: 0.5,
+  none: 0,
+};
+
+function computePoolDiagnosticsLocal(
+  scorecard: RecordedDemo['scorecard'],
+  candidates: RecordedCandidate[],
+) {
+  let excludedDuplicates = 0;
+  let excludedParseFailures = 0;
+  const active: RecordedCandidate[] = [];
+
+  for (const cand of candidates) {
+    if (cand.status === 'duplicate' || cand.duplicateOfId !== null) {
+      excludedDuplicates += 1;
+      continue;
+    }
+    if (cand.status === 'parse_failed' || cand.parse.quality.level === 'fail') {
+      excludedParseFailures += 1;
+      continue;
+    }
+    if (
+      cand.status === 'scored' &&
+      cand.scoreData &&
+      cand.scoredAgainstHash === scorecard.hash
+    ) {
+      active.push(cand);
+    }
+  }
+
+  const N = active.length;
+  const tierMix = {
+    strong_yes: 0,
+    worth_a_call: 0,
+    needs_human_check: 0,
+    not_a_fit: 0,
+  };
+  const dealbreakers = scorecard.criteria.filter((c) => c.dealbreaker);
+  const nonGateMusts = scorecard.criteria.filter(
+    (c) => c.priority === 'must' && !c.dealbreaker,
+  );
+  const dbFail = new Map<string, number>();
+  const dbUnk = new Map<string, number>();
+  const mustGap = new Map<string, number>();
+  for (const d of dealbreakers) {
+    dbFail.set(d.id, 0);
+    dbUnk.set(d.id, 0);
+  }
+  for (const m of nonGateMusts) {
+    mustGap.set(m.id, 0);
+  }
+
+  const slug = (s: string) =>
+    s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const targetFamily = slug(scorecard.roleFamily);
+  let roleMismatchCount = 0;
+  let seniorityMismatchCount = 0;
+  let seniorityUnknownCount = 0;
+
+  for (const cand of active) {
+    const sd = cand.scoreData!;
+    const evalById = new Map(sd.llm.criteria.map((e) => [e.criterionId, e]));
+    const verifById = new Map(sd.verification.map((v) => [v.criterionId, v]));
+
+    let wEff = 0;
+    let wQual = 0;
+    let wUp = 0;
+    let hasFailGate = false;
+    let hasUnkGate = false;
+    let downgraded = 0;
+    const effById = new Map<string, number>();
+
+    for (const c of scorecard.criteria) {
+      const ev = evalById.get(c.id);
+      const vf = verifById.get(c.id);
+      const rawScore = ev?.score ?? 0;
+      const evidenceState = ev?.evidenceState ?? 'absent';
+      const quoteVerified = vf?.quoteState === 'verified_span';
+      const entailment = vf?.entailment ?? 'no_evidence';
+      const artifact = vf?.artifact ?? 'none';
+      const quote = ev?.quote ?? '';
+      const hasMetric =
+        /\d+(\.\d+)?\s?(%|x|k|m|users|clients|leads|hours|hrs|ms|requests|workflows)\b|\$\s?\d/i.test(
+          quote,
+        );
+      const strength =
+        artifact === 'verified_in_artifact'
+          ? 'artifact_verified'
+          : quote.trim().length === 0
+            ? 'none'
+            : ev?.evidenceStrength === 'concrete_scope_or_metric' || hasMetric
+              ? 'concrete_scope_or_metric'
+              : 'buzzword_only';
+
+      const forcedZero =
+        evidenceState !== 'present' ||
+        !quoteVerified ||
+        entailment === 'weak_or_unrelated' ||
+        entailment === 'no_evidence' ||
+        artifact === 'contradiction';
+      const eff = forcedZero
+        ? 0
+        : strength === 'buzzword_only'
+          ? Math.min(rawScore, 1)
+          : rawScore;
+      effById.set(c.id, eff);
+
+      const q =
+        forcedZero || rawScore === 0
+          ? 0
+          : artifact === 'verified_in_artifact'
+            ? 1
+            : (ENTAIL_FACTORS[entailment] ?? 0) * (STRENGTH_FACTORS[strength] ?? 0);
+
+      if (
+        (c.priority === 'must' || c.weight >= 15) &&
+        rawScore >= 2 &&
+        forcedZero &&
+        evidenceState !== 'contradicted'
+      ) {
+        downgraded += 1;
+      }
+
+      if (c.dealbreaker) {
+        const entOk = entailment === 'entails' || entailment === 'partial';
+        if (eff >= c.gateMin && entOk) {
+          // pass
+        } else if (evidenceState === 'contradicted' && quoteVerified && entOk) {
+          hasFailGate = true;
+          dbFail.set(c.id, (dbFail.get(c.id) ?? 0) + 1);
+        } else {
+          hasUnkGate = true;
+          dbUnk.set(c.id, (dbUnk.get(c.id) ?? 0) + 1);
+        }
+      }
+
+      wEff += c.weight * eff;
+      wQual += c.weight * q;
+      if (q < 0.6) wUp += c.weight * (3 - eff);
+    }
+
+    const fit = Math.min(100, Math.max(0, wEff / 3));
+    const coverage = Math.min(100, Math.max(0, wQual));
+    const upside = Math.min(100, Math.max(fit, fit + wUp / 3));
+    let tier: keyof typeof tierMix;
+    if (hasFailGate) tier = 'not_a_fit';
+    else if (hasUnkGate || downgraded > 0) tier = 'needs_human_check';
+    else if (fit >= 70 && coverage >= 60) tier = 'strong_yes';
+    else if (fit >= 45 || (upside >= 70 && coverage < 60)) tier = 'worth_a_call';
+    else if (cand.parse.quality.level === 'warn') tier = 'needs_human_check';
+    else tier = 'not_a_fit';
+    tierMix[tier] += 1;
+
+    for (const m of nonGateMusts) {
+      if ((effById.get(m.id) ?? 0) <= 1) {
+        mustGap.set(m.id, (mustGap.get(m.id) ?? 0) + 1);
+      }
+    }
+
+    if (slug(sd.llm.candidate.roleFamily) !== targetFamily) {
+      roleMismatchCount += 1;
+    }
+    const yrs = sd.llm.candidate.yearsExperience;
+    if (yrs === null || !Number.isFinite(yrs)) {
+      seniorityUnknownCount += 1;
+    } else if (yrs < 5 || yrs > 12) {
+      seniorityMismatchCount += 1;
+    }
+  }
+
+  const ratio = (cnt: number) => (N === 0 ? 0 : cnt / N);
+  const signalRatio = ratio(tierMix.strong_yes + tierMix.worth_a_call);
+  const roleMismatchRate = ratio(roleMismatchCount);
+  const seniorityMismatchRate = ratio(seniorityMismatchCount);
+
+  const metrics: Record<string, number> = {
+    signalRatio,
+    roleMismatchRate,
+    seniorityMismatchRate,
+  };
+  const leaks: Array<{
+    diagnosticKey: string;
+    label: string;
+    score: number;
+    rate: number;
+    kind: 'dealbreaker' | 'must_gap' | 'role_mismatch' | 'seniority_mismatch';
+  }> = [];
+
+  const dealbreakerRates = dealbreakers.map((d) => {
+    const failCount = dbFail.get(d.id) ?? 0;
+    const unknownCount = dbUnk.get(d.id) ?? 0;
+    const failRate = ratio(failCount);
+    const unknownRate = ratio(unknownCount);
+    const leakScore = failRate + 0.5 * unknownRate;
+    metrics[`failRate_${d.id}`] = failRate;
+    metrics[`unknownRate_${d.id}`] = unknownRate;
+    const useFail = failRate >= 0.5 * unknownRate;
+    leaks.push({
+      diagnosticKey: useFail ? `failRate_${d.id}` : `unknownRate_${d.id}`,
+      label: useFail ? `${d.name} (gate fail)` : `${d.name} (gate unknown)`,
+      score: leakScore,
+      rate: useFail ? failRate : unknownRate,
+      kind: 'dealbreaker',
+    });
+    return {
+      criterionId: d.id,
+      name: d.name,
+      failCount,
+      unknownCount,
+      failRate,
+      unknownRate,
+      leakScore,
+    };
+  });
+
+  const mustGaps = nonGateMusts.map((m) => {
+    const gapCount = mustGap.get(m.id) ?? 0;
+    const gapRate = ratio(gapCount);
+    metrics[`gapRate_${m.id}`] = gapRate;
+    leaks.push({
+      diagnosticKey: `gapRate_${m.id}`,
+      label: m.name,
+      score: gapRate,
+      rate: gapRate,
+      kind: 'must_gap',
+    });
+    return {
+      criterionId: m.id,
+      name: m.name,
+      gapCount,
+      gapRate,
+    };
+  });
+
+  leaks.push(
+    {
+      diagnosticKey: 'roleMismatchRate',
+      label: 'Role family mismatch',
+      score: roleMismatchRate,
+      rate: roleMismatchRate,
+      kind: 'role_mismatch',
+    },
+    {
+      diagnosticKey: 'seniorityMismatchRate',
+      label: 'Seniority band mismatch',
+      score: seniorityMismatchRate,
+      rate: seniorityMismatchRate,
+      kind: 'seniority_mismatch',
+    },
+  );
+
+  const kindOrder = {
+    dealbreaker: 0,
+    must_gap: 1,
+    role_mismatch: 2,
+    seniority_mismatch: 3,
+  };
+  leaks.sort((a, b) => {
+    if (Math.abs(b.score - a.score) > 1e-9) return b.score - a.score;
+    const kd = kindOrder[a.kind] - kindOrder[b.kind];
+    if (kd !== 0) return kd;
+    return a.diagnosticKey.localeCompare(b.diagnosticKey);
+  });
+
+  const topLeak = N > 0 && leaks[0] && leaks[0].score > 0 ? leaks[0] : null;
+
+  return {
+    poolSize: N,
+    excludedDuplicates,
+    excludedParseFailures,
+    tierMix,
+    signalRatio,
+    dealbreakerRates,
+    mustGaps,
+    roleMismatchCount,
+    roleMismatchRate,
+    seniorityMismatchCount,
+    seniorityMismatchRate,
+    seniorityUnknownCount,
+    topLeak,
+    metrics,
+  };
+}
+
+function assertNoLintErrors(label: string, posting: Posting) {
+  const combined = [
+    posting.linkedinPost.hook,
+    posting.linkedinPost.body,
+    posting.linkedinPost.cta,
+    posting.jobBoard.title,
+    posting.jobBoard.summary,
+    ...posting.jobBoard.responsibilities,
+    ...posting.jobBoard.mustHaves,
+    ...posting.jobBoard.niceToHaves,
+    posting.jobBoard.locationPolicy,
+    posting.jobBoard.howToApply,
+    posting.hnLine,
+  ].join('\n');
+
+  const jrRe = /\b(?:junior(?:-friendly|-level)?|entry[-\s]level)\b/gi;
+  let hasJr = false;
+  let jm: RegExpExecArray | null;
+  while ((jm = jrRe.exec(combined)) !== null) {
+    const prefix = combined.slice(Math.max(0, jm.index - 18), jm.index);
+    if (!/\bmentor(?:ing|s|ed)?\s+$/i.test(prefix)) {
+      hasJr = true;
+      break;
+    }
+  }
+  const hasFivePlus =
+    /\b([5-9]|\d{2,})\s*\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)\b/i.test(combined);
+  if (hasJr && hasFivePlus) {
+    throw new Error(`Lint error on ${label}: seniority contradiction (junior + 5+ yrs)`);
+  }
+
+  if (/\bremote\b/i.test(combined)) {
+    const locRe = /\b(?:on-?site|relocat(?:e|ion|ing)|in-?office)\b/gi;
+    let lm: RegExpExecArray | null;
+    while ((lm = locRe.exec(combined)) !== null) {
+      const start = Math.max(0, lm.index - 35);
+      const win = combined.slice(start, lm.index);
+      let bIdx = -1;
+      for (let i = win.length - 1; i >= 0; i -= 1) {
+        if (/[.;!?\n—–]/.test(win[i] ?? '')) {
+          bIdx = i;
+          break;
+        }
+      }
+      const clause = bIdx >= 0 ? win.slice(bIdx + 1) : win;
+      if (!/\b(?:no|not|never|zero|without)\b/i.test(clause)) {
+        throw new Error(`Lint error on ${label}: location contradiction (${lm[0]})`);
+      }
+    }
+  }
+
+  const lexMatch =
+    /\b(?:rockstar|ninja|guru|wizard|superstar|dominant|aggressive|young|digital native|native english|culture fit|work hard,? play hard|he will|his team)\b/i.exec(
+      combined,
+    );
+  if (lexMatch) {
+    throw new Error(`Lint warning on ${label}: inclusive lexicon hit (${lexMatch[0]})`);
+  }
+}
+
 async function postJson<T>(
   endpoint: string,
   payload: unknown,
@@ -539,10 +938,31 @@ async function main() {
     recordedByFile.set(prevCand.filename, prevCand);
   }
 
+  const postingsState: RecordedPostings =
+    existing?.postings && existing.postings.scorecardHash === scorecard.hash
+      ? {
+          scorecardHash: scorecard.hash,
+          baseline: { ...(existing.postings.baseline ?? {}) },
+          rewritten: { ...(existing.postings.rewritten ?? {}) },
+          traces: {
+            baseline: { ...(existing.postings.traces?.baseline ?? {}) },
+            rewritten: { ...(existing.postings.traces?.rewritten ?? {}) },
+          },
+        }
+      : {
+          scorecardHash: scorecard.hash,
+          baseline: {},
+          rewritten: {},
+          traces: { baseline: {}, rewritten: {} },
+        };
+
   const saveCheckpoint = async () => {
     const ordered = files
       .map((f) => recordedByFile.get(f))
       .filter((c): c is RecordedCandidate => c !== undefined);
+    const hasAnyPosting =
+      Object.keys(postingsState.baseline).length > 0 ||
+      Object.keys(postingsState.rewritten).length > 0;
     const demoPayload: RecordedDemo = {
       version: 1,
       recordedAt: new Date().toISOString(),
@@ -553,6 +973,7 @@ async function main() {
       framingAnswers,
       scorecard,
       candidates: ordered,
+      ...(hasAnyPosting ? { postings: postingsState } : {}),
       traces: intakeTraces,
     };
     await writeFile(OUTPUT_PATH, `${JSON.stringify(demoPayload, null, 2)}\n`, 'utf8');
@@ -724,7 +1145,90 @@ async function main() {
     throw new Error(`Expected 08 parse_failed, got ${corrupt?.status}`);
   }
 
-  console.log(`\nSaved ${OUTPUT_PATH} (${files.length} candidates, scorecard hash ${scorecard.hash.slice(0, 12)}).`);
+  // Record 4 postings (3 baseline regions + 1 rewritten global_remote)
+  console.log('\n--- Recording Posting Studio Fixtures ---');
+  const orderedCandidates = files
+    .map((f) => recordedByFile.get(f))
+    .filter((c): c is RecordedCandidate => c !== undefined);
+  const diagnostics = computePoolDiagnosticsLocal(scorecard, orderedCandidates);
+  console.log(
+    `Computed diagnostics: N=${diagnostics.poolSize}, signalRatio=${diagnostics.signalRatio}, topLeak=${diagnostics.topLeak?.diagnosticKey ?? 'none'} (${diagnostics.topLeak?.score ?? 0})`,
+  );
+
+  const intakeConflicts =
+    ((intake as { conflicts?: unknown[] })?.conflicts ?? []) as unknown[];
+
+  const regions: Region[] = ['global_remote', 'india', 'mena_us'];
+  for (const region of regions) {
+    if (postingsState.baseline[region] && !args.includes('--fresh-postings')) {
+      console.log(`Skipping checkpointed baseline posting (${region})`);
+      continue;
+    }
+    console.log(`Recording /api/posting baseline (${region})...`);
+    const res = await postJson<Posting>('/api/posting', {
+      jd: roleFixture.jd,
+      scorecard,
+      region,
+      diagnostics: null,
+      currentPosting: null,
+      intakeConflicts,
+    });
+    assertNoLintErrors(`baseline.${region}`, res.data);
+    postingsState.baseline[region] = res.data;
+    postingsState.traces.baseline[region] = normalizeTraces(res.trace);
+    await saveCheckpoint();
+    await sleep(PACE_MS);
+  }
+
+  if (
+    !postingsState.rewritten.global_remote ||
+    args.includes('--fresh-postings')
+  ) {
+    console.log('Recording /api/posting rewrite (global_remote)...');
+    const res = await postJson<Posting>('/api/posting', {
+      jd: roleFixture.jd,
+      scorecard,
+      region: 'global_remote',
+      diagnostics,
+      currentPosting: postingsState.baseline.global_remote ?? null,
+      intakeConflicts,
+    });
+    assertNoLintErrors('rewritten.global_remote', res.data);
+    postingsState.rewritten.global_remote = res.data;
+    postingsState.traces.rewritten.global_remote = normalizeTraces(res.trace);
+    await saveCheckpoint();
+  } else {
+    console.log('Skipping checkpointed rewritten posting (global_remote)');
+  }
+
+  // Validate all recorded postings & changelog keys
+  for (const region of regions) {
+    const p = postingsState.baseline[region];
+    if (!p) throw new Error(`Missing baseline posting for ${region}`);
+    assertNoLintErrors(`baseline.${region}`, p);
+  }
+  const rewritten = postingsState.rewritten.global_remote;
+  if (!rewritten) {
+    throw new Error('Missing rewritten.global_remote posting');
+  }
+  assertNoLintErrors('rewritten.global_remote', rewritten);
+  if (rewritten.changelog.length < 1) {
+    throw new Error('Expected rewritten.global_remote.changelog.length >= 1');
+  }
+  for (const item of rewritten.changelog) {
+    if (!Object.prototype.hasOwnProperty.call(diagnostics.metrics, item.diagnosticKey)) {
+      throw new Error(
+        `Invalid changelog diagnosticKey "${item.diagnosticKey}" not in diagnostics.metrics`,
+      );
+    }
+  }
+  console.log(
+    `Verified rewritten.global_remote changelog (${rewritten.changelog.length} validated entries): ${rewritten.changelog.map((c) => c.diagnosticKey).join(', ')}`,
+  );
+
+  console.log(
+    `\nSaved ${OUTPUT_PATH} (${files.length} candidates + 4 postings, scorecard hash ${scorecard.hash.slice(0, 12)}).`,
+  );
 }
 
 main().catch((err) => {

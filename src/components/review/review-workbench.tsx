@@ -3,12 +3,15 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
+  BarChart3,
   Copy,
   FileWarning,
   Link2,
   RotateCcw,
   ShieldAlert,
 } from 'lucide-react';
+import { PoolDiagnosticsPanel } from '@/components/posting/pool-diagnostics-panel';
 import { ImpactMapStrip } from '@/components/review/impact-map-strip';
 import {
   InspectionDrawers,
@@ -27,6 +30,7 @@ import {
   getEffectiveWeights,
   selectCalibrationPairs,
 } from '@/lib/engine/calibration';
+import { computePoolDiagnostics } from '@/lib/engine/diagnostics';
 import { selectTopEvidence } from '@/lib/engine/evidence';
 import { computeFlipCondition } from '@/lib/engine/flip';
 import { computeImpactMap } from '@/lib/engine/impact';
@@ -125,10 +129,13 @@ export function ReviewWorkbench({
     setCalibrationPicks,
     resetCalibration,
     setProofLensCollapsed,
+    setActiveStep,
   } = useProoflineStore();
 
   // Closed by default so initial Review view shows only Proof Lens + Ranked List + 5 Beats + Impact Map.
   const [activeDrawer, setActiveDrawer] = useState<ReviewDrawerTab | null>(null);
+  // Secondary global pool tab (Spec §7): closed by default.
+  const [poolTabOpen, setPoolTabOpen] = useState(false);
 
   const effectiveWeights = useMemo(
     () => getEffectiveWeights(scorecard, weightsOverride),
@@ -299,6 +306,23 @@ export function ReviewWorkbench({
       weightsOverride,
     });
   }, [scorecard, selectedRecord, weightsOverride]);
+
+  const poolDiagnostics = useMemo(
+    () =>
+      computePoolDiagnostics({
+        scorecard,
+        candidates: candidates.map((c) => ({
+          candidateId: c.id,
+          status: c.status,
+          duplicateOfId: c.duplicateOfId,
+          parseQuality: c.parse?.quality.level ?? 'ok',
+          scoredAgainstHash: c.scoredAgainstHash,
+          scoreData: c.scoreData,
+        })),
+        weightsOverride,
+      }),
+    [scorecard, candidates, weightsOverride],
+  );
 
   if (!selectedRanked || !selectedRecord || !selectedRecord.scoreData) {
     return (
@@ -792,6 +816,63 @@ export function ReviewWorkbench({
         onSetCalibrationPicks={setCalibrationPicks}
         onResetCalibration={resetCalibration}
       />
+
+      {/* Secondary Global Pool Tabs (Spec §7: closed by default) */}
+      <section
+        data-testid="global-pool-tabs"
+        className="flex flex-col gap-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+              Global Pool
+            </span>
+            <Button
+              size="xs"
+              variant={poolTabOpen ? 'default' : 'outline'}
+              data-testid="global-tab-pool-diagnostics"
+              aria-expanded={poolTabOpen}
+              onClick={() => setPoolTabOpen((prev) => !prev)}
+            >
+              <BarChart3 className="size-3.5" />
+              <span>Pool Diagnostics</span>
+            </Button>
+          </div>
+          {poolDiagnostics.poolSize >= 1 && (
+            <Button
+              size="xs"
+              variant="ghost"
+              data-testid="review-goto-posting-rewrite"
+              onClick={() => setActiveStep('posting')}
+              className="text-primary hover:bg-accent"
+            >
+              <span>Diagnose &amp; Rewrite in Posting Studio</span>
+              <ArrowRight className="size-3.5" />
+            </Button>
+          )}
+        </div>
+
+        {poolTabOpen && (
+          <div data-testid="global-panel-pool-diagnostics" className="space-y-3">
+            <PoolDiagnosticsPanel
+              diagnostics={poolDiagnostics}
+              calibrated={weightsOverride !== null}
+            />
+            {poolDiagnostics.poolSize >= 1 && (
+              <div className="flex justify-end">
+                <Button
+                  size="sm"
+                  data-testid="pool-panel-goto-posting-btn"
+                  onClick={() => setActiveStep('posting')}
+                >
+                  <span>Diagnose &amp; Rewrite in Posting Studio</span>
+                  <ArrowRight className="size-3.5" />
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

@@ -623,3 +623,186 @@ export const ScoreResponseDataSchema = z.object({
   missingCriterionIds: z.array(z.string()),
 });
 export type ScoreResponseData = z.infer<typeof ScoreResponseDataSchema>;
+
+// ---------- Posting Studio & Pool Diagnostics (T6, strong model) ----------
+export const PlatformIdSchema = z.enum([
+  'linkedin',
+  'wellfound',
+  'hn_whos_hiring',
+  'weworkremotely',
+  'remoteok',
+  'indeed',
+  'builtin',
+  'naukri',
+  'instahyre',
+  'cutshort',
+  'bayt',
+  'wuzzuf',
+  'gulftalent',
+  'github_discussions_communities',
+]);
+export type PlatformId = z.infer<typeof PlatformIdSchema>;
+
+export const SignalVsNoiseSchema = z.enum(['high', 'medium', 'low']);
+export type SignalVsNoise = z.infer<typeof SignalVsNoiseSchema>;
+
+export const PlatformRecommendationSchema = z.object({
+  platformId: PlatformIdSchema,
+  rank: z.number().int().min(1).max(5),
+  why: z.string().max(200),
+  signalVsNoise: SignalVsNoiseSchema,
+  postingTip: z.string().max(140),
+});
+export type PlatformRecommendation = z.infer<
+  typeof PlatformRecommendationSchema
+>;
+
+export const PostingChangelogItemSchema = z.object({
+  change: z.string().max(160),
+  diagnosticKey: z.string().max(40),
+});
+export type PostingChangelogItem = z.infer<typeof PostingChangelogItemSchema>;
+
+export const PostingSchema = z.object({
+  linkedinPost: z.object({
+    hook: z.string().max(140),
+    body: z.string().max(1100),
+    cta: z.string().max(140),
+    hashtags: z.array(z.string().max(30)).max(3),
+  }),
+  jobBoard: z.object({
+    title: z.string().max(80),
+    summary: z.string().max(400),
+    responsibilities: z.array(z.string().max(160)).min(4).max(7),
+    mustHaves: z.array(z.string().max(140)).min(3).max(6),
+    niceToHaves: z.array(z.string().max(140)).max(4),
+    compensation: z.string().max(120).nullable(),
+    locationPolicy: z.string().max(160),
+    howToApply: z.string().max(200),
+  }),
+  hnLine: z.string().max(300),
+  platforms: z.array(PlatformRecommendationSchema).min(3).max(5),
+  changelog: z.array(PostingChangelogItemSchema).max(6),
+});
+export type Posting = z.infer<typeof PostingSchema>;
+
+/**
+ * Strict-mode friendly LLM-facing schema for Posting Studio:
+ * plain objects, all keys required, `.nullable()` instead of `.optional()`,
+ * `PlatformIdSchema` enum, no `.min`/`.max`/`.refine`.
+ * Post-call `normalizePosting()` enforces all length/count bounds and diagnostic keys.
+ */
+export const PostingLLMOutputSchema = z.object({
+  linkedinPost: z.object({
+    hook: z.string(),
+    body: z.string(),
+    cta: z.string(),
+    hashtags: z.array(z.string()),
+  }),
+  jobBoard: z.object({
+    title: z.string(),
+    summary: z.string(),
+    responsibilities: z.array(z.string()),
+    mustHaves: z.array(z.string()),
+    niceToHaves: z.array(z.string()),
+    compensation: z.string().nullable(),
+    locationPolicy: z.string(),
+    howToApply: z.string(),
+  }),
+  hnLine: z.string(),
+  platforms: z.array(
+    z.object({
+      platformId: PlatformIdSchema,
+      rank: z.number(),
+      why: z.string(),
+      signalVsNoise: SignalVsNoiseSchema,
+      postingTip: z.string(),
+    }),
+  ),
+  changelog: z.array(
+    z.object({
+      change: z.string(),
+      diagnosticKey: z.string(),
+    }),
+  ),
+});
+export type PostingLLMOutput = z.infer<typeof PostingLLMOutputSchema>;
+
+export const PoolDiagnosticsTopLeakSchema = z.object({
+  diagnosticKey: z.string(),
+  label: z.string(),
+  score: z.number().min(0),
+  rate: z.number().min(0),
+  kind: z.enum([
+    'dealbreaker',
+    'must_gap',
+    'role_mismatch',
+    'seniority_mismatch',
+  ]),
+});
+export type PoolDiagnosticsTopLeak = z.infer<
+  typeof PoolDiagnosticsTopLeakSchema
+>;
+
+export const PoolDiagnosticsSchema = z.object({
+  poolSize: z.number().int().nonnegative(),
+  excludedDuplicates: z.number().int().nonnegative(),
+  excludedParseFailures: z.number().int().nonnegative(),
+  tierMix: z.object({
+    strong_yes: z.number().int().nonnegative(),
+    worth_a_call: z.number().int().nonnegative(),
+    needs_human_check: z.number().int().nonnegative(),
+    not_a_fit: z.number().int().nonnegative(),
+  }),
+  signalRatio: z.number().min(0).max(1),
+  dealbreakerRates: z.array(
+    z.object({
+      criterionId: z.string(),
+      name: z.string(),
+      failCount: z.number().int().nonnegative(),
+      unknownCount: z.number().int().nonnegative(),
+      failRate: z.number().min(0).max(1),
+      unknownRate: z.number().min(0).max(1),
+      leakScore: z.number().min(0),
+    }),
+  ),
+  mustGaps: z.array(
+    z.object({
+      criterionId: z.string(),
+      name: z.string(),
+      gapCount: z.number().int().nonnegative(),
+      gapRate: z.number().min(0).max(1),
+    }),
+  ),
+  roleMismatchCount: z.number().int().nonnegative(),
+  roleMismatchRate: z.number().min(0).max(1),
+  seniorityMismatchCount: z.number().int().nonnegative(),
+  seniorityMismatchRate: z.number().min(0).max(1),
+  seniorityUnknownCount: z.number().int().nonnegative(),
+  topLeak: PoolDiagnosticsTopLeakSchema.nullable(),
+  metrics: z.record(z.string(), z.number()),
+});
+export type PoolDiagnostics = z.infer<typeof PoolDiagnosticsSchema>;
+
+export const PostingRequestSchema = z.object({
+  jd: z
+    .string()
+    .trim()
+    .min(50, 'Job description must be at least 50 characters.')
+    .max(12_000, 'Job description must be 12,000 characters or fewer.'),
+  scorecard: ScorecardSchema,
+  region: RegionSchema,
+  diagnostics: PoolDiagnosticsSchema.nullable()
+    .optional()
+    .transform((v) => v ?? null),
+  currentPosting: PostingSchema.nullable()
+    .optional()
+    .transform((v) => v ?? null),
+  intakeConflicts: z
+    .array(IntakeConflictSchema)
+    .max(6)
+    .nullable()
+    .optional()
+    .transform((v) => v ?? null),
+});
+export type PostingRequest = z.infer<typeof PostingRequestSchema>;
