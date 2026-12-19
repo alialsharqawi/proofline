@@ -525,6 +525,69 @@ export const ExtractedLinkSchema = z.object({
 });
 export type ExtractedLink = z.infer<typeof ExtractedLinkSchema>;
 
+// ---------- Proof of Work ----------
+export const LinkVerdictValueSchema = z.enum([
+  'verified_in_artifact',
+  'claim_only',
+  'contradiction',
+  'profile_only',
+  'reachable',
+  'unverified_reachable',
+  'unreachable',
+  'blocked',
+]);
+export type LinkVerdictValue = z.infer<typeof LinkVerdictValueSchema>;
+
+export const LinkCacheSourceSchema = z.enum(['live', 'snapshot', 'rate_limited']);
+export type LinkCacheSource = z.infer<typeof LinkCacheSourceSchema>;
+
+export const LinkSignalsSchema = z.object({
+  fork: z.boolean().nullable(),
+  ownerCommitsInLast5: z.number().int().nonnegative().nullable(),
+  hasReadme: z.boolean().nullable(),
+  hasTests: z.boolean().nullable(),
+  primaryLanguage: z.string().max(60).nullable(),
+  pushedAt: z.string().max(60).nullable(),
+  languageMatch: z.boolean().nullable(),
+  httpStatus: z.number().int().min(100).max(599).nullable(),
+});
+export type LinkSignals = z.infer<typeof LinkSignalsSchema>;
+
+export const LinkVerdictSchema = z.object({
+  url: z.string().max(2048),
+  kind: LinkKindSchema,
+  verdict: LinkVerdictValueSchema,
+  reasons: z.array(z.string().max(140)).max(5),
+  signals: LinkSignalsSchema,
+  criterionIds: z.array(z.string().regex(/^C[1-8]$/)),
+  cache: LinkCacheSourceSchema,
+});
+export type LinkVerdict = z.infer<typeof LinkVerdictSchema>;
+
+export const VerifyLinkInputSchema = z.object({
+  url: z.string().min(1).max(2048),
+  claimText: z.string().max(500).optional().default(''),
+  criterionIds: z
+    .array(z.string().regex(/^C[1-8]$/))
+    .max(8)
+    .optional()
+    .default([]),
+});
+export type VerifyLinkInput = z.infer<typeof VerifyLinkInputSchema>;
+
+export const VerifyLinksRequestSchema = z.object({
+  candidateId: IdSchema,
+  links: z
+    .array(VerifyLinkInputSchema)
+    .max(3, 'At most 3 links can be verified per candidate.'),
+  claimedStack: z
+    .array(z.string().min(1).max(40))
+    .max(20)
+    .optional()
+    .default([]),
+});
+export type VerifyLinksRequest = z.infer<typeof VerifyLinksRequestSchema>;
+
 export const CandidateTierSchema = z.enum([
   'strong_yes',
   'worth_a_call',
