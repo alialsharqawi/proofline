@@ -7,7 +7,8 @@
 - **LLM via `ai@7.1.15`:** `generateText({ instructions, prompt, output: Output.object({ schema }) })`. Both `generateObject` and `system` are deprecated in v7.
   - `LLM_FAST_MODEL`: per-resume scoring, blind entailment, Screen Kit.
   - `LLM_STRONG_MODEL`: Intake, Scorecard, Posting Studio, P1 tie-breaker.
-  - **Provider locked: Google AI Studio** via `@ai-sdk/google@4.0.146` (`GOOGLE_GENERATIVE_AI_API_KEY`). Default `LLM_FAST_MODEL=gemini-helium`, `LLM_STRONG_MODEL=gemini-helium` (read from env vars—never hardcoded—so either tier can be swapped without code changes).
+  - **Provider locked: Google AI Studio** via `@ai-sdk/google@4.0.146` (`GOOGLE_GENERATIVE_AI_API_KEY`). Default `LLM_FAST_MODEL=gemini-3.5-flash-lite`, `LLM_STRONG_MODEL=gemini-3-flash-preview` (read from env vars—never hardcoded—so either tier can be swapped without code changes).
+  - **T1 model benchmark note:** Initially tested `gemini-helium`, which took 27–44s per call (41.6s even at `thinkingLevel: minimal`), returned intermittent HTTP 503 high-demand errors, and hit a 20 requests/day Free Tier cap. Switched defaults to `gemini-3.5-flash-lite` (~680–765 ms, 0 reasoning tokens) and `gemini-3-flash-preview` (~845 ms minimal ping / ~1.68s default reasoning) after verifying `Output.object` cleanly on both. Minimal-thinking `providerOptions` stays scoped to health pings (or lightweight extraction where appropriate); preserve default reasoning on `LLM_STRONG_MODEL` for Intake, Scorecard, Posting, and Entailment.
 - **The LLM gives per-criterion signals; code does every number.** Code computes Fit, Coverage, tiers, gates, Impact Map, Flip Conditions, calibration and diagnostics in pure TypeScript (`src/lib/engine/*`), all unit-tested.
 - **The client runs the batch** (4 parallel `/api/score` calls with retry per file), not one long SSE request. The HM Brief is an lz-string URL hash of ≤ ~3.5k chars.
 

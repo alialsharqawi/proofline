@@ -22,7 +22,8 @@ Read these before changing architecture or scope:
   });
   ```
 - **Never** use deprecated `generateObject` or the deprecated `system` parameter.
-- Read `GOOGLE_GENERATIVE_AI_API_KEY`, `LLM_FAST_MODEL`, and `LLM_STRONG_MODEL` from environment variables via `src/lib/env.ts` and `src/lib/llm/models.ts`. Never hardcode API keys or bypass env-configured model IDs.
+- Read `GOOGLE_GENERATIVE_AI_API_KEY`, `LLM_FAST_MODEL` (default `gemini-3.5-flash-lite`), and `LLM_STRONG_MODEL` (default `gemini-3-flash-preview`) from environment variables via `src/lib/env.ts` and `src/lib/llm/models.ts`. Never hardcode API keys or bypass env-configured model IDs.
+- Keep `getMinimalThinkingProviderOptions()` scoped to health smoke pings (or lightweight extraction where explicitly appropriate). Preserve default model reasoning on `LLM_STRONG_MODEL` for `Intake`, `Scorecard`, `Posting`, and `Entailment`.
 - Keep LLM-facing Zod schemas strict-mode friendly: plain objects, all keys required, `.nullable()` instead of `.optional()`, and no `.refine` (enforce invariants post-call with `normalize*()`).
 - Always sanitize and wrap untrusted candidate documents in `<untrusted_candidate_document id="...">...</untrusted_candidate_document>` via `src/lib/security/sanitize.ts`.
 
@@ -35,6 +36,16 @@ Read these before changing architecture or scope:
 - **No secrets in repo or logs:** Never hardcode, commit, print, or return API keys or tokens. `.env*` files are gitignored except `.env.example`. Before committing, verify `git grep -i "api_key=" -- ':!*.example'` returns nothing.
 - **No real personal resumes:** All fixtures and demos use fictional personas only. Keep the Google AI Studio privacy notice visible on upload surfaces advising users not to upload real personal resumes.
 - **Original code only:** Write all application code fresh in this repository. Only CLI-generated `shadcn/ui` primitives (`src/components/ui/*`) are permitted as generated boilerplate and must be credited in the README.
+
+## Direct Verification Loop
+- **Vercel CLI (`npx vercel` only — bare `vercel` is not installed):**
+  - After pushing to `main`, verify deploy readiness and logs read-only:
+    - `npx vercel ls -n 5` (list recent deployments)
+    - `npx vercel inspect <deployment-url> --wait --timeout 3m` (wait for `Ready`; add `--logs` for build logs)
+    - `npx vercel logs --environment production --since 15m` (check `npx vercel logs --help` before adding flags)
+  - Never run `npx vercel env pull` into tracked files, and never print, read aloud, or commit `.env.local` or `VERCEL_OIDC_TOKEN` (`.vercel` and `.env*` except `.env.example` stay gitignored).
+- **HTTP smoke checks:** Run targeted `curl` checks against local `next start` or prod (`https://proofline-blush.vercel.app`). Keep live LLM pings (`GET /api/health?ping=1`) to **1 shot per check** to conserve Google AI Studio free-tier RPD.
+- **Browser UI checks (Ticket 2+):** Use isolated headless Playwright Chromium for UI, console-error, and Network-tab verification (never attach to or touch the user's Brave browser).
 
 ## Ticket Done Gate
 Before committing any ticket:

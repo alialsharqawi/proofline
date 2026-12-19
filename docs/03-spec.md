@@ -22,9 +22,9 @@ Decisions: [02-decisions.md](./02-decisions.md) · Tickets: [04-tickets.md](./04
 
 | Adapter (pin) | Key env var (read by adapter) | Default model env vars |
 |---|---|---|
-| `@ai-sdk/google@4.0.146` | `GOOGLE_GENERATIVE_AI_API_KEY` | `LLM_FAST_MODEL=gemini-helium`, `LLM_STRONG_MODEL=gemini-helium` |
+| `@ai-sdk/google@4.0.146` | `GOOGLE_GENERATIVE_AI_API_KEY` | `LLM_FAST_MODEL=gemini-3.5-flash-lite`, `LLM_STRONG_MODEL=gemini-3-flash-preview` |
 
-`LLM_FAST_MODEL` and `LLM_STRONG_MODEL` hold the **exact model IDs** read from environment variables (defaulting to `gemini-helium` when unset) so either tier can be swapped to another model ID later without touching code. Secrets are never hardcoded or committed. The T1 smoke ping verifies both tiers and the README records the active model IDs.
+`LLM_FAST_MODEL` and `LLM_STRONG_MODEL` hold the **exact model IDs** read from environment variables (defaulting to `gemini-3.5-flash-lite` and `gemini-3-flash-preview` when unset) so either tier can be swapped to another model ID later without touching code. Secrets are never hardcoded or committed. The T1 smoke ping verifies both tiers and the README records the active model IDs.
 
 **Structured-output call (the only LLM call pattern in the codebase):**
 ```ts
@@ -41,7 +41,7 @@ const { output, usage } = await generateText({
 ```
 **Rules for LLM-facing schemas:** plain objects, all keys required, `.nullable()` instead of `.optional()` (OpenAI strict mode compatibility), no `.refine`. Invariants are enforced *after* the call by `normalize*()` and strict app schemas. `NoObjectGeneratedError` triggers one retry, then returns `{ok:false, code:'schema_invalid', retryable:true}`.
 
-**Env (`.env.example`, names + sample non-secret values only):** `GOOGLE_GENERATIVE_AI_API_KEY` (required for live AI), `LLM_FAST_MODEL` (`gemini-helium`), `LLM_STRONG_MODEL` (`gemini-helium`), `GITHUB_TOKEN` (optional), `DAILY_LLM_CALL_BUDGET` (default `1500`), `RATE_LIMIT_DISABLED` (dev only), `NEXT_PUBLIC_APP_URL` (optional). `src/lib/env.ts` parses these with Zod at boot. If the key is missing, live AI is disabled with a clear safe message and the demo still works.
+**Env (`.env.example`, names + sample non-secret values only):** `GOOGLE_GENERATIVE_AI_API_KEY` (required for live AI), `LLM_FAST_MODEL` (`gemini-3.5-flash-lite`), `LLM_STRONG_MODEL` (`gemini-3-flash-preview`), `GITHUB_TOKEN` (optional), `DAILY_LLM_CALL_BUDGET` (default `1500`), `RATE_LIMIT_DISABLED` (dev only), `NEXT_PUBLIC_APP_URL` (optional). `src/lib/env.ts` parses these with Zod at boot. If the key is missing, live AI is disabled with a clear safe message and the demo still works.
 
 ---
 

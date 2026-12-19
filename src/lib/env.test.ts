@@ -22,7 +22,7 @@ describe('parseEnv & /api/health gating', () => {
     rateLimiter.reset();
   });
 
-  it('defaults fast and strong models to gemini-helium and never exposes secrets in summary', () => {
+  it('defaults fast to gemini-3.5-flash-lite and strong to gemini-3-flash-preview without exposing secrets', () => {
     const env = parseEnv({
       GOOGLE_GENERATIVE_AI_API_KEY: 'super-secret-value-never-echo',
       NODE_ENV: 'production',
@@ -30,16 +30,16 @@ describe('parseEnv & /api/health gating', () => {
     });
 
     expect(env.provider).toBe('google');
-    expect(env.fastModel).toBe('gemini-helium');
-    expect(env.strongModel).toBe('gemini-helium');
+    expect(env.fastModel).toBe('gemini-3.5-flash-lite');
+    expect(env.strongModel).toBe('gemini-3-flash-preview');
     // RATE_LIMIT_DISABLED must never be honored in production.
     expect(env.rateLimitDisabled).toBe(false);
 
     const summary = getPublicEnvSummary(env);
     expect(summary).toEqual({
       provider: 'google',
-      fastModel: 'gemini-helium',
-      strongModel: 'gemini-helium',
+      fastModel: 'gemini-3.5-flash-lite',
+      strongModel: 'gemini-3-flash-preview',
       keyConfigured: true,
     });
     expect(JSON.stringify(summary)).not.toContain('super-secret-value-never-echo');
@@ -59,8 +59,8 @@ describe('parseEnv & /api/health gating', () => {
 
   it('fails clearly with a safe llm_unconfigured error on /api/health?ping=1 when API key is missing', async () => {
     delete process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-    process.env.LLM_FAST_MODEL = 'gemini-helium';
-    process.env.LLM_STRONG_MODEL = 'gemini-helium';
+    delete process.env.LLM_FAST_MODEL;
+    delete process.env.LLM_STRONG_MODEL;
 
     const statusRes = await healthGet(new Request('http://localhost/api/health'));
     expect(statusRes.status).toBe(200);
@@ -69,8 +69,8 @@ describe('parseEnv & /api/health gating', () => {
       ok: true,
       data: {
         provider: 'google',
-        fastModel: 'gemini-helium',
-        strongModel: 'gemini-helium',
+        fastModel: 'gemini-3.5-flash-lite',
+        strongModel: 'gemini-3-flash-preview',
         keyConfigured: false,
       },
       trace: [],

@@ -26,8 +26,10 @@ export type ResolvedModels = {
 };
 
 /**
- * Returns capability-safe Google providerOptions that minimize reasoning overhead
- * for fast structured calls and health pings without sending unsupported parameters.
+ * Returns capability-safe Google providerOptions that minimize reasoning overhead.
+ * Scoped to health smoke pings (and lightweight extraction where explicitly desired):
+ * preserve default model reasoning on `LLM_STRONG_MODEL` for Intake, Scorecard,
+ * Posting, and Entailment calls.
  */
 export function getMinimalThinkingProviderOptions(
   modelId: string,

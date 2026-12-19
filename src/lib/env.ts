@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-const DEFAULT_MODEL_ID = 'gemini-helium';
+const DEFAULT_FAST_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_STRONG_MODEL = 'gemini-3-flash-preview';
 const DEFAULT_DAILY_BUDGET = 1500;
 
 function trimToUndefined(value: unknown): unknown {
@@ -16,11 +17,11 @@ const EnvSchema = z.object({
   ),
   LLM_FAST_MODEL: z.preprocess(
     trimToUndefined,
-    z.string().min(1).default(DEFAULT_MODEL_ID),
+    z.string().min(1).default(DEFAULT_FAST_MODEL),
   ),
   LLM_STRONG_MODEL: z.preprocess(
     trimToUndefined,
-    z.string().min(1).default(DEFAULT_MODEL_ID),
+    z.string().min(1).default(DEFAULT_STRONG_MODEL),
   ),
   GITHUB_TOKEN: z.preprocess(trimToUndefined, z.string().min(1).optional()),
   DAILY_LLM_CALL_BUDGET: z.preprocess(
@@ -68,12 +69,12 @@ export function parseEnv(
     const fastModel =
       typeof raw.LLM_FAST_MODEL === 'string' && raw.LLM_FAST_MODEL.trim().length > 0
         ? raw.LLM_FAST_MODEL.trim()
-        : DEFAULT_MODEL_ID;
+        : DEFAULT_FAST_MODEL;
     const strongModel =
       typeof raw.LLM_STRONG_MODEL === 'string' &&
       raw.LLM_STRONG_MODEL.trim().length > 0
         ? raw.LLM_STRONG_MODEL.trim()
-        : DEFAULT_MODEL_ID;
+        : DEFAULT_STRONG_MODEL;
 
     return {
       provider: 'google',
