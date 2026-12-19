@@ -32,6 +32,8 @@ Most resume screeners take a PDF and return a magic `Match 84%` with a two-line 
 - **Problem:** Messy JDs contradict hiring-manager expectations (`Austin` in-office vs. remote with `4h` ET overlap, `5+` yrs production LLM, vague buzzwords like *"rockstar"*). Meanwhile, single-pass LLM screeners rubber-stamp buzzwords, hallucinate scores, and leave hiring managers without defensible reasoning.
 - **Solution:** Proofline separates **framing** (Reality-Check + locked SHA-256 scorecard), **evidence extraction** (verbatim quote verification + blind entailment + SSRF-guarded artifact checks), and **decision math** (pure TypeScript for Fit, Coverage, Upside, dealbreaker gates, tiers, Impact Map, Flip Conditions, Pairwise Calibration, Pool Diagnostics, and Eval metrics).
 
+![Proofline Full System Architecture](docs/assets/proofline-architecture.png)
+
 ```mermaid
 flowchart LR
   R["1 Role: Intake & Lock"] --> P["2 Posting: Studio & Lint"]
