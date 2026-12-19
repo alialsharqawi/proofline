@@ -40,8 +40,10 @@ import {
   type BatchWorkerStepResult,
 } from '@/lib/client/batch-queue';
 import { useElapsedSeconds } from '@/lib/client/use-elapsed-seconds';
+import { applyLinkVerdicts } from '@/lib/engine/artifacts';
 import type {
   HealthData,
+  LinkVerdict,
   ParseResult,
   Scorecard,
   ScoreResponseData,
@@ -77,6 +79,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
     updateCandidate,
     removeCandidate,
     clearCandidates,
+    loadSampleDemo,
   } = useProoflineStore();
 
   const [batchActive, setBatchActive] = useState(false);
@@ -232,12 +235,69 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
     };
   }
 
+  async function verifyCandidateLinksNonFatal(
+    candidateId: string,
+    scoreData: ScoreResponseData,
+  ): Promise<{
+    data: ScoreResponseData;
+    linkVerdicts: LinkVerdict[];
+    trace: TraceStage[];
+  }> {
+    if (scoreData.links.length === 0) {
+      return { data: scoreData, linkVerdicts: [], trace: [] };
+    }
+
+    try {
+      const res = await fetch('/api/verify-links', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          candidateId,
+          links: scoreData.links.slice(0, 3).map((link) => ({
+            url: link.url,
+            claimText: link.claimText,
+            criterionIds: link.criterionIds,
+          })),
+          claimedStack: scoreData.llm.claimedExpertSkills.slice(0, 20),
+        }),
+      });
+      if (!res.ok) {
+        return { data: scoreData, linkVerdicts: [], trace: [] };
+      }
+      const body = (await res.json()) as ApiEnvelope<LinkVerdict[]>;
+      if (!body.ok || !Array.isArray(body.data)) {
+        return { data: scoreData, linkVerdicts: [], trace: [] };
+      }
+
+      const nextVerification = applyLinkVerdicts(
+        scoreData.verification,
+        body.data,
+        scoreData.llm.criteria,
+      );
+      return {
+        data: {
+          ...scoreData,
+          verification: nextVerification,
+        },
+        linkVerdicts: body.data,
+        trace: body.trace,
+      };
+    } catch {
+      // Non-fatal fallback: keep scoreData with unverified links on verify-links error.
+      return { data: scoreData, linkVerdicts: [], trace: [] };
+    }
+  }
+
   async function runScoringQueueForIds(targetIds: string[]) {
     if (targetIds.length === 0) return;
 
     await runConcurrentBatchQueue<
       string,
-      { data: ScoreResponseData; trace: TraceStage[] }
+      {
+        data: ScoreResponseData;
+        linkVerdicts: LinkVerdict[];
+        trace: TraceStage[];
+      }
     >({
       items: targetIds,
       concurrency: DEFAULT_BATCH_CONCURRENCY,
@@ -257,6 +317,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
             {
               status: 'scored',
               scoreData: outcome.value.data,
+              linkVerdicts: outcome.value.linkVerdicts,
               scoredAgainstHash: latestScorecard?.hash ?? scorecard.hash,
               errorMessage: null,
               retryable: false,
@@ -291,11 +352,26 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
             retryable: false,
           };
         }
-        return scoreSingleCandidateRequest(
+        const scoreOutcome = await scoreSingleCandidateRequest(
           candId,
           record.parse,
           activeScorecard,
         );
+        if (!scoreOutcome.ok) {
+          return scoreOutcome;
+        }
+        const verified = await verifyCandidateLinksNonFatal(
+          candId,
+          scoreOutcome.value.data,
+        );
+        return {
+          ok: true,
+          value: {
+            data: verified.data,
+            linkVerdicts: verified.linkVerdicts,
+            trace: [...scoreOutcome.value.trace, ...verified.trace],
+          },
+        };
       },
     });
   }
@@ -663,6 +739,16 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
               <ClipboardPaste className="size-3.5" />
               Paste resume text
             </Button>
+
+            <Button
+              size="sm"
+              variant="secondary"
+              data-testid="screen-load-demo-btn"
+              disabled={batchActive}
+              onClick={loadSampleDemo}
+            >
+              Load 12-candidate sample demo ($0)
+            </Button>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -798,6 +884,9 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                 const latestEntailTrace = [...cand.traces]
                   .reverse()
                   .find((t) => t.stage === 'entail');
+                const latestLinksTrace = [...cand.traces]
+                  .reverse()
+                  .find((t) => t.stage === 'verify_links');
 
                 return (
                   <div
@@ -907,6 +996,9 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                               {latestScoreTrace.cache})
                               {latestEntailTrace
                                 ? ` · entail:${latestEntailTrace.latencyMs}ms (${latestEntailTrace.cache})`
+                                : ''}
+                              {latestLinksTrace
+                                ? ` · links:${cand.linkVerdicts.length} (${latestLinksTrace.cache})`
                                 : ''}
                             </span>
                             {latestScoreTrace.fallbackReason && (

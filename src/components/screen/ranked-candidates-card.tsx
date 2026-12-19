@@ -67,6 +67,7 @@ export function RankedCandidatesCard({
 }: RankedCandidatesCardProps) {
   const {
     selectedCandidateId,
+    weightsOverride,
     setSelectedCandidateId,
     setActiveStep,
   } = useProoflineStore();
@@ -93,6 +94,7 @@ export function RankedCandidatesCard({
           verification: c.scoreData!.verification,
           parseQuality: c.parse?.quality.level ?? 'ok',
           duplicateOf: c.duplicateOfId,
+          weightsOverride: weightsOverride ?? undefined,
         }),
       );
 
@@ -102,7 +104,7 @@ export function RankedCandidatesCard({
       duplicates: candidates.filter((c) => c.status === 'duplicate'),
       parseFailures: candidates.filter((c) => c.status === 'parse_failed'),
     };
-  }, [candidates, scorecard]);
+  }, [candidates, scorecard, weightsOverride]);
 
   if (
     ranked.length === 0 &&
