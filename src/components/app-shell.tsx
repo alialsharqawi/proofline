@@ -8,11 +8,10 @@ import {
   Lock,
   Sparkles,
 } from 'lucide-react';
-import { LockedScorecardSummary } from '@/components/locked-step-views';
+import { BriefStudio } from '@/components/brief/brief-studio';
 import { PostingStudio } from '@/components/posting/posting-studio';
 import { ReviewWorkbench } from '@/components/review/review-workbench';
 import { RoleIntakeFlow } from '@/components/role-intake-flow';
-import { RankedCandidatesCard } from '@/components/screen/ranked-candidates-card';
 import { ScreenBatchView } from '@/components/screen/screen-batch-view';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -329,14 +328,7 @@ export function AppShell() {
         )}
 
         {displayedStep === 'brief' && scorecard && scoredCount >= 1 && (
-          <div className="flex flex-col gap-5">
-            <LockedScorecardSummary scorecard={scorecard} />
-            <RankedCandidatesCard
-              scorecard={scorecard}
-              candidates={candidates}
-              showOpenReviewCta
-            />
-          </div>
+          <BriefStudio scorecard={scorecard} candidates={candidates} />
         )}
       </main>
 

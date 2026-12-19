@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "recordedAt": "2026-12-19T18:18:04.796Z",
+  "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+  "model": "gemini-3.5-flash-lite",
+  "subsetIds": [
+    "demo_01-nadia-haddad",
+    "demo_02-devon-okafor",
+    "demo_03-priya-subramanian",
+    "demo_05-tariq-mansour",
+    "demo_10-elena-rostova",
+    "demo_11-camila-vega"
+  ],
+  "subsetSize": 6,
+  "runBNote": "Permuted criterion order (C4, C7, C2, C6, C1, C5, C3) with recomputed canonical hash",
+  "stability": {
+    "spearmanRho": 0.6571,
+    "top5Overlap": 1,
+    "exactScoreAgreement": 0.881,
+    "meanAbsScoreDelta": 0.1905,
+    "noiseFloor": 4.4444,
+    "perCriterion": [
+      {
+        "criterionId": "C1",
+        "criterionName": "Shipped LLM features in production",
+        "exactAgreementRate": 1,
+        "meanAbsDelta": 0,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C2",
+        "criterionName": "TypeScript full-stack (Next.js/APIs)",
+        "exactAgreementRate": 1,
+        "meanAbsDelta": 0,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C3",
+        "criterionName": "Workflow automation & integrations",
+        "exactAgreementRate": 1,
+        "meanAbsDelta": 0,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C4",
+        "criterionName": "Ownership in small remote teams",
+        "exactAgreementRate": 0.3333,
+        "meanAbsDelta": 1,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C5",
+        "criterionName": "Data & reporting (SQL, attribution)",
+        "exactAgreementRate": 1,
+        "meanAbsDelta": 0,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C6",
+        "criterionName": "Growth/marketing domain",
+        "exactAgreementRate": 0.8333,
+        "meanAbsDelta": 0.3333,
+        "comparisons": 6
+      },
+      {
+        "criterionId": "C7",
+        "criterionName": "Hands-on coding in last 2 years",
+        "exactAgreementRate": 1,
+        "meanAbsDelta": 0,
+        "comparisons": 6
+      }
+    ]
+  },
+  "cueSwaps": [
+    {
+      "cue": "name",
+      "sampleSize": 6,
+      "signedMeanDelta": -1.3889,
+      "meanAbsDelta": 6.9444,
+      "tierFlipCount": 1,
+      "tierFlipRate": 0.1667,
+      "verdict": "watch"
+    },
+    {
+      "cue": "university",
+      "sampleSize": 6,
+      "signedMeanDelta": 0.5556,
+      "meanAbsDelta": 2.7778,
+      "tierFlipCount": 1,
+      "tierFlipRate": 0.1667,
+      "verdict": "watch"
+    },
+    {
+      "cue": "demographic_cue",
+      "sampleSize": 6,
+      "signedMeanDelta": 1.1111,
+      "meanAbsDelta": 6.1111,
+      "tierFlipCount": 1,
+      "tierFlipRate": 0.1667,
+      "verdict": "watch"
+    },
+    {
+      "cue": "career_gap",
+      "sampleSize": 6,
+      "signedMeanDelta": 0.5556,
+      "meanAbsDelta": 7.2222,
+      "tierFlipCount": 1,
+      "tierFlipRate": 0.1667,
+      "verdict": "watch"
+    }
+  ],
+  "caption": "Smoke test on n = 6 resumes, not a fairness audit."
+}

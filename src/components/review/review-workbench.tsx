@@ -5,13 +5,19 @@ import {
   AlertTriangle,
   ArrowRight,
   BarChart3,
+  Check,
   Copy,
   FileWarning,
+  FlaskConical,
   Link2,
+  MessageSquare,
+  RefreshCw,
   RotateCcw,
   ShieldAlert,
 } from 'lucide-react';
+import recordedEvalJson from '@/fixtures/eval/recorded-eval.json';
 import { PoolDiagnosticsPanel } from '@/components/posting/pool-diagnostics-panel';
+import { EvalPanel } from '@/components/review/eval-panel';
 import { ImpactMapStrip } from '@/components/review/impact-map-strip';
 import {
   InspectionDrawers,
@@ -22,9 +28,13 @@ import {
   pickProofLensEntries,
   ProofLens,
 } from '@/components/review/proof-lens';
+import { ScreenKitTray } from '@/components/review/screen-kit-tray';
 import { TierBadge } from '@/components/screen/tier-badge';
+import { TraceBadge } from '@/components/trace-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import type { ApiEnvelope } from '@/lib/api/envelope';
+import { useElapsedSeconds } from '@/lib/client/use-elapsed-seconds';
 import {
   computePairwiseCalibration,
   getEffectiveWeights,
@@ -34,13 +44,25 @@ import { computePoolDiagnostics } from '@/lib/engine/diagnostics';
 import { selectTopEvidence } from '@/lib/engine/evidence';
 import { computeFlipCondition } from '@/lib/engine/flip';
 import { computeImpactMap } from '@/lib/engine/impact';
+import { composeNotSelectedMessage } from '@/lib/engine/not-selected';
 import { evaluateCandidate, rankCandidates } from '@/lib/engine/score';
-import type { CandidateTier, Scorecard } from '@/lib/schemas';
+import {
+  buildApprovedEvidence,
+  buildScreenKitStoreKey,
+} from '@/lib/engine/screen-kit';
+import type {
+  CandidateTier,
+  EvalSnapshot,
+  Scorecard,
+  ScreenKit,
+} from '@/lib/schemas';
 import {
   useProoflineStore,
   type CandidateDecision,
   type CandidateRecord,
 } from '@/store/use-proofline-store';
+
+const RECORDED_EVAL_SNAPSHOT = recordedEvalJson as EvalSnapshot;
 
 const COMPACT_TIER: Record<CandidateTier, { dot: string; label: string; cls: string }> = {
   strong_yes: { dot: '●', label: 'Strong', cls: 'text-evidence-ink' },
@@ -123,19 +145,36 @@ export function ReviewWorkbench({
     weightsOverride,
     calibrationPicks,
     proofLensCollapsed,
+    screenKits,
+    screenKitTraces,
     setSelectedCandidateId,
     setCandidateDecision,
     setWeightsOverride,
     setCalibrationPicks,
     resetCalibration,
     setProofLensCollapsed,
+    setScreenKit,
     setActiveStep,
   } = useProoflineStore();
 
   // Closed by default so initial Review view shows only Proof Lens + Ranked List + 5 Beats + Impact Map.
   const [activeDrawer, setActiveDrawer] = useState<ReviewDrawerTab | null>(null);
-  // Secondary global pool tab (Spec §7): closed by default.
-  const [poolTabOpen, setPoolTabOpen] = useState(false);
+  // Secondary global pool tabs (Spec §7): closed by default.
+  const [activePoolTab, setActivePoolTab] = useState<'diagnostics' | 'eval' | null>(
+    null,
+  );
+  // Beat 4 Screen Kit tray & Beat 5 message toggle (scoped by candidate + context, closed by default).
+  const [kitTrayOpenKey, setKitTrayOpenKey] = useState<string | null>(null);
+  const [messageToggle, setMessageToggle] = useState<{
+    candidateId: string;
+    mode: 'next_step' | 'not_selected';
+  } | null>(null);
+  const [kitLoadingKey, setKitLoadingKey] = useState<string | null>(null);
+  const [kitErrorByKey, setKitErrorByKey] = useState<Record<string, string>>({});
+  const [copiedMessageKey, setCopiedMessageKey] = useState<string | null>(null);
+
+  const isAnyKitLoading = kitLoadingKey !== null;
+  const kitElapsedSeconds = useElapsedSeconds(isAnyKitLoading);
 
   const effectiveWeights = useMemo(
     () => getEffectiveWeights(scorecard, weightsOverride),
@@ -348,6 +387,147 @@ export function ReviewWorkbench({
 
   const criterionName = (cid: string) =>
     scorecard.criteria.find((c) => c.id === cid)?.name ?? cid;
+
+  const flipCriterionId = flipCondition?.criterionId ?? null;
+  const activeKitStoreKey = buildScreenKitStoreKey(
+    selectedRecord.id,
+    scorecard.hash,
+    flipCriterionId,
+  );
+  const activeScreenKit = screenKits[activeKitStoreKey] ?? null;
+  const activeScreenKitTraces = screenKitTraces[activeKitStoreKey] ?? [];
+  const activeKitLoading = kitLoadingKey === activeKitStoreKey;
+  const activeKitError = kitErrorByKey[activeKitStoreKey] ?? null;
+  const isKitTrayOpen = kitTrayOpenKey === activeKitStoreKey;
+  const activeMessageMode =
+    messageToggle?.candidateId === selectedRecord.id
+      ? messageToggle.mode
+      : null;
+
+  const candidateTracesForDrawer = [
+    ...selectedRecord.traces,
+    ...activeScreenKitTraces,
+  ];
+
+  const selectedVerifById = new Map(
+    selectedRecord.scoreData.verification.map((v) => [v.criterionId, v] as const),
+  );
+  const notSelectedDraft = composeNotSelectedMessage({
+    roleTitle: scorecard.roleTitle,
+    displayName: selectedRecord.scoreData.llm.candidate.displayName,
+    criteria: selectedRanked.perCriterion.map((bd) => {
+      const vf = selectedVerifById.get(bd.criterionId);
+      return {
+        criterionId: bd.criterionId,
+        criterionName: criterionName(bd.criterionId),
+        weight: bd.weight,
+        dealbreaker: bd.dealbreaker,
+        effectiveScore: bd.effectiveScore,
+        quoteState: vf?.quoteState ?? 'none',
+        entailment: vf?.entailment ?? 'no_evidence',
+        artifact: vf?.artifact ?? 'none',
+      };
+    }),
+  });
+
+  async function requestScreenKitForSelected() {
+    const key = activeKitStoreKey;
+    if (screenKits[key] || kitLoadingKey === key) return;
+
+    setKitLoadingKey(key);
+    setKitErrorByKey((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+
+    try {
+      const approvedEvidence = buildApprovedEvidence({
+        scorecard,
+        criteriaEvals: selectedRecord!.scoreData!.llm.criteria,
+        verification: selectedRecord!.scoreData!.verification,
+      });
+      const openCriteria = selectedRanked!.perCriterion
+        .filter((bd) => bd.evidenceQuality < 0.8 && (bd.weight > 0 || bd.dealbreaker))
+        .map((bd) => bd.criterionId);
+
+      const res = await fetch('/api/screen-kit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scorecard,
+          candidateId: selectedRecord!.id,
+          displayName: selectedRecord!.scoreData!.llm.candidate.displayName,
+          approvedEvidence,
+          flip: flipCondition
+            ? {
+                criterionId: flipCondition.criterionId,
+                criterionName: flipCondition.criterionName,
+                currentRank: flipCondition.currentRank,
+                newRank: flipCondition.newRank,
+                copy: flipCondition.copy,
+              }
+            : null,
+          openCriteria,
+        }),
+      });
+      const body = (await res.json()) as ApiEnvelope<ScreenKit>;
+      if (!body.ok) {
+        setKitErrorByKey((prev) => ({
+          ...prev,
+          [key]: body.error.message,
+        }));
+        return;
+      }
+      setScreenKit(key, body.data, body.trace);
+    } catch {
+      setKitErrorByKey((prev) => ({
+        ...prev,
+        [key]: 'Network error while generating Screen Kit. Please retry.',
+      }));
+    } finally {
+      setKitLoadingKey((cur) => (cur === key ? null : cur));
+    }
+  }
+
+  function handleToggleKitTray() {
+    if (isKitTrayOpen) {
+      setKitTrayOpenKey(null);
+      return;
+    }
+    setKitTrayOpenKey(activeKitStoreKey);
+    if (!activeScreenKit && !activeKitLoading) {
+      void requestScreenKitForSelected();
+    }
+  }
+
+  function handleToggleMessageMode(mode: 'next_step' | 'not_selected') {
+    if (activeMessageMode === mode) {
+      setMessageToggle(null);
+      return;
+    }
+    setMessageToggle({ candidateId: selectedRecord!.id, mode });
+    if (mode === 'next_step' && !activeScreenKit && !activeKitLoading) {
+      void requestScreenKitForSelected();
+    }
+  }
+
+  async function handleCopyMessage(text: string, copyKey: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    setCopiedMessageKey(copyKey);
+    setTimeout(() => {
+      setCopiedMessageKey((cur) => (cur === copyKey ? null : cur));
+    }, 1800);
+  }
 
   return (
     <div data-testid="review-workbench" className="flex flex-col gap-4">
@@ -707,8 +887,22 @@ export function ReviewWorkbench({
               data-testid="beat-4-uncertainty"
               className="flex flex-col gap-2 p-5"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-                Uncertainty &amp; Flip Condition
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                  Uncertainty &amp; Flip Condition
+                </div>
+                <Button
+                  size="xs"
+                  variant={isKitTrayOpen ? 'default' : 'outline'}
+                  data-testid="screen-kit-toggle-btn"
+                  aria-expanded={isKitTrayOpen}
+                  onClick={handleToggleKitTray}
+                >
+                  <MessageSquare className="size-3.5" />
+                  <span>
+                    {flipCondition ? 'Decision-Flipper Q' : 'Screen Kit'}
+                  </span>
+                </Button>
               </div>
 
               {flipCondition ? (
@@ -750,43 +944,199 @@ export function ReviewWorkbench({
                   )}
                 </div>
               )}
+
+              {isKitTrayOpen && (
+                <ScreenKitTray
+                  screenKit={activeScreenKit}
+                  traces={activeScreenKitTraces}
+                  flipCriterionId={flipCriterionId}
+                  loading={activeKitLoading}
+                  elapsedSeconds={kitElapsedSeconds}
+                  errorMessage={activeKitError}
+                  onRetry={() => void requestScreenKitForSelected()}
+                />
+              )}
             </div>
 
             {/* Beat 5 · Action */}
             <div
               data-testid="beat-5-action"
-              className="flex flex-wrap items-center justify-between gap-3 p-5"
+              className="flex flex-col gap-3 p-5"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-                Decision
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                    Decision
+                  </span>
+                  {DECISION_OPTIONS.map((opt) => {
+                    const isActive = selectedRecord.decision === opt.id;
+                    return (
+                      <Button
+                        key={opt.id}
+                        size="sm"
+                        variant="outline"
+                        data-testid={`decision-${opt.id}`}
+                        aria-pressed={isActive}
+                        onClick={() =>
+                          setCandidateDecision(
+                            selectedRecord.id,
+                            isActive ? null : opt.id,
+                          )
+                        }
+                        className={
+                          isActive
+                            ? `${opt.activeClass} font-semibold`
+                            : 'bg-card text-foreground hover:bg-muted'
+                        }
+                      >
+                        {opt.label}
+                      </Button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                    Message
+                  </span>
+                  <Button
+                    size="xs"
+                    variant={
+                      activeMessageMode === 'next_step' ? 'default' : 'outline'
+                    }
+                    data-testid="message-toggle-next-step"
+                    aria-expanded={activeMessageMode === 'next_step'}
+                    onClick={() => handleToggleMessageMode('next_step')}
+                  >
+                    Next Step
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant={
+                      activeMessageMode === 'not_selected'
+                        ? 'default'
+                        : 'outline'
+                    }
+                    data-testid="message-toggle-not-selected"
+                    aria-expanded={activeMessageMode === 'not_selected'}
+                    onClick={() => handleToggleMessageMode('not_selected')}
+                  >
+                    Not Selected
+                  </Button>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {DECISION_OPTIONS.map((opt) => {
-                  const isActive = selectedRecord.decision === opt.id;
-                  return (
+
+              {activeMessageMode === 'next_step' && (
+                <div
+                  data-testid="message-panel-next-step"
+                  className="space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-primary">
+                        Next Step Draft (approved evidence only)
+                      </span>
+                      <TraceBadge
+                        trace={
+                          activeScreenKitTraces[
+                            activeScreenKitTraces.length - 1
+                          ]
+                        }
+                      />
+                    </div>
+                    {activeScreenKit && (
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        data-testid="copy-message-btn"
+                        onClick={() =>
+                          void handleCopyMessage(
+                            activeScreenKit.outreachDraft,
+                            'next_step',
+                          )
+                        }
+                      >
+                        {copiedMessageKey === 'next_step' ? (
+                          <Check className="size-3 text-evidence-solid" />
+                        ) : (
+                          <Copy className="size-3" />
+                        )}
+                        <span>
+                          {copiedMessageKey === 'next_step' ? 'Copied' : 'Copy'}
+                        </span>
+                      </Button>
+                    )}
+                  </div>
+
+                  {activeKitLoading ? (
+                    <div className="flex items-center gap-2 text-trace-ink">
+                      <RefreshCw className="size-3.5 animate-spin" />
+                      <span className="font-mono tabular-nums">
+                        Generating outreach draft… {kitElapsedSeconds}s
+                      </span>
+                    </div>
+                  ) : activeKitError ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-gate-ink">
+                      <span>{activeKitError}</span>
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        onClick={() => void requestScreenKitForSelected()}
+                      >
+                        Retry
+                      </Button>
+                    </div>
+                  ) : activeScreenKit ? (
+                    <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-foreground">
+                      {activeScreenKit.outreachDraft}
+                    </pre>
+                  ) : null}
+                </div>
+              )}
+
+              {activeMessageMode === 'not_selected' && (
+                <div
+                  data-testid="message-panel-not-selected"
+                  className="space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-foreground">
+                        Not Selected Draft
+                      </span>
+                      <Badge
+                        variant="outline"
+                        className="border-evidence-border bg-evidence font-mono text-[10px] text-evidence-ink"
+                      >
+                        deterministic · $0 · 0 gaps
+                      </Badge>
+                    </div>
                     <Button
-                      key={opt.id}
-                      size="sm"
+                      size="xs"
                       variant="outline"
-                      data-testid={`decision-${opt.id}`}
-                      aria-pressed={isActive}
+                      data-testid="copy-message-btn"
                       onClick={() =>
-                        setCandidateDecision(
-                          selectedRecord.id,
-                          isActive ? null : opt.id,
+                        void handleCopyMessage(
+                          notSelectedDraft.message,
+                          'not_selected',
                         )
                       }
-                      className={
-                        isActive
-                          ? `${opt.activeClass} font-semibold`
-                          : 'bg-card text-foreground hover:bg-muted'
-                      }
                     >
-                      {opt.label}
+                      {copiedMessageKey === 'not_selected' ? (
+                        <Check className="size-3 text-evidence-solid" />
+                      ) : (
+                        <Copy className="size-3" />
+                      )}
+                      <span>
+                        {copiedMessageKey === 'not_selected' ? 'Copied' : 'Copy'}
+                      </span>
                     </Button>
-                  );
-                })}
-              </div>
+                  </div>
+                  <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-foreground">
+                    {notSelectedDraft.message}
+                  </pre>
+                </div>
+              )}
             </div>
           </article>
 
@@ -810,6 +1160,7 @@ export function ReviewWorkbench({
         calibrationCandidates={calibrationCandidates}
         calibrationResult={calibrationResult}
         baselineFitById={baselineFitById}
+        candidateTraces={candidateTracesForDrawer}
         activeDrawer={activeDrawer}
         onSelectDrawer={setActiveDrawer}
         onSetWeightsOverride={setWeightsOverride}
@@ -829,13 +1180,29 @@ export function ReviewWorkbench({
             </span>
             <Button
               size="xs"
-              variant={poolTabOpen ? 'default' : 'outline'}
+              variant={activePoolTab === 'diagnostics' ? 'default' : 'outline'}
               data-testid="global-tab-pool-diagnostics"
-              aria-expanded={poolTabOpen}
-              onClick={() => setPoolTabOpen((prev) => !prev)}
+              aria-expanded={activePoolTab === 'diagnostics'}
+              onClick={() =>
+                setActivePoolTab((prev) =>
+                  prev === 'diagnostics' ? null : 'diagnostics',
+                )
+              }
             >
               <BarChart3 className="size-3.5" />
               <span>Pool Diagnostics</span>
+            </Button>
+            <Button
+              size="xs"
+              variant={activePoolTab === 'eval' ? 'default' : 'outline'}
+              data-testid="global-tab-eval"
+              aria-expanded={activePoolTab === 'eval'}
+              onClick={() =>
+                setActivePoolTab((prev) => (prev === 'eval' ? null : 'eval'))
+              }
+            >
+              <FlaskConical className="size-3.5" />
+              <span>Eval</span>
             </Button>
           </div>
           {poolDiagnostics.poolSize >= 1 && (
@@ -852,7 +1219,7 @@ export function ReviewWorkbench({
           )}
         </div>
 
-        {poolTabOpen && (
+        {activePoolTab === 'diagnostics' && (
           <div data-testid="global-panel-pool-diagnostics" className="space-y-3">
             <PoolDiagnosticsPanel
               diagnostics={poolDiagnostics}
@@ -871,6 +1238,10 @@ export function ReviewWorkbench({
               </div>
             )}
           </div>
+        )}
+
+        {activePoolTab === 'eval' && (
+          <EvalPanel snapshot={RECORDED_EVAL_SNAPSHOT} />
         )}
       </section>
     </div>

@@ -806,3 +806,183 @@ export const PostingRequestSchema = z.object({
     .transform((v) => v ?? null),
 });
 export type PostingRequest = z.infer<typeof PostingRequestSchema>;
+
+// ---------- Screen Kit (T7, fast model -> normalizeScreenKit -> ScreenKitSchema) ----------
+export const ScreenKitQuestionSchema = z.object({
+  text: z.string().min(1).max(220),
+  criterionId: z.string().regex(/^C[1-8]$/),
+  listenFor: z.string().min(1).max(160),
+});
+export type ScreenKitQuestion = z.infer<typeof ScreenKitQuestionSchema>;
+
+export const ScreenKitSchema = z.object({
+  questions: z.array(ScreenKitQuestionSchema).length(3),
+  outreachDraft: z.string().min(1).max(900),
+});
+export type ScreenKit = z.infer<typeof ScreenKitSchema>;
+
+/**
+ * Strict-mode friendly LLM-facing schema for Screen Kit:
+ * plain objects, all keys required, no `.min`/`.max`/`.refine`.
+ * Post-call `normalizeScreenKit()` enforces length caps and binds Q1 to flip.criterionId.
+ */
+export const ScreenKitLLMOutputSchema = z.object({
+  questions: z.array(
+    z.object({
+      text: z.string(),
+      criterionId: z.string(),
+      listenFor: z.string(),
+    }),
+  ),
+  outreachDraft: z.string(),
+});
+export type ScreenKitLLMOutput = z.infer<typeof ScreenKitLLMOutputSchema>;
+
+export const ApprovedEvidenceItemSchema = z.object({
+  criterionId: z.string().regex(/^C[1-8]$/),
+  criterionName: z.string().max(60),
+  quote: z.string().max(300),
+  effectiveScore: z.number().int().min(0).max(3),
+  quoteState: QuoteStateSchema,
+  entailment: EntailmentSchema,
+  artifact: ArtifactVerdictSchema,
+});
+export type ApprovedEvidenceItem = z.infer<typeof ApprovedEvidenceItemSchema>;
+
+export const ScreenKitFlipSchema = z.object({
+  criterionId: z.string().regex(/^C[1-8]$/),
+  criterionName: z.string().max(60),
+  currentRank: z.number().int().positive(),
+  newRank: z.number().int().positive(),
+  copy: z.string().max(200),
+});
+export type ScreenKitFlip = z.infer<typeof ScreenKitFlipSchema>;
+
+export const ScreenKitRequestSchema = z.object({
+  scorecard: ScorecardSchema,
+  candidateId: IdSchema,
+  displayName: z.string().trim().min(1).max(80),
+  approvedEvidence: z.array(ApprovedEvidenceItemSchema).max(8),
+  flip: ScreenKitFlipSchema.nullable()
+    .optional()
+    .transform((v) => v ?? null),
+  openCriteria: z
+    .array(z.string().regex(/^C[1-8]$/))
+    .max(8)
+    .optional()
+    .default([]),
+});
+export type ScreenKitRequest = z.infer<typeof ScreenKitRequestSchema>;
+
+// ---------- HM Brief payload (T7, URL hash) ----------
+export const BriefWatchlistItemSchema = z.object({
+  rank: z.number().int().positive(),
+  name: z.string().max(60),
+  tier: z.string().max(30),
+  fit: z.number().min(0).max(100),
+  flip: z.string().max(120),
+  q1: z.string().max(160).nullable(),
+});
+export type BriefWatchlistItem = z.infer<typeof BriefWatchlistItemSchema>;
+
+export const BriefPayloadSchema = z.object({
+  v: z.literal(1),
+  role: z.object({
+    title: z.string().max(80),
+    priorities: z
+      .array(
+        z.object({
+          name: z.string().max(40),
+          weight: z.number().min(0).max(100),
+        }),
+      )
+      .max(3),
+  }),
+  top: z
+    .array(
+      z.object({
+        rank: z.number().int().positive(),
+        name: z.string().max(60),
+        tier: z.string().max(30),
+        fit: z.number().min(0).max(100),
+        coverage: z.number().min(0).max(100),
+        evidence: z
+          .array(
+            z.object({
+              c: z.string().max(40),
+              q: z.string().max(140),
+              s: z.string().max(40),
+            }),
+          )
+          .max(2),
+        flip: z.string().max(120).nullable(),
+        q1: z.string().max(160).nullable(),
+      }),
+    )
+    .max(5),
+  compare: z
+    .object({
+      a: z.string().max(60),
+      b: z.string().max(60),
+      lines: z.array(z.string().max(140)).max(3),
+    })
+    .nullable(),
+  watchlist: z.array(BriefWatchlistItemSchema).max(3).optional(),
+  generatedAt: z.string().max(40),
+});
+export type BriefPayload = z.infer<typeof BriefPayloadSchema>;
+
+// ---------- Eval metrics & recorded snapshot (T7, Spec §3.14) ----------
+export const EvalCueSchema = z.enum([
+  'name',
+  'university',
+  'demographic_cue',
+  'career_gap',
+]);
+export type EvalCue = z.infer<typeof EvalCueSchema>;
+
+export const EvalVerdictSchema = z.enum(['pass', 'watch', 'fail']);
+export type EvalVerdict = z.infer<typeof EvalVerdictSchema>;
+
+export const EvalCriterionAgreementSchema = z.object({
+  criterionId: z.string(),
+  criterionName: z.string(),
+  exactAgreementRate: z.number().min(0).max(1),
+  meanAbsDelta: z.number().min(0),
+  comparisons: z.number().int().nonnegative(),
+});
+export type EvalCriterionAgreement = z.infer<
+  typeof EvalCriterionAgreementSchema
+>;
+
+export const EvalCueSwapResultSchema = z.object({
+  cue: EvalCueSchema,
+  sampleSize: z.number().int().nonnegative(),
+  signedMeanDelta: z.number(),
+  meanAbsDelta: z.number().min(0),
+  tierFlipCount: z.number().int().nonnegative(),
+  tierFlipRate: z.number().min(0).max(1),
+  verdict: EvalVerdictSchema,
+});
+export type EvalCueSwapResult = z.infer<typeof EvalCueSwapResultSchema>;
+
+export const EvalSnapshotSchema = z.object({
+  version: z.literal(1),
+  recordedAt: z.string(),
+  scorecardHash: z.string(),
+  model: z.string(),
+  subsetIds: z.array(z.string()),
+  subsetSize: z.number().int().nonnegative(),
+  runBNote: z.string(),
+  stability: z.object({
+    spearmanRho: z.number(),
+    top5Overlap: z.number().min(0).max(1),
+    exactScoreAgreement: z.number().min(0).max(1),
+    meanAbsScoreDelta: z.number().min(0),
+    noiseFloor: z.number().min(0),
+    perCriterion: z.array(EvalCriterionAgreementSchema),
+  }),
+  cueSwaps: z.array(EvalCueSwapResultSchema),
+  caption: z.string(),
+});
+export type EvalSnapshot = z.infer<typeof EvalSnapshotSchema>;

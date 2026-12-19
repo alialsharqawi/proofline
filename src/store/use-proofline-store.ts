@@ -9,7 +9,10 @@ import {
 import recordedDemo from '@/fixtures/demo/recorded-demo.json';
 import roleFixture from '@/fixtures/demo/role.json';
 import { MAX_SESSION_CANDIDATES } from '@/lib/client/batch-queue';
-import { getRecordedDemoPostings } from '@/lib/demo-match';
+import {
+  getRecordedDemoPostings,
+  getRecordedDemoScreenKits,
+} from '@/lib/demo-match';
 import type { CalibrationPick } from '@/lib/engine/calibration';
 import {
   computeScorecardHash,
@@ -26,6 +29,7 @@ import type {
   Region,
   Scorecard,
   ScoreResponseData,
+  ScreenKit,
   TraceStage,
 } from '@/lib/schemas';
 
@@ -90,6 +94,8 @@ export type ProoflineState = {
   rewrittenPostings: Partial<Record<Region, Posting>>;
   postingVersionView: 'v1' | 'v2';
   postingTraces: PostingTracesState;
+  screenKits: Record<string, ScreenKit>;
+  screenKitTraces: Record<string, TraceStage[]>;
   traces: TraceStage[];
   scoredCount: number;
   persistWarning: string | null;
@@ -148,6 +154,11 @@ export type ProoflineState = {
     region: Region,
     posting: Posting,
     scorecardHash: string,
+    trace?: TraceStage[],
+  ) => void;
+  setScreenKit: (
+    storeKey: string,
+    screenKit: ScreenKit,
     trace?: TraceStage[],
   ) => void;
   clearPostings: () => void;
@@ -280,6 +291,8 @@ export const useProoflineStore = create<ProoflineState>()(
       proofLensCollapsed: false,
       postingRegion: 'global_remote',
       ...emptyPostingState(),
+      screenKits: {},
+      screenKitTraces: {},
       traces: [],
       scoredCount: 0,
       persistWarning: null,
@@ -314,6 +327,8 @@ export const useProoflineStore = create<ProoflineState>()(
           weightsOverride: null,
           calibrationPicks: [],
           ...emptyPostingState(),
+          screenKits: {},
+          screenKitTraces: {},
           scoredCount: 0,
         }),
 
@@ -345,6 +360,15 @@ export const useProoflineStore = create<ProoflineState>()(
           demoPostings !== null &&
           demoPostings.scorecardHash === demoScorecard.hash;
 
+        const rawDemoKits = getRecordedDemoScreenKits();
+        const hydratedScreenKits: Record<string, ScreenKit> = {};
+        const hydratedScreenKitTraces: Record<string, TraceStage[]> = {};
+        for (const [key, entry] of Object.entries(rawDemoKits)) {
+          if (entry.scorecardHash !== demoScorecard.hash) continue;
+          hydratedScreenKits[key] = entry.screenKit;
+          hydratedScreenKitTraces[key] = entry.traces ?? [];
+        }
+
         set({
           activeStep: 'review',
           jd: recordedDemo.jd,
@@ -371,6 +395,8 @@ export const useProoflineStore = create<ProoflineState>()(
                 },
               }
             : emptyPostingState()),
+          screenKits: hydratedScreenKits,
+          screenKitTraces: hydratedScreenKitTraces,
           traces: demoTraces,
           scoredCount: countScoredCandidates(demoCandidates),
         });
@@ -390,6 +416,8 @@ export const useProoflineStore = create<ProoflineState>()(
           weightsOverride: null,
           calibrationPicks: [],
           ...emptyPostingState(),
+          screenKits: {},
+          screenKitTraces: {},
           scoredCount: 0,
           traces: [...state.traces, ...trace].slice(-40),
         }));
@@ -412,7 +440,11 @@ export const useProoflineStore = create<ProoflineState>()(
           weightsOverride: null,
           calibrationPicks: [],
           ...(state.postingsScorecardHash !== normalized.hash
-            ? emptyPostingState()
+            ? {
+                ...emptyPostingState(),
+                screenKits: {},
+                screenKitTraces: {},
+              }
             : {}),
           traces: [...state.traces, ...trace].slice(-40),
         }));
@@ -584,7 +616,11 @@ export const useProoflineStore = create<ProoflineState>()(
         set({
           scorecard: locked,
           ...(state.postingsScorecardHash !== locked.hash
-            ? emptyPostingState()
+            ? {
+                ...emptyPostingState(),
+                screenKits: {},
+                screenKitTraces: {},
+              }
             : {}),
         });
         return locked;
@@ -701,6 +737,8 @@ export const useProoflineStore = create<ProoflineState>()(
           scoredCount: 0,
           selectedCandidateId: null,
           calibrationPicks: [],
+          screenKits: {},
+          screenKitTraces: {},
         }),
 
       setSelectedCandidateId: (selectedCandidateId) =>
@@ -774,6 +812,22 @@ export const useProoflineStore = create<ProoflineState>()(
           };
         }),
 
+      setScreenKit: (storeKey, screenKit, trace = []) =>
+        set((state) => ({
+          screenKits: {
+            ...state.screenKits,
+            [storeKey]: screenKit,
+          },
+          screenKitTraces: {
+            ...state.screenKitTraces,
+            [storeKey]: trace,
+          },
+          traces:
+            trace.length > 0
+              ? [...state.traces, ...trace].slice(-40)
+              : state.traces,
+        })),
+
       clearPostings: () => set({ ...emptyPostingState() }),
 
       resetRole: () =>
@@ -790,6 +844,8 @@ export const useProoflineStore = create<ProoflineState>()(
           proofLensCollapsed: false,
           postingRegion: 'global_remote',
           ...emptyPostingState(),
+          screenKits: {},
+          screenKitTraces: {},
           traces: [],
           scoredCount: 0,
         }),
@@ -799,7 +855,7 @@ export const useProoflineStore = create<ProoflineState>()(
     }),
     {
       name: 'proofline-store-v1',
-      version: 4,
+      version: 5,
       migrate: (persistedState: unknown) => {
         const prev = (persistedState ?? {}) as Partial<ProoflineState>;
         const candidates = Array.isArray(prev.candidates)
@@ -825,6 +881,14 @@ export const useProoflineStore = create<ProoflineState>()(
         const postingsMatch =
           Boolean(prev.scorecard?.hash) &&
           prev.postingsScorecardHash === prev.scorecard?.hash;
+        const screenKits =
+          prev.screenKits && typeof prev.screenKits === 'object'
+            ? prev.screenKits
+            : {};
+        const screenKitTraces =
+          prev.screenKitTraces && typeof prev.screenKitTraces === 'object'
+            ? prev.screenKitTraces
+            : {};
         return {
           ...prev,
           candidates,
@@ -862,6 +926,8 @@ export const useProoflineStore = create<ProoflineState>()(
                     : { baseline: {}, rewritten: {} },
               }
             : emptyPostingState()),
+          screenKits,
+          screenKitTraces,
           scoredCount: countScoredCandidates(candidates),
         } as ProoflineState;
       },
@@ -884,6 +950,8 @@ export const useProoflineStore = create<ProoflineState>()(
         rewrittenPostings: state.rewrittenPostings,
         postingVersionView: state.postingVersionView,
         postingTraces: state.postingTraces,
+        screenKits: state.screenKits,
+        screenKitTraces: state.screenKitTraces,
         traces: state.traces,
         scoredCount: state.scoredCount,
       }),
