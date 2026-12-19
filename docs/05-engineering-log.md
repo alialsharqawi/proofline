@@ -78,6 +78,12 @@ flowchart LR
 - **Fix & Metric:** Enforced a shared `52s` wall-clock `deadlineAtMs` across multi-pass routes (`maxRetries: 0` on primary `strong`, HTTP 429 `Retry-After` header extraction), built the pure deterministic engine (`quote.ts`, `score.ts`, `consistency.ts`, `links.ts`), capped the client batch queue at **2 parallel workers** with `Retry-After` backoff + client/server cache-key parity + client dedup + inline paste recovery + raw-text `localStorage` compaction, and authored **12 high-signal synthetic personas** (`N = 10` active scored + 1 duplicate + 1 failed scan). Dual-axis Standards + Spec review caught and fixed a JS `%\b` percentage-metric boundary bug in `hasMetric()`, `>120`-char anchor step parity in `verifyQuote()`, and offline `liveDisabled` paste transitions. Verified across `16/16` Vitest suites (`70/70` tests) and mocked headless Playwright (`0` console/page errors, `0px` desktop/mobile overflow). Also locked the `T8` (`#8`) cut-line call early: skip `First-Friday` filler and live multi-dozen-call `POST /api/eval` on Vercel in favor of reproducible offline `scripts/run-eval.ts` powering the `$0` Eval tab in `T7`.
 - **Branch / PR:** `feat/t3-scoring-engine` (`Closes #3`)
 
+### Dec 19, 2026 — Official Rules, Unstop Form Audit & Live State Sync
+- **Challenge:** Needed a single committed snapshot of official buildathon rules, Unstop form conflicts, remaining ticket priorities, and pitch notes before `T4`–`T7` and final submission.
+- **Live state:** Prod URL `https://proofline-blush.vercel.app`; public repo `https://github.com/alialsharqawi/proofline`. `T1` (`gemini-3-flash-preview` strong tier), `T2` (`sha256: fcfbf0d0afc5` live lock example), and `T3` (`gemini-3.5-flash-lite`, `pass 1+2`, zero-cost dup/scan handling; `16/16` Vitest suites / `70/70` tests, merged via PR `#12` / `51f8eb5`) are live. `README.md` is still pending final release.
+- **Rules & form audit:** Recorded the Unstop video-length conflict (`1–2 min` in WhatsApp + Timeline vs. `3–5 min` in the submission form remark), confirmed Round 2 is `Demo & Technical Discussion`, elevated `T6` (`2 Posting`) to mandatory `P0`, documented the stateless + browser-side storage trade-off (`localStorage` in current code, PostgreSQL migration path), and locked AI-tool disclosure + `.agents/` separation.
+- **Branch / PR:** `docs/buildathon-handoff-sync`
+
 ---
 
 ## 3. Ticket Audit Trail (`T1`–`T9`)
@@ -86,7 +92,7 @@ flowchart LR
 |---|---|---|---|---|
 | `T1` Scaffold, live deploy & risk proof | [#1](https://github.com/alialsharqawi/proofline/issues/1) (Closed) | `main` (bootstrap) | `d962124`, `dad5692`, `54b5d8e`, `c33c1d3` | `GET /api/health` green on Vercel (`keyConfigured: true`); 4/4 parser fixtures passed (`unpdf`, `mammoth`, scanned paste fallback, dedup); `fast` ping `~0.56s`. |
 | `T2` Intake Reality-Check → locked Scorecard | [#2](https://github.com/alialsharqawi/proofline/issues/2) (Closed) | `main` (bootstrap) | `fe148b9` | `8/8` test files (`40/40` tests); prod `dpl_6r9CKGcMWDcBr2jjY2YA6iGMA9dX` (`Ready`); live `intake` `12,229 ms` (Unicorn Alert + 4 conflicts) & `scorecard` `17,238 ms` (7 criteria, sum 100); hash `a391cbf760e73d91…`; `0` console/request errors. |
-| `T3` Scoring engine + batch queue + ranked list | [#3](https://github.com/alialsharqawi/proofline/issues/3) | `feat/t3-scoring-engine` | Pending squash merge | `16/16` test files (`70/70` tests); 2-pass `/api/score` + blind entailment + `verifyQuote` (`0.90` Levenshtein); 12 synthetic personas; Playwright batch (`01–04` + `429` retry + scanned paste recovery, `0` errors, `0px` overflow). |
+| `T3` Scoring engine + batch queue + ranked list | [#3](https://github.com/alialsharqawi/proofline/issues/3) (Closed) | `feat/t3-scoring-engine` / PR [#12](https://github.com/alialsharqawi/proofline/pull/12) | `51f8eb5` | `16/16` test files (`70/70` tests); 2-pass `/api/score` + blind entailment + `verifyQuote` (`0.90` Levenshtein); 12 synthetic personas; Playwright batch (`01–04` + `429` retry + scanned paste recovery, `0` errors, `0px` overflow). |
 | `T4` Proof-of-Work engine (links + SSRF) | [#4](https://github.com/alialsharqawi/proofline/issues/4) | Pending | Pending | Pending |
 | `T5` Decision-Story Review + Impact Map + Flip + Calibration + demo | [#5](https://github.com/alialsharqawi/proofline/issues/5) | Pending | Pending | Pending |
 | `T6` Posting Studio + Pool Diagnostics | [#6](https://github.com/alialsharqawi/proofline/issues/6) | Pending | Pending | Pending |
@@ -96,7 +102,7 @@ flowchart LR
 
 ---
 
-## 4. Demo Video Cheat Sheet (1–2 min recording)
+## 4. Demo Video Cheat Sheet / Core Pitch
 
 **Verified URLs to open before recording:**
 - Live app: https://proofline-blush.vercel.app
@@ -104,17 +110,23 @@ flowchart LR
 - GitHub Issues board: https://github.com/alialsharqawi/proofline/issues
 - Engineering Log (this file): https://github.com/alialsharqawi/proofline/blob/main/docs/05-engineering-log.md
 
-### Segment 1 — Product Demo (~75s)
-1. **The hook (Landing → Role / Demo):** Open `https://proofline-blush.vercel.app`. Show the 3-line thesis: three resumes all claim *"Built AI automations"*—where's the proof?
-2. **Reality-Check → Locked Scorecard (`T2`):** Show the Lanternfield Growth JD vs. HM notes surfacing the **Unicorn Alert**, concrete conflicts, and 3 framing questions → **Locked Scorecard** with canonical SHA-256 hash unlocking `Posting` and `Screen`.
-3. **Proof Lens → Decision Story → Flip → Posting & Brief (`T3`–`T7`):** Click through the 3 *"Built AI automations"* candidates (verified artifact ✓ vs. claim-only vs. empty-fork contradiction ✗), highlight the 5-beat Decision Story + Impact Map + Flip Condition, flash Posting Studio + Pool Diagnostics rewrite, and open the shareable `/brief#d=` link.
+### Core Contrast Line
+Most resume tools take a PDF and spit out a magic `Match 84%` with a two-line summary. Proofline enforces one rule: **the LLM only extracts evidence; deterministic TypeScript handles scoring, gates, and ranking.**
 
-### Segment 2 — Engineering Lifecycle Flash (~20s)
-Quickly flash 3 tabs on screen to demonstrate AI-first software engineering rigor:
-1. **Spec & Contract tab:** `docs/02-decisions.md` + `docs/03-spec.md` + `AGENTS.md` (locked math outside the LLM, strict `Output.object` contract, zero-secrets & SSRF guards).
-2. **GitHub Issues & PRs tab:** `https://github.com/alialsharqawi/proofline/issues` + merged `T3`–`T9` PRs showing vertical-slice issues → branches → squash merges (`Closes #<issue>`) triggering Vercel production deploys.
-3. **Engineering Log tab:** `docs/05-engineering-log.md` — show the **Mermaid lifecycle flowchart**, the **Challenges & Measured Fixes** log (e.g., `gemini-helium` → `flash-lite` / `3-flash-preview`, `strong → fast` transparent fallback), and the **Ticket Audit Trail** table.
+### 6 Differentiators
+1. **`Intake Reality-Check` (`T1`):** Fixes JD vs. hiring-manager Slack contradictions (`5+` yrs LLM, Austin vs. remote with 4h ET overlap, dropped CS degree, vague buzzwords like *"rockstar"*) before the first resume arrives.
+2. **`SHA-256` & Deterministic Math (`T2`):** Explicit dealbreakers become weight-0 pure gates; weights sum to 100 in code; canonical SHA-256 lock before screening begins.
+3. **`$0` Production Guards & `pass 1+2` Blind Entailment (`T3`):** Duplicate PDFs and unreadable scans stop locally at zero AI cost (with inline paste recovery); readable resumes run on 2 parallel workers; Pass 1 verifies verbatim quotes in code; Pass 2 runs blind entailment (quote vs. claim, stripped of name and score).
+4. **SSRF-Guarded GitHub Verifier (`T4` — pending):** Separates shipped work from empty forks / profile-only links with graceful `github-snapshots.json` / `rate_limited` (`claim_only`) fallback.
+5. **`2 Posting` from Cleaned Rubric (`T6` — pending, mandatory):** Generates a ready-to-publish job posting free of resolved JD conflicts and recommends best platforms with reasoning.
+6. **Engineering Maturity (`Specs · PRs · Log · Tests · Eval`):** Built through written specs, PRs, live engineering log, Vitest suite, and offline eval harness (`T7`) — signals strong engineering habits for the `AI-First Software Engineer` hiring track and Round 2 walkthrough.
 
-### Segment 3 — Evaluation & `P1` Next Steps (~15s)
-- Show the **Eval tab** (`T7` pre-cached Spearman `ρ`, Top-5 overlap, and cue-swap Bias `Δ` vs. noise floor with the honest smoke-test caption; live re-run metrics `Pending T8`).
-- Close on the transparent **`P1` roadmap** (`#8`: live Eval re-run endpoint, First-Friday mission preview, and deferred Future Work in `docs/02-decisions.md`).
+### 3 Judge / Round-2 Q&As
+1. **Why not let the LLM do scoring & ranking end to end?** Reproducibility, auditability, and separation of strengths: LLM extracts structured evidence signals only; deterministic TypeScript computes weights, gates, and rank keys.
+2. **What happens on corrupt PDFs or GitHub rate limits during a live demo?** Local `$0` duplicate stop, inline paste recovery for unreadable scans, and `github-snapshots.json` / `rate_limited` (`claim_only`) fallback for GitHub links.
+3. **How do you prevent flattery from buzzwords like *"rockstar"*?** Upfront rewrite into testable criteria during Intake, verbatim quote verification in code (`verifyQuote`), and a blind entailment second pass stripped of candidate name and score.
+
+### Video Target & Conflict Note
+- **Length conflict:** WhatsApp + Timeline state **`1–2 min` presenting yourself and your solution**; the Unstop submission form remark says **`3–5 min`**.
+- **Safe default unless organizers confirm otherwise:** **`1:50–1:55 min`**, presenting Ali on camera (intro or PiP), uploaded as YouTube Unlisted (`anyone with link`).
+- **Ranking disclaimer:** Do NOT promise a fixed `#1` candidate order (`Devon` vs. `Nadia` variance across live runs due to scorecard hash changes and/or `gemini-3.5-flash-lite` variance).

@@ -47,6 +47,7 @@ Read these before changing architecture or scope:
   - Never run `npx vercel env pull` into tracked files, and never print, read aloud, or commit `.env.local` or `VERCEL_OIDC_TOKEN` (`.vercel` and `.env*` except `.env.example` stay gitignored).
 - **HTTP smoke checks:** Run targeted `curl` checks against local `next start` or prod (`https://proofline-blush.vercel.app`). Keep live LLM pings (`GET /api/health?ping=1`) to **1 shot per check** to conserve Google AI Studio free-tier RPD.
 - **Browser UI checks (Ticket 2+):** Use isolated headless Playwright Chromium for UI, console-error, and Network-tab verification (never attach to or touch the user's Brave browser). Keep UI checks quota-safe: run local mocked headless Playwright Chromium (0 RPD) first, then run minimal targeted live checks only where needed.
+- **GitHub CLI (`gh api` only for issues):** Use `gh api repos/:owner/:repo/issues/...` instead of `gh issue view` or `gh issue comment`, because this environment's older `gh` CLI fails on deprecated GraphQL `projectCards`.
 
 ## Branch, PR & Engineering Log Workflow (`T3`–`T9`)
 - `T1` (`#1`) and `T2` (`#2`) were committed directly to `main` during initial bootstrap.
