@@ -31,6 +31,20 @@ export function formatRoleFamilyLabel(raw: string): string {
     .join(' ');
 }
 
+export function formatDisplayName(raw: string): string {
+  const cleaned = raw.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return '';
+  const hasLetters = /[A-Za-z]/.test(cleaned);
+  const isAllCaps = hasLetters && cleaned === cleaned.toUpperCase();
+  const isAllLower = hasLetters && cleaned === cleaned.toLowerCase();
+  if (!isAllCaps && !isAllLower) return cleaned;
+  return cleaned
+    .toLowerCase()
+    .replace(/(^|[\s'’-])([a-z])/g, (_, sep: string, ch: string) => {
+      return `${sep}${ch.toUpperCase()}`;
+    });
+}
+
 export function deriveConflictTopic(
   conflict: Pick<IntakeConflict, 'jdSays' | 'realitySays'>,
   index: number,

@@ -692,7 +692,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   <li
                     key={`${item.diagnosticKey}-${idx}`}
                     data-testid={`changelog-item-${item.diagnosticKey}`}
-                    className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-md border border-evidence-border/80 bg-card px-3 py-2 text-xs"
+                    className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-md border border-evidence-border/80 border-l-[3px] border-l-evidence-solid bg-card px-3.5 py-2.5 text-xs shadow-[0_1px_2px_rgba(17,19,21,0.03)]"
                   >
                     <p className="min-w-0 flex-1 break-words leading-relaxed text-foreground">
                       {item.change}
@@ -1023,7 +1023,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                         {lintResult.scrubbedConflicts.map((c, idx) => (
                           <li
                             key={idx}
-                            className="min-w-0 rounded-md border border-border bg-surface-subtle p-2.5 text-xs"
+                            className="min-w-0 rounded-md border border-border border-l-[3px] border-l-conflict-solid bg-surface-subtle p-3 text-xs"
                           >
                             <div className="flex flex-wrap items-center gap-1.5">
                               <Badge
@@ -1032,11 +1032,11 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                               >
                                 Scrubbed
                               </Badge>
-                              <span className="break-words text-muted-foreground line-through">
+                              <span className="break-words text-muted-foreground/85 line-through">
                                 {c.jdSays}
                               </span>
                             </div>
-                            <p className="mt-1 break-words text-foreground">
+                            <p className="mt-1.5 break-words font-medium text-foreground">
                               {c.realitySays}
                             </p>
                           </li>
@@ -1075,7 +1075,15 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   >
                     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-card font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
+                        <span
+                          className={`inline-flex size-6 shrink-0 items-center justify-center rounded-md border font-mono text-[12.5px] font-bold tabular-nums ${
+                            rec.rank === 1
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : rec.rank === 2
+                                ? 'border-primary/35 bg-accent text-primary'
+                                : 'border-border bg-card text-foreground'
+                          }`}
+                        >
                           #{rec.rank}
                         </span>
                         <span className="min-w-0 break-words text-sm font-semibold text-foreground">

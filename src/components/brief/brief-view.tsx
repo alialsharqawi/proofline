@@ -8,7 +8,15 @@ import {
   formatBriefTierLabel,
   renderBriefMarkdown,
 } from '@/lib/engine/brief-codec';
+import { formatDisplayName } from '@/lib/engine/intake-display';
 import type { BriefPayload } from '@/lib/schemas';
+
+function tierLeftBorderClass(tier: string): string {
+  if (tier === 'strong_yes') return 'border-l-[4px] border-l-evidence-solid';
+  if (tier === 'worth_a_call') return 'border-l-[4px] border-l-primary';
+  if (tier === 'needs_human_check') return 'border-l-[4px] border-l-conflict-solid';
+  return 'border-l-[4px] border-l-duplicate-solid';
+}
 
 function tierBadgeClass(tier: string): string {
   if (tier === 'strong_yes') {
@@ -62,7 +70,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
       className="mx-auto flex w-full max-w-3xl flex-col gap-5"
     >
       {/* Editorial Header */}
-      <header className="brief-card rounded-lg border border-border bg-card p-5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+      <header className="brief-card rounded-lg border border-border border-t-4 border-t-primary bg-card p-5 shadow-[0_1px_3px_rgba(17,19,21,0.05)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
@@ -139,15 +147,21 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
             <article
               key={`${cand.rank}-${cand.name}`}
               data-testid={`brief-top-card-${cand.rank}`}
-              className="brief-card rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+              className={`brief-card rounded-lg border border-border ${tierLeftBorderClass(cand.tier)} bg-card p-4 shadow-[0_1px_2px_rgba(17,19,21,0.04)]`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
-                  <span className="inline-flex h-6 min-w-6 items-center justify-center rounded border border-border bg-surface-subtle px-1.5 font-mono text-xs font-semibold tabular-nums text-foreground">
+                  <span
+                    className={`inline-flex h-6 min-w-6 items-center justify-center rounded border px-1.5 font-mono text-xs font-bold tabular-nums ${
+                      cand.tier === 'strong_yes'
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-surface-subtle text-foreground'
+                    }`}
+                  >
                     #{cand.rank}
                   </span>
-                  <h3 className="text-sm font-semibold text-foreground sm:text-base">
-                    {cand.name}
+                  <h3 className="text-sm font-bold text-foreground sm:text-base">
+                    {formatDisplayName(cand.name)}
                   </h3>
                   <Badge
                     variant="outline"
@@ -229,8 +243,9 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
           <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Head-to-Head Comparison
           </div>
-          <h2 className="mt-1 text-sm font-semibold text-foreground sm:text-base">
-            {payload.compare.a} vs. {payload.compare.b}
+          <h2 className="mt-1 text-sm font-bold text-foreground sm:text-base">
+            {formatDisplayName(payload.compare.a)} vs.{' '}
+            {formatDisplayName(payload.compare.b)}
           </h2>
           <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-foreground/90">
             {payload.compare.lines.map((line, idx) => (
@@ -268,7 +283,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
                       #{item.rank}
                     </span>
                     <span className="font-semibold text-foreground">
-                      {item.name}
+                      {formatDisplayName(item.name)}
                     </span>
                     <Badge
                       variant="outline"

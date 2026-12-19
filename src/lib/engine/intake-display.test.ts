@@ -5,9 +5,20 @@ import type { Scorecard } from '../schemas';
 import {
   deriveConflictTopic,
   extractConfirmedConstraints,
+  formatDisplayName,
   formatRoleFamilyLabel,
   formatWorkflowTracePill,
 } from './intake-display';
+
+describe('formatDisplayName', () => {
+  it('normalizes ALL-CAPS and all-lower display names while keeping mixed-case intact', () => {
+    expect(formatDisplayName('CAMILA VEGA')).toBe('Camila Vega');
+    expect(formatDisplayName('JORDAN BLAKE')).toBe('Jordan Blake');
+    expect(formatDisplayName('jean-luc picard')).toBe('Jean-Luc Picard');
+    expect(formatDisplayName('Dr. Arjun Mehta')).toBe('Dr. Arjun Mehta');
+    expect(formatDisplayName('Nadia Haddad')).toBe('Nadia Haddad');
+  });
+});
 
 describe('formatRoleFamilyLabel', () => {
   it('converts snake_case and kebab-case role families with acronym casing', () => {

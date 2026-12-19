@@ -66,7 +66,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
           <div
             data-testid="eval-spearman-rho"
-            className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground"
+            className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground"
           >
             {snapshot.stability.spearmanRho.toFixed(3)}
           </div>
@@ -77,7 +77,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
           <div
             data-testid="eval-top5-overlap"
-            className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground"
+            className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground"
           >
             {Math.round(snapshot.stability.top5Overlap * 100)}%
           </div>
@@ -86,7 +86,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Exact s&prime; Agree
           </div>
-          <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
+          <div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">
             {Math.round(snapshot.stability.exactScoreAgreement * 100)}%
           </div>
         </div>
@@ -94,17 +94,17 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Mean |Δs&prime;|
           </div>
-          <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
+          <div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">
             {snapshot.stability.meanAbsScoreDelta.toFixed(2)}
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="rounded-md border border-border border-t-2 border-t-primary bg-accent/40 p-3">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-primary">
             Noise Floor <span className="normal-case">ν</span>
           </div>
           <div
             data-testid="eval-noise-floor"
-            className="mt-1 font-mono text-base font-semibold tabular-nums text-primary"
+            className="mt-1 font-mono text-lg font-bold tabular-nums text-primary"
           >
             {snapshot.stability.noiseFloor.toFixed(2)} pts
           </div>
@@ -201,7 +201,29 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
                     {c.criterionName}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-right font-mono tabular-nums text-foreground">
-                    {Math.round(c.exactAgreementRate * 100)}%
+                    <div className="inline-flex items-center justify-end gap-2">
+                      <span className="hidden h-2 w-16 overflow-hidden rounded-full bg-muted sm:inline-block">
+                        <span
+                          className={`block h-full rounded-full ${
+                            c.exactAgreementRate >= 0.8
+                              ? 'bg-evidence-solid'
+                              : 'bg-conflict-solid'
+                          }`}
+                          style={{
+                            width: `${Math.round(c.exactAgreementRate * 100)}%`,
+                          }}
+                        />
+                      </span>
+                      <span
+                        className={
+                          c.exactAgreementRate < 0.8
+                            ? 'font-bold text-conflict-ink'
+                            : 'font-semibold'
+                        }
+                      >
+                        {Math.round(c.exactAgreementRate * 100)}%
+                      </span>
+                    </div>
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-right font-mono tabular-nums text-foreground">
                     {c.meanAbsDelta.toFixed(2)}

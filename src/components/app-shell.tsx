@@ -116,16 +116,16 @@ export function AppShell() {
           <button
             type="button"
             onClick={() => setActiveStep('landing')}
-            className="flex items-center gap-2.5 text-left"
+            className="group flex items-center gap-2.5 text-left"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground shadow-[0_1px_2px_rgba(19,78,74,0.28)] transition-transform group-hover:scale-[1.04]">
               P
             </span>
             <div>
-              <div className="text-sm font-semibold leading-none tracking-tight text-foreground">
+              <div className="text-sm font-bold leading-none tracking-tight text-foreground">
                 Proofline
               </div>
-              <div className="mt-1 text-[12.5px] text-muted-foreground">
+              <div className="mt-1 text-[12.5px] font-medium text-muted-foreground">
                 Evidence-backed hiring
               </div>
             </div>
@@ -217,43 +217,69 @@ export function AppShell() {
         )}
 
         {displayedStep === 'landing' && (
-          <section className="pl-stage-enter mx-auto flex w-full max-w-3xl flex-col gap-8 py-8 sm:py-14">
+          <section className="pl-stage-enter mx-auto flex w-full max-w-4xl flex-col gap-7 py-6 sm:py-12">
             <div className="space-y-5">
-              <Badge
-                variant="outline"
-                className="w-fit border-border bg-card font-mono text-[12.5px] text-muted-foreground"
-              >
-                Proofline · Auditable Candidate Screening
-              </Badge>
-              <h1 className="text-balance text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-4xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge
+                  variant="outline"
+                  className="w-fit border-primary/30 bg-accent font-mono text-[12.5px] font-semibold text-accent-foreground"
+                >
+                  Proofline · Auditable Candidate Screening
+                </Badge>
+                <Badge
+                  variant="outline"
+                  className="w-fit border-border bg-card font-mono text-[12.5px] text-muted-foreground"
+                >
+                  LLMs extract · TypeScript scores
+                </Badge>
+              </div>
+              <h1 className="text-balance text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-[2.75rem]">
                 Don&apos;t just shortlist talent.{' '}
-                <span className="sm:block">Build the case for the hire.</span>
+                <span className="text-primary sm:block">
+                  Build the case for the hire.
+                </span>
               </h1>
 
               {/* 3-line narrative strip */}
-              <div className="space-y-2.5 rounded-lg border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
-                <p>
-                  <strong className="font-mono text-xs text-primary">01.</strong>{' '}
-                  Three resumes all claim &ldquo;Built AI automations&rdquo;—so
-                  Proofline checks every quote verbatim, tests entailment blind,
-                  and verifies public artifacts.
-                </p>
-                <p>
-                  <strong className="font-mono text-xs text-primary">02.</strong>{' '}
-                  Before a single resume is scored, Proofline reality-checks your
-                  JD against hiring manager notes to catch contradictions, vague
-                  buzzwords, and unicorn traps.
-                </p>
-                <p>
-                  <strong className="font-mono text-xs text-primary">03.</strong>{' '}
-                  Lock an anchored scorecard with explicit dealbreaker gates and
-                  business workflow nodes to unlock Posting and Screen.
-                </p>
+              <div className="divide-y divide-border/70 overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_3px_rgba(17,19,21,0.05)]">
+                {[
+                  {
+                    num: '01',
+                    lead: 'Three identical claims.',
+                    body: 'Three resumes all claim “Built AI automations”—so Proofline verifies quotes verbatim, tests entailment blind, and checks public artifacts.',
+                  },
+                  {
+                    num: '02',
+                    lead: 'Reality-check before screening.',
+                    body: 'Compare your JD against hiring manager notes to catch office/tenure contradictions, vague buzzwords, and unicorn traps upfront.',
+                  },
+                  {
+                    num: '03',
+                    lead: 'Deterministic, auditable math.',
+                    body: 'Lock an anchored scorecard with weight-0 dealbreaker gates and a SHA-256 hash to unlock Posting, Screen, Review, and Brief.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.num}
+                    className="flex items-start gap-3.5 px-5 py-3.5 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-accent font-mono text-xs font-bold text-primary">
+                      {item.num}
+                    </span>
+                    <p>
+                      <strong className="font-semibold text-foreground">
+                        {item.lead}
+                      </strong>{' '}
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
                   size="lg"
+                  className="px-5 shadow-[0_1px_3px_rgba(19,78,74,0.28)]"
                   data-testid="run-sample-demo-btn"
                   onClick={loadSampleDemo}
                 >
@@ -263,6 +289,7 @@ export function AppShell() {
                 <Button
                   size="lg"
                   variant="outline"
+                  className="px-5"
                   onClick={() => setActiveStep('role')}
                 >
                   Start a new role
@@ -271,45 +298,103 @@ export function AppShell() {
               </div>
               <p className="text-xs text-muted-foreground">
                 Loads the pre-recorded 12-candidate fictional{' '}
-                <strong className="text-foreground">Lanternfield Growth</strong>{' '}
+                <strong className="font-semibold text-foreground">
+                  Lanternfield Growth
+                </strong>{' '}
                 demo directly into Review at $0 (zero live LLM calls).
               </p>
             </div>
 
+            {/* Compact static Proof Lens teaser */}
             <div className="grid gap-3 sm:grid-cols-3">
-              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="py-5">
-                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
-                    Reality-Check
-                  </div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
-                    Surfaces JD-vs-HM conflicts, vague claims, and qualitative
-                    Unicorn Alerts before screening starts.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="py-5">
-                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
-                    Anchored Rubric
-                  </div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
-                    Deterministic 100-point weights, ≤ 3 dealbreaker gates,
-                    0–3 observable anchors, and SHA-256 lock hash.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="border border-border border-t-2 border-t-primary bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
-                <CardContent className="py-5">
-                  <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
-                    Deterministic Math
-                  </div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
-                    LLMs extract structured signals; pure TypeScript computes
-                    weights, hashes, tiers, and verification rules.
-                  </p>
-                </CardContent>
-              </Card>
+              {[
+                {
+                  top: 'border-t-evidence-solid',
+                  title: 'Verified in Artifact',
+                  quote:
+                    '“Built AI automations…” → live repo, README, commits & tests.',
+                  chips: [
+                    {
+                      label: '✓ span',
+                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
+                    },
+                    {
+                      label: 'entails',
+                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
+                    },
+                    {
+                      label: 'artifact ✓',
+                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
+                    },
+                  ],
+                },
+                {
+                  top: 'border-t-duplicate-solid',
+                  title: 'Claim Only',
+                  quote:
+                    '“Built AI automations…” → private/unreachable link, unverified.',
+                  chips: [
+                    {
+                      label: '✓ span',
+                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
+                    },
+                    {
+                      label: 'unchecked',
+                      cls: 'border-trace-border bg-trace text-trace-ink',
+                    },
+                    {
+                      label: 'claim only',
+                      cls: 'border-duplicate-border bg-duplicate text-duplicate-ink',
+                    },
+                  ],
+                },
+                {
+                  top: 'border-t-gate-solid',
+                  title: 'Contradiction',
+                  quote:
+                    '“Built AI automations…” → forked repo with 0 owner commits.',
+                  chips: [
+                    {
+                      label: '✓ span',
+                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
+                    },
+                    {
+                      label: 'unchecked',
+                      cls: 'border-trace-border bg-trace text-trace-ink',
+                    },
+                    {
+                      label: '✗ contradiction',
+                      cls: 'border-gate-border bg-gate text-gate-ink',
+                    },
+                  ],
+                },
+              ].map((card) => (
+                <Card
+                  key={card.title}
+                  className={`border border-border border-t-[3px] ${card.top} bg-card shadow-[0_1px_3px_rgba(17,19,21,0.05)] ring-0 transition-shadow hover:shadow-[0_4px_12px_rgba(17,19,21,0.08)]`}
+                >
+                  <CardContent className="flex h-full flex-col justify-between gap-3 py-4">
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-[0.05em] text-foreground">
+                        {card.title}
+                      </div>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+                        {card.quote}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {card.chips.map((chip) => (
+                        <span
+                          key={chip.label}
+                          className={`rounded-full border px-2 py-0.5 font-mono text-xs font-semibold ${chip.cls}`}
+                        >
+                          {chip.label}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </section>
         )}
