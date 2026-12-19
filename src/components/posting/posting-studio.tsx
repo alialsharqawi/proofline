@@ -356,20 +356,20 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                 </span>
                 <Badge
                   variant="outline"
-                  className="border-primary/25 bg-card font-mono text-[10px] tabular-nums text-foreground"
+                  className="border-primary/25 bg-card font-mono text-xs tabular-nums text-foreground"
                 >
                   N = {diagnostics.poolSize}
                 </Badge>
                 <Badge
                   variant="outline"
-                  className="border-primary/25 bg-card font-mono text-[10px] tabular-nums text-primary"
+                  className="border-primary/25 bg-card font-mono text-xs tabular-nums text-primary"
                 >
                   Signal {pct(diagnostics.signalRatio)}
                 </Badge>
                 {diagnostics.topLeak && (
                   <Badge
                     variant="outline"
-                    className="max-w-full break-all border-conflict-border bg-conflict font-mono text-[10px] tabular-nums text-conflict-ink"
+                    className="max-w-full break-all border-conflict-border bg-conflict font-mono text-xs tabular-nums text-conflict-ink"
                   >
                     Top leak: {diagnostics.topLeak.diagnosticKey} (
                     {pct(diagnostics.topLeak.score)})
@@ -680,7 +680,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   Validated Rewrite Changelog ({activePosting.changelog.length})
                 </h3>
               </div>
-              <span className="text-[11px] text-evidence-ink/85">
+              <span className="text-[12.5px] text-evidence-ink/85">
                 Every key verified against live pool diagnostics metrics
               </span>
             </div>
@@ -700,12 +700,12 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1.5">
                       <Badge
                         variant="outline"
-                        className="max-w-full break-all border-evidence-border bg-evidence font-mono text-[10px] tabular-nums text-evidence-ink"
+                        className="max-w-full break-all border-evidence-border bg-evidence font-mono text-xs tabular-nums text-evidence-ink"
                       >
                         {item.diagnosticKey}
                       </Badge>
                       {typeof metricVal === 'number' && (
-                        <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground">
+                        <span className="font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
                           {pct(metricVal)}
                         </span>
                       )}
@@ -801,7 +801,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                           <Badge
                             key={tag}
                             variant="outline"
-                            className="border-border bg-card font-mono text-[11px] text-muted-foreground"
+                            className="border-border bg-card font-mono text-[12.5px] text-muted-foreground"
                           >
                             {tag}
                           </Badge>
@@ -827,7 +827,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
 
                     <div className="grid gap-2 text-xs sm:grid-cols-2">
                       <div className="min-w-0 rounded-md border border-border bg-card p-2.5">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                        <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                           Location Policy
                         </div>
                         <div className="mt-1 break-words text-foreground">
@@ -835,7 +835,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                         </div>
                       </div>
                       <div className="min-w-0 rounded-md border border-border bg-card p-2.5">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                        <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                           Compensation
                         </div>
                         <div className="mt-1 break-words text-foreground">
@@ -849,7 +849,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                      <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                         Responsibilities
                       </div>
                       <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-foreground">
@@ -862,7 +862,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                      <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                         Must-Haves
                       </div>
                       <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-foreground">
@@ -876,7 +876,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
 
                     {activePosting.jobBoard.niceToHaves.length > 0 && (
                       <div className="space-y-1.5">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                        <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                           Nice-to-Haves
                         </div>
                         <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-foreground">
@@ -890,7 +890,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     )}
 
                     <div className="rounded-md border border-border bg-card p-3 text-xs">
-                      <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                      <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                         How to Apply
                       </div>
                       <p className="mt-1 break-words text-foreground">
@@ -930,7 +930,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     <CardTitle className="text-base">
                       Deterministic Lint &amp; Audit
                     </CardTitle>
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs tabular-nums">
                       <Badge
                         variant="outline"
                         className={
@@ -995,7 +995,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                               <Info className="mt-0.5 size-3.5 shrink-0" />
                             )}
                             <div className="min-w-0 space-y-0.5">
-                              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.04em]">
+                              <div className="font-mono text-xs font-semibold uppercase tracking-[0.04em]">
                                 {finding.rule.replace(/_/g, ' ')}
                                 {finding.match ? ` · "${finding.match}"` : ''}
                               </div>
@@ -1015,7 +1015,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                       data-testid="scrubbed-conflicts-audit"
                       className="min-w-0 space-y-2 border-t border-border pt-3"
                     >
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                      <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                         Scrubbed from Raw JD during Intake (
                         {lintResult.scrubbedConflicts.length})
                       </div>
@@ -1028,7 +1028,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                             <div className="flex flex-wrap items-center gap-1.5">
                               <Badge
                                 variant="outline"
-                                className="border-evidence-border bg-evidence px-1.5 py-0 text-[10px] text-evidence-ink"
+                                className="border-evidence-border bg-evidence px-1.5 py-0 text-xs text-evidence-ink"
                               >
                                 Scrubbed
                               </Badge>
@@ -1075,7 +1075,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   >
                     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-card font-mono text-[11px] font-semibold tabular-nums text-foreground">
+                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-card font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
                           #{rec.rank}
                         </span>
                         <span className="min-w-0 break-words text-sm font-semibold text-foreground">
@@ -1084,7 +1084,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                       </div>
                       <Badge
                         variant="outline"
-                        className={`shrink-0 text-[10px] ${signal.cls}`}
+                        className={`shrink-0 text-xs ${signal.cls}`}
                       >
                         {signal.label}
                       </Badge>
@@ -1092,7 +1092,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     <p className="break-words leading-relaxed text-foreground/90">
                       {rec.why}
                     </p>
-                    <div className="rounded border border-border bg-card px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                    <div className="rounded border border-border bg-card px-2.5 py-1.5 text-[12.5px] text-muted-foreground">
                       <span className="font-semibold text-foreground">Tip:</span>{' '}
                       <span className="break-words">{rec.postingTip}</span>
                     </div>

@@ -650,7 +650,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                 <Badge
                   variant="outline"
                   data-testid="batch-active-badge"
-                  className="border-trace-border bg-trace font-mono text-[11px] tabular-nums text-trace-ink"
+                  className="border-trace-border bg-trace font-mono text-[12.5px] tabular-nums text-trace-ink"
                 >
                   <Loader2 className="mr-1 size-3 animate-spin" />
                   Scoring batch… {elapsedSeconds}s
@@ -901,7 +901,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         </span>
 
                         {cand.status === 'queued' && (
-                          <Badge variant="outline" className="text-[11px]">
+                          <Badge variant="outline" className="text-[12.5px]">
                             Queued
                           </Badge>
                         )}
@@ -909,7 +909,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'parsing' && (
                           <Badge
                             variant="outline"
-                            className="border-trace-border bg-trace text-[11px] text-trace-ink"
+                            className="border-trace-border bg-trace text-[12.5px] text-trace-ink"
                           >
                             <Loader2 className="mr-1 size-3 animate-spin" />
                             Parsing…
@@ -920,7 +920,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                           cand.status === 'scoring') && (
                           <Badge
                             variant="outline"
-                            className="border-trace-border bg-trace font-mono text-[11px] tabular-nums text-trace-ink"
+                            className="border-trace-border bg-trace font-mono text-[12.5px] tabular-nums text-trace-ink"
                           >
                             <Loader2 className="mr-1 size-3 animate-spin" />
                             Scoring (pass 1+2
@@ -934,7 +934,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'scored' && (
                           <Badge
                             variant="outline"
-                            className="border-evidence-border bg-evidence text-[11px] text-evidence-ink"
+                            className="border-evidence-border bg-evidence text-[12.5px] text-evidence-ink"
                           >
                             <CheckCircle2 className="mr-1 size-3 text-evidence-solid" />
                             Scored
@@ -944,7 +944,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'duplicate' && (
                           <Badge
                             variant="outline"
-                            className="h-auto max-w-full whitespace-normal break-words border-duplicate-border bg-duplicate py-0.5 text-left text-[11px] text-duplicate-ink"
+                            className="h-auto max-w-full whitespace-normal break-words border-duplicate-border bg-duplicate py-0.5 text-left text-[12.5px] text-duplicate-ink"
                           >
                             <Copy className="mr-1 size-3 shrink-0 text-duplicate-solid" />
                             <span>
@@ -956,7 +956,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'parse_failed' && (
                           <Badge
                             variant="outline"
-                            className="border-gate-border bg-gate text-[11px] text-gate-ink"
+                            className="border-gate-border bg-gate text-[12.5px] text-gate-ink"
                           >
                             <FileWarning className="mr-1 size-3 text-gate-solid" />
                             Unreadable file ({cand.parse?.quality.flags.join(', ') || 'fail'})
@@ -966,7 +966,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'error' && (
                           <Badge
                             variant="outline"
-                            className="border-gate-border bg-gate text-[11px] text-gate-ink"
+                            className="border-gate-border bg-gate text-[12.5px] text-gate-ink"
                           >
                             <AlertTriangle className="mr-1 size-3 text-gate-solid" />
                             Failed
@@ -978,14 +978,14 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                           cand.scoredAgainstHash !== scorecard.hash && (
                             <Badge
                               variant="outline"
-                              className="border-conflict-border bg-conflict text-[11px] text-conflict-ink"
+                              className="border-conflict-border bg-conflict text-[12.5px] text-conflict-ink"
                             >
                               Stale rubric hash · re-score needed
                             </Badge>
                           )}
 
                         {latestScoreTrace && (
-                          <span className="inline-flex flex-wrap items-center gap-1 font-mono text-[11px] tabular-nums text-muted-foreground">
+                          <span className="inline-flex flex-wrap items-center gap-1 font-mono text-[12.5px] tabular-nums text-muted-foreground">
                             {latestScoreTrace.model && (
                               <span className="rounded border border-trace-border bg-trace/70 px-1.5 py-0.5 text-trace-ink">
                                 {latestScoreTrace.model}

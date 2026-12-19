@@ -56,10 +56,10 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
       className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
           Impact Map · Role Workflows
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-muted-foreground">
           <span>
             <span className="text-evidence-solid">●</span> Evidenced
           </span>
@@ -107,7 +107,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
                     {meta.symbol}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-1.5 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center justify-between gap-1.5 font-mono text-xs tabular-nums">
                   <span>{meta.label}</span>
                   <span className="opacity-75">
                     {node.criterionIds.join(' · ')}
@@ -145,7 +145,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
             </div>
             <Badge
               variant="outline"
-              className="border-border bg-card font-mono text-[10px] tabular-nums text-muted-foreground"
+              className="border-border bg-card font-mono text-xs tabular-nums text-muted-foreground"
             >
               Score {Math.round(activeNode.score * 100)}% · Linked{' '}
               {activeNode.criterionIds.join(', ')}
@@ -167,7 +167,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
                   className="rounded-md border border-border bg-card p-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="font-mono text-[11px] font-medium text-foreground">
+                    <span className="font-mono text-[12.5px] font-medium text-foreground">
                       {vq.criterionId} · {vq.criterionName}
                     </span>
                     <ProofChips chips={formatProofChips(vq)} compact />

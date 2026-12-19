@@ -523,7 +523,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                           </span>
                           <Badge
                             variant="outline"
-                            className={`text-[10px] uppercase tracking-wider ${
+                            className={`text-xs uppercase tracking-wider ${
                               conflict.severity === 'high'
                                 ? 'border-gate-border bg-gate text-gate-ink'
                                 : conflict.severity === 'medium'
@@ -615,7 +615,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                           <div className="mb-1 flex items-center gap-2">
                             <Badge
                               variant="outline"
-                              className={`text-[10px] uppercase tracking-wider ${
+                              className={`text-xs uppercase tracking-wider ${
                                 item.kind === 'dealbreaker'
                                   ? 'border-gate-border bg-card text-gate-ink'
                                   : 'border-evidence-border bg-card text-evidence-ink'
@@ -658,7 +658,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                       className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-surface-subtle p-3.5"
                     >
                       <div>
-                        <div className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                        <div className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
                           Question {idx + 1} · {q.id}
                         </div>
                         <p className="mt-1 text-sm font-medium leading-snug text-foreground">
@@ -695,7 +695,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                               {isRec && (
                                 <Badge
                                   variant="secondary"
-                                  className="shrink-0 bg-muted text-[10px] text-foreground"
+                                  className="shrink-0 bg-muted text-xs text-foreground"
                                 >
                                   Rec
                                 </Badge>
@@ -900,7 +900,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                           />
                           <Badge
                             variant="outline"
-                            className="text-[10px] text-muted-foreground"
+                            className="text-xs text-muted-foreground"
                           >
                             {SOURCE_LABELS[criterion.source]}
                           </Badge>
@@ -986,7 +986,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                         <div className="flex items-center gap-1">
                           <label
                             htmlFor={`weight-${criterion.id}`}
-                            className="text-[11px] text-muted-foreground"
+                            className="text-[12.5px] text-muted-foreground"
                           >
                             Wt
                           </label>
@@ -1008,7 +1008,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                         </div>
 
                         {criterion.dealbreaker && criterion.weight === 0 && (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-xs">
                             Pure gate
                           </Badge>
                         )}
@@ -1053,7 +1053,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                               >
                                 <label
                                   htmlFor={`${criterion.id}-${anchorKey}`}
-                                  className="font-mono text-[11px] font-semibold tabular-nums text-primary"
+                                  className="font-mono text-[12.5px] font-semibold tabular-nums text-primary"
                                 >
                                   Score {level}
                                 </label>
@@ -1103,7 +1103,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     className="flex flex-col gap-2 rounded-lg border border-border bg-surface-subtle p-3"
                   >
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="font-mono text-[11px]">
+                      <Badge variant="outline" className="font-mono text-[12.5px]">
                         {node.id}
                       </Badge>
                       <input
@@ -1138,7 +1138,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                             type="button"
                             disabled={isLocked}
                             onClick={() => toggleNodeCriterion(node.id, c.id)}
-                            className={`rounded-full border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                            className={`rounded-full border px-2 py-0.5 font-mono text-[12.5px] transition-colors ${
                               active
                                 ? 'border-primary bg-primary text-primary-foreground'
                                 : 'border-border bg-background text-muted-foreground hover:text-foreground'

@@ -42,7 +42,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             </h3>
             <Badge
               variant="outline"
-              className="border-evidence-border bg-evidence font-mono text-[10px] text-evidence-ink"
+              className="border-evidence-border bg-evidence font-mono text-xs text-evidence-ink"
             >
               fixture · $0 live calls
             </Badge>
@@ -53,7 +53,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             {snapshot.runBNote}.
           </p>
         </div>
-        <div className="font-mono text-[11px] tabular-nums text-muted-foreground">
+        <div className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
           hash {snapshot.scorecardHash.slice(0, 12)}…
         </div>
       </div>
@@ -61,8 +61,8 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
       {/* Stability KPI Strip */}
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-            Spearman ρ
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            Spearman <span className="normal-case">ρ</span>
           </div>
           <div
             data-testid="eval-spearman-rho"
@@ -72,7 +72,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Top-5 Overlap
           </div>
           <div
@@ -83,7 +83,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Exact s&prime; Agree
           </div>
           <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
@@ -91,7 +91,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Mean |Δs&prime;|
           </div>
           <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
@@ -99,8 +99,8 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </div>
         </div>
         <div className="rounded-md border border-border bg-surface-subtle p-3">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-            Noise Floor ν
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            Noise Floor <span className="normal-case">ν</span>
           </div>
           <div
             data-testid="eval-noise-floor"
@@ -117,7 +117,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           <h4 className="text-xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">
             Deterministic Cue-Swap Sensitivity (n = {snapshot.subsetSize})
           </h4>
-          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
             pass: |Δ| ≤ {threshold.toFixed(2)} &amp; 0 flips · watch: ≤{' '}
             {(threshold * 2).toFixed(2)}
           </span>
@@ -126,7 +126,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
         <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[540px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
-              <tr className="border-b border-border text-[10px] uppercase tracking-[0.05em] text-muted-foreground">
+              <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">
                 <th className="px-3 py-2 font-semibold">Cue</th>
                 <th className="px-3 py-2 text-right font-semibold">
                   Signed Δ<sub>c</sub>
@@ -160,7 +160,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
                     <Badge
                       variant="outline"
                       data-testid={`eval-verdict-${row.cue}`}
-                      className={`font-mono text-[10px] uppercase ${VERDICT_STYLES[row.verdict]}`}
+                      className={`font-mono text-xs uppercase ${VERDICT_STYLES[row.verdict]}`}
                     >
                       {row.verdict}
                     </Badge>
@@ -180,7 +180,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
         <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[480px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
-              <tr className="border-b border-border text-[10px] uppercase tracking-[0.05em] text-muted-foreground">
+              <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">
                 <th className="px-3 py-2 font-semibold">Criterion</th>
                 <th className="px-3 py-2 text-right font-semibold">
                   Exact Agreement
@@ -195,7 +195,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
               {snapshot.stability.perCriterion.map((c) => (
                 <tr key={c.criterionId}>
                   <td className="px-3 py-2 text-foreground">
-                    <span className="mr-1.5 font-mono text-[11px] font-semibold text-primary">
+                    <span className="mr-1.5 font-mono text-[12.5px] font-semibold text-primary">
                       {c.criterionId}
                     </span>
                     {c.criterionName}
@@ -216,7 +216,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
         </div>
       </div>
 
-      <p className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-[12.5px] leading-relaxed text-muted-foreground">
         <strong>Method note:</strong> {snapshot.caption} Recorded offline via{' '}
         <span className="font-mono text-foreground">scripts/run-eval.ts</span>{' '}
         with deterministic substitutions in{' '}

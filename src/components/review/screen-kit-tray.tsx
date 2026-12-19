@@ -38,7 +38,7 @@ export function ScreenKitTray({
             Generating Screen Kit… {elapsedSeconds}s
           </span>
         </div>
-        <p className="text-[11px] text-trace-ink/85">
+        <p className="text-[12.5px] text-trace-ink/85">
           Uses fast tier with approved verified quotes only (zero raw resume
           text).
         </p>
@@ -74,7 +74,7 @@ export function ScreenKitTray({
       className="pl-stage-enter mt-2 space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
           Screen Kit · 3 Anchored Questions
         </div>
         <TraceBadge trace={traces[traces.length - 1]} />
@@ -97,12 +97,12 @@ export function ScreenKitTray({
               }`}
             >
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[11px] font-semibold text-foreground">
+                <span className="font-mono text-[12.5px] font-semibold text-foreground">
                   Q{idx + 1}
                 </span>
                 <Badge
                   variant="outline"
-                  className="border-border bg-surface-subtle font-mono text-[10px] text-primary"
+                  className="border-border bg-surface-subtle font-mono text-xs text-primary"
                 >
                   {q.criterionId}
                 </Badge>
@@ -110,7 +110,7 @@ export function ScreenKitTray({
                   <Badge
                     variant="outline"
                     data-testid="decision-flipper-badge"
-                    className="border-primary/40 bg-primary px-1.5 py-0 text-[10px] font-semibold text-primary-foreground"
+                    className="border-primary/40 bg-primary px-1.5 py-0 text-xs font-semibold text-primary-foreground"
                   >
                     Decision-Flipper
                   </Badge>
@@ -119,7 +119,7 @@ export function ScreenKitTray({
               <p className="mt-1.5 font-medium leading-relaxed text-foreground">
                 {q.text}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
                 <strong className="font-semibold text-foreground/80">
                   Listen for:
                 </strong>{' '}
