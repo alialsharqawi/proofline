@@ -546,8 +546,10 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                           </span>{' '}
                           {conflict.realitySays}
                         </p>
-                        <p className="mt-2 border-t border-border pt-2 leading-relaxed text-foreground">
-                          <span className="font-medium">Resolution:</span>{' '}
+                        <p className="mt-2.5 rounded-md border border-primary/20 border-l-[3px] border-l-primary bg-accent/40 px-2.5 py-2 leading-relaxed text-foreground">
+                          <span className="font-semibold text-primary">
+                            Resolution:
+                          </span>{' '}
                           {conflict.suggestedResolution}
                         </p>
                       </div>
@@ -685,10 +687,10 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                               aria-checked={isSelected}
                               disabled={isLocked}
                               onClick={() => setFramingAnswer(q.id, option)}
-                              className={`flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-left text-xs transition-colors ${
+                              className={`flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-xs transition-all ${
                                 isSelected
-                                  ? 'border-primary bg-accent font-medium text-accent-foreground'
-                                  : 'border-border bg-card text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                                  ? 'border-primary bg-accent/70 font-semibold text-accent-foreground shadow-[0_1px_2px_rgba(19,78,74,0.08)]'
+                                  : 'border-border bg-card text-muted-foreground hover:border-border/90 hover:bg-muted/60 hover:text-foreground'
                               } disabled:cursor-not-allowed disabled:opacity-60`}
                             >
                               <span>{option}</span>

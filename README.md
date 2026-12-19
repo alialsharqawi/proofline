@@ -142,7 +142,7 @@ Proofline follows an auditable spec-driven lifecycle — no ad-hoc vibe coding:
 
 ## Test Suite & Evaluation Summary
 
-- **Automated tests (`npm test`):** **`33/33` Vitest suites · `152/152` tests passing** — covering `src/lib/engine/*`, `src/lib/security/*`, `src/lib/parse/*`, `src/lib/client/*`, `src/lib/llm/*`, `src/lib/env.test.ts`, and API route tests (`score`, `verify-links`, `posting`, `screen-kit`).
+- **Automated tests (`npm test`):** **`33/33` Vitest suites · `153/153` tests passing** — covering `src/lib/engine/*`, `src/lib/security/*`, `src/lib/parse/*`, `src/lib/client/*`, `src/lib/llm/*`, `src/lib/env.test.ts`, and API route tests (`score`, `verify-links`, `posting`, `screen-kit`).
 - **Offline Evaluation (`src/fixtures/eval/recorded-eval.json`):** 30 real offline runs via `scripts/run-eval.ts` (6 permuted-order Run B calls + 4 cue swaps × 6 resumes; Run A reused from `recorded-demo.json`) on `gemini-3.5-flash-lite`, scorecard hash `16c2d912122b…`.
 
 | Metric | Value | Notes |

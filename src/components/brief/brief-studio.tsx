@@ -261,18 +261,12 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
           numbers, and raw resume text are excluded before encoding.
         </p>
 
-        <div className="min-w-0 break-all rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-[12.5px] text-muted-foreground">
-          {sharePath}
-        </div>
-
-        {!encoded.withinLimit && (
-          <p className="text-xs text-gate-ink">
-            Payload exceeded the 3,500-char URL budget even after trimming. Use
-            Copy Markdown or Print PDF below to share.
-          </p>
-        )}
-
         <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-[12.5px] text-muted-foreground">
+            {sharePath.length > 68
+              ? `${sharePath.slice(0, 44)}…${sharePath.slice(-18)}`
+              : sharePath}
+          </div>
           <Button
             size="sm"
             data-testid="brief-copy-share-url-btn"
@@ -285,7 +279,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
               <Copy className="size-3.5" />
             )}
             <span>
-              {copiedUrl ? 'Copied shareable link' : 'Copy shareable link'}
+              {copiedUrl ? 'Copied link' : 'Copy shareable link'}
             </span>
           </Button>
           {encoded.withinLimit && (
@@ -294,13 +288,29 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
               target="_blank"
               rel="noreferrer noopener"
               data-testid="brief-open-preview-link"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
             >
               <span>Open /brief preview</span>
               <ExternalLink className="size-3.5" />
             </a>
           )}
         </div>
+
+        <details className="rounded-md border border-border/80 bg-surface-subtle/60 px-3 py-2 text-xs text-muted-foreground">
+          <summary className="cursor-pointer select-none font-semibold hover:text-foreground">
+            Inspect raw #d= payload ({encoded.charLength.toLocaleString()} chars)
+          </summary>
+          <div className="mt-2 max-h-36 overflow-y-auto break-all font-mono text-[12px] text-muted-foreground">
+            {sharePath}
+          </div>
+        </details>
+
+        {!encoded.withinLimit && (
+          <p className="text-xs text-gate-ink">
+            Payload exceeded the 3,500-char URL budget even after trimming. Use
+            Copy Markdown or Print PDF below to share.
+          </p>
+        )}
       </section>
 
       {/* Live Printable Preview */}

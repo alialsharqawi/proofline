@@ -5,6 +5,7 @@ import { ProofChips } from '@/components/review/proof-chips';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatProofChips } from '@/lib/engine/evidence';
+import { formatDisplayName } from '@/lib/engine/intake-display';
 import type { Scorecard } from '@/lib/schemas';
 import type { CandidateRecord } from '@/store/use-proofline-store';
 
@@ -181,19 +182,21 @@ export function ProofLens({
                 type="button"
                 data-testid={`proof-lens-card-${entry.record.id}`}
                 onClick={() => onSelectCandidate(entry.record.id)}
-                className={`flex h-full min-w-0 flex-col gap-2.5 rounded-lg border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                className={`flex h-full min-w-0 flex-col gap-2.5 rounded-lg border border-t-[3px] p-3.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isSelected
-                    ? 'border-primary bg-accent/35'
+                    ? 'border-primary border-t-primary bg-accent/40 shadow-[0_2px_6px_rgba(19,78,74,0.1)]'
                     : isContradiction
-                      ? 'border-gate-border/80 bg-gate/30 hover:bg-gate/45'
+                      ? 'border-gate-border/80 border-t-gate-solid bg-gate/30 hover:bg-gate/45'
                       : isVerified
-                        ? 'border-evidence-border/80 bg-evidence/30 hover:bg-evidence/45'
-                        : 'border-border bg-surface-subtle hover:bg-muted/70'
+                        ? 'border-evidence-border/80 border-t-evidence-solid bg-evidence/30 hover:bg-evidence/45'
+                        : 'border-border border-t-duplicate-solid bg-surface-subtle hover:bg-muted/70'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-semibold text-foreground">
-                    {entry.record.scoreData!.llm.candidate.displayName}
+                  <span className="truncate text-xs font-bold text-foreground">
+                    {formatDisplayName(
+                      entry.record.scoreData!.llm.candidate.displayName,
+                    )}
                   </span>
                   <span className="shrink-0 font-mono text-[12.5px] tabular-nums text-muted-foreground">
                     #{entry.rank}

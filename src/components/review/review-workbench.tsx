@@ -44,6 +44,7 @@ import { computePoolDiagnostics } from '@/lib/engine/diagnostics';
 import { selectTopEvidence } from '@/lib/engine/evidence';
 import { computeFlipCondition } from '@/lib/engine/flip';
 import { computeImpactMap } from '@/lib/engine/impact';
+import { formatDisplayName } from '@/lib/engine/intake-display';
 import { composeNotSelectedMessage } from '@/lib/engine/not-selected';
 import { evaluateCandidate, rankCandidates } from '@/lib/engine/score';
 import {
@@ -587,19 +588,21 @@ export function ReviewWorkbench({
                   data-testid={`review-rank-row-${rec.id}`}
                   aria-pressed={isSelected}
                   onClick={() => setSelectedCandidateId(rec.id)}
-                  className={`flex w-full flex-col gap-1.5 rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                  className={`flex w-full flex-col gap-1.5 rounded-lg border px-2.5 py-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                     isSelected
-                      ? 'border-primary bg-accent/40'
+                      ? 'border-primary border-l-[3px] border-l-primary bg-accent/45 shadow-[0_1px_2px_rgba(19,78,74,0.08)]'
                       : 'border-border/80 bg-surface-subtle/50 hover:bg-surface-subtle'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <span className="shrink-0 font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
+                      <span className="shrink-0 font-mono text-[12.5px] font-bold tabular-nums text-foreground">
                         #{ev.rank}
                       </span>
                       <span className="truncate text-xs font-semibold text-foreground">
-                        {rec.scoreData.llm.candidate.displayName}
+                        {formatDisplayName(
+                          rec.scoreData.llm.candidate.displayName,
+                        )}
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
@@ -769,8 +772,10 @@ export function ReviewWorkbench({
                     #{selectedRanked.rank}
                   </span>
                   <RankDeltaBadge delta={selectedRankDelta} />
-                  <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                    {selectedRecord.scoreData.llm.candidate.displayName}
+                  <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                    {formatDisplayName(
+                      selectedRecord.scoreData.llm.candidate.displayName,
+                    )}
                   </h2>
                   <TierBadge tier={selectedRanked.tier} />
                   {failedGateIds.length > 0 && (
@@ -821,17 +826,36 @@ export function ReviewWorkbench({
                 </p>
               </div>
 
-              <div className="flex shrink-0 self-start items-center divide-x divide-border rounded-md border border-border bg-surface-subtle font-mono tabular-nums">
+              <div className="flex shrink-0 self-start items-center divide-x divide-border overflow-hidden rounded-lg border border-border bg-surface-subtle font-mono tabular-nums">
                 {[
-                  { label: 'Fit', value: selectedRanked.displayFit },
-                  { label: 'Coverage', value: selectedRanked.displayCoverage },
-                  { label: 'Upside', value: selectedRanked.displayUpside },
+                  { label: 'Fit', value: selectedRanked.displayFit, accent: true },
+                  {
+                    label: 'Coverage',
+                    value: selectedRanked.displayCoverage,
+                    accent: false,
+                  },
+                  {
+                    label: 'Upside',
+                    value: selectedRanked.displayUpside,
+                    accent: false,
+                  },
                 ].map((metric) => (
-                  <div key={metric.label} className="px-3 py-1.5 text-center">
-                    <div className="text-xs uppercase tracking-[0.05em] text-muted-foreground">
+                  <div
+                    key={metric.label}
+                    className={`px-3.5 py-2 text-center ${metric.accent ? 'bg-accent/60' : ''}`}
+                  >
+                    <div
+                      className={`text-xs font-semibold uppercase tracking-[0.05em] ${
+                        metric.accent ? 'text-primary' : 'text-muted-foreground'
+                      }`}
+                    >
                       {metric.label}
                     </div>
-                    <div className="text-sm font-semibold text-foreground">
+                    <div
+                      className={`text-lg font-bold leading-tight ${
+                        metric.accent ? 'text-primary' : 'text-foreground'
+                      }`}
+                    >
                       {metric.value}
                     </div>
                   </div>

@@ -19,6 +19,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { formatDisplayName } from '@/lib/engine/intake-display';
 import { evaluateCandidate, rankCandidates } from '@/lib/engine/score';
 import type { Scorecard } from '@/lib/schemas';
 import {
@@ -182,14 +183,20 @@ export function RankedCandidatesCard({
                   }`}
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-3">
-                    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-card font-mono text-xs font-semibold tabular-nums text-foreground">
+                    <span
+                      className={`inline-flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums ${
+                        ev.tier === 'strong_yes'
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-border bg-card text-foreground'
+                      }`}
+                    >
                       #{ev.rank}
                     </span>
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">
-                          {llm.candidate.displayName}
+                        <span className="text-sm font-bold text-foreground">
+                          {formatDisplayName(llm.candidate.displayName)}
                         </span>
                         <TierBadge tier={ev.tier} />
                         {hasFailedGate && (
@@ -269,9 +276,11 @@ export function RankedCandidatesCard({
                       value={ev.displayCoverage}
                       tone="evidence"
                     />
-                    <div className="flex flex-col items-end font-mono text-[12.5px] tabular-nums">
-                      <span className="text-muted-foreground">Upside</span>
-                      <span className="font-semibold text-foreground">
+                    <div className="flex min-w-[54px] flex-col items-end rounded-md border border-border bg-card px-2 py-1 font-mono text-[12.5px] tabular-nums">
+                      <span className="text-xs uppercase tracking-[0.04em] text-muted-foreground">
+                        Upside
+                      </span>
+                      <span className="font-bold text-foreground">
                         {ev.displayUpside}
                       </span>
                     </div>
