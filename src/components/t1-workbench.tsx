@@ -100,9 +100,17 @@ export function T1Workbench() {
       const body = (await res.json()) as ApiEnvelope<HealthData>;
       if (body.ok) {
         setHealth(body.data);
+        const fastTiming =
+          body.data.ping?.fastMs !== undefined
+            ? ` (${body.data.ping.fastMs} ms)`
+            : '';
+        const strongTiming =
+          body.data.ping?.strongMs !== undefined
+            ? ` (${body.data.ping.strongMs} ms)`
+            : '';
         setPingResult({
           ok: true,
-          message: `Both tiers passed structured-output ping (fast: ${body.data.fastModel}, strong: ${body.data.strongModel}).`,
+          message: `Both tiers passed structured-output ping: fast ${body.data.fastModel}${fastTiming}, strong ${body.data.strongModel}${strongTiming}.`,
         });
       } else {
         setPingResult({

@@ -1,4 +1,8 @@
-import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import {
+  createGoogleGenerativeAI,
+  googleModelCapabilities,
+  type GoogleLanguageModelOptions,
+} from '@ai-sdk/google';
 import type { LanguageModel } from 'ai';
 import { getEnv, type AppEnv } from '@/lib/env';
 
@@ -20,6 +24,36 @@ export type ResolvedModels = {
   fast: LanguageModel;
   strong: LanguageModel;
 };
+
+/**
+ * Returns capability-safe Google providerOptions that minimize reasoning overhead
+ * for fast structured calls and health pings without sending unsupported parameters.
+ */
+export function getMinimalThinkingProviderOptions(
+  modelId: string,
+): { google: GoogleLanguageModelOptions } | undefined {
+  const cap = googleModelCapabilities(modelId);
+  const reasoning = cap?.endpoints?.generateContent?.capabilities?.reasoning;
+  if (!reasoning) {
+    return undefined;
+  }
+
+  if (modelId.startsWith('gemini-2.5')) {
+    if (reasoning.minBudget === 0) {
+      return { google: { thinkingConfig: { thinkingBudget: 0 } } };
+    }
+    return undefined;
+  }
+
+  const efforts = reasoning.efforts as readonly string[] | undefined;
+  if (efforts?.includes('minimal')) {
+    return { google: { thinkingConfig: { thinkingLevel: 'minimal' } } };
+  }
+  if (efforts?.includes('low')) {
+    return { google: { thinkingConfig: { thinkingLevel: 'low' } } };
+  }
+  return undefined;
+}
 
 export function getModels(env: AppEnv = getEnv()): ResolvedModels {
   if (!env.googleApiKey) {

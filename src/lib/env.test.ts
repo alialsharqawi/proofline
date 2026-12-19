@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { GET as healthGet } from '@/app/api/health/route';
 import { getPublicEnvSummary, parseEnv } from '@/lib/env';
+import { getMinimalThinkingProviderOptions } from '@/lib/llm/models';
 import { rateLimiter } from '@/lib/security/rate-limit';
 
 describe('parseEnv & /api/health gating', () => {
@@ -83,5 +84,23 @@ describe('parseEnv & /api/health gating', () => {
     expect(pingJson.ok).toBe(false);
     expect(pingJson.error.code).toBe('llm_unconfigured');
     expect(pingJson.error.message).toContain('GOOGLE_GENERATIVE_AI_API_KEY');
+  });
+
+  it('selects capability-safe minimal thinking options per model ID', () => {
+    expect(getMinimalThinkingProviderOptions('gemini-helium')).toEqual({
+      google: { thinkingConfig: { thinkingLevel: 'minimal' } },
+    });
+    expect(getMinimalThinkingProviderOptions('gemini-3-flash-preview')).toEqual({
+      google: { thinkingConfig: { thinkingLevel: 'minimal' } },
+    });
+    expect(getMinimalThinkingProviderOptions('gemini-3.7-flash')).toEqual({
+      google: { thinkingConfig: { thinkingLevel: 'low' } },
+    });
+    expect(getMinimalThinkingProviderOptions('gemini-2.5-flash')).toEqual({
+      google: { thinkingConfig: { thinkingBudget: 0 } },
+    });
+    expect(
+      getMinimalThinkingProviderOptions('unknown-future-model'),
+    ).toBeUndefined();
   });
 });

@@ -78,6 +78,8 @@ export const HealthDataSchema = z.object({
     .object({
       fast: z.boolean(),
       strong: z.boolean(),
+      fastMs: z.number().int().nonnegative().optional(),
+      strongMs: z.number().int().nonnegative().optional(),
     })
     .optional(),
 });
