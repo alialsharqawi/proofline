@@ -102,21 +102,21 @@ export function AppShell() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Top Bar + 5-Stage Stepper */}
-      <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setActiveStep('landing')}
-            className="flex items-center gap-2 text-left"
+            className="flex items-center gap-2.5 text-left"
           >
-            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+            <span className="inline-flex size-8 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground">
               P
             </span>
             <div>
-              <div className="text-sm font-semibold leading-none tracking-tight">
+              <div className="text-sm font-semibold leading-none tracking-tight text-foreground">
                 Proofline
               </div>
-              <div className="mt-0.5 text-[11px] text-muted-foreground">
+              <div className="mt-1 text-[11px] text-muted-foreground">
                 Evidence-backed hiring
               </div>
             </div>
@@ -136,20 +136,22 @@ export function AppShell() {
                     disabled={!enabled}
                     title={stepTooltip(item.id)}
                     onClick={() => setActiveStep(item.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
                       isActive
-                        ? 'bg-primary text-primary-foreground'
-                        : enabled
-                          ? 'text-foreground hover:bg-muted'
-                          : 'cursor-not-allowed text-muted-foreground/60'
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : isCompleted
+                          ? 'border-evidence-border bg-evidence text-evidence-ink hover:bg-evidence/80'
+                          : enabled
+                            ? 'border-transparent text-foreground hover:border-border hover:bg-muted'
+                            : 'cursor-not-allowed border-transparent text-muted-foreground/65'
                     }`}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-500" />
+                      <CheckCircle2 className="size-3.5 text-evidence-solid" />
                     ) : !enabled ? (
                       <Lock className="size-3" />
                     ) : (
-                      <span className="font-mono text-[10px] opacity-75">
+                      <span className="font-mono text-[10px] tabular-nums opacity-75">
                         {idx + 1}
                       </span>
                     )}
@@ -158,7 +160,7 @@ export function AppShell() {
                   {idx < STEPPER_ITEMS.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="mx-0.5 text-xs text-muted-foreground/40"
+                      className="mx-0.5 text-xs text-muted-foreground/45"
                     >
                       →
                     </span>
@@ -171,8 +173,12 @@ export function AppShell() {
           <div className="flex items-center gap-2">
             {health && (
               <Badge
-                variant={health.keyConfigured ? 'outline' : 'secondary'}
-                className="text-[11px]"
+                variant="outline"
+                className={
+                  health.keyConfigured
+                    ? 'border-evidence-border bg-evidence text-[11px] font-medium text-evidence-ink'
+                    : 'border-duplicate-border bg-duplicate text-[11px] font-medium text-duplicate-ink'
+                }
               >
                 {health.keyConfigured ? 'Live AI Ready' : 'Offline Mode'}
               </Badge>
@@ -181,14 +187,15 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
         {persistWarning && (
-          <Alert>
-            <AlertDescription className="flex items-center justify-between gap-2 text-xs">
+          <Alert className="border-conflict-border bg-conflict text-conflict-ink">
+            <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-xs text-conflict-ink">
               <span>{persistWarning}</span>
               <Button
                 size="xs"
                 variant="ghost"
+                className="text-conflict-ink hover:bg-conflict-border/30"
                 onClick={() => setPersistWarning(null)}
               >
                 Dismiss
@@ -198,37 +205,40 @@ export function AppShell() {
         )}
 
         {displayedStep === 'landing' && (
-          <section className="mx-auto flex max-w-3xl flex-col gap-8 py-8">
-            <div className="space-y-4">
-              <Badge variant="outline" className="w-fit font-mono text-xs">
+          <section className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-6 sm:py-10">
+            <div className="space-y-5">
+              <Badge
+                variant="outline"
+                className="w-fit border-border bg-card font-mono text-[11px] text-muted-foreground"
+              >
                 Proofline · Auditable Candidate Screening
               </Badge>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h1 className="text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-4xl">
                 Don&apos;t just shortlist talent. Build the case for the hire.
               </h1>
 
               {/* 3-line narrative strip */}
-              <div className="space-y-2 rounded-xl border bg-muted/25 p-5 text-sm leading-relaxed text-muted-foreground">
+              <div className="space-y-2.5 rounded-lg border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
                 <p>
-                  <strong className="text-foreground">1.</strong> Three resumes
-                  all claim &ldquo;Built AI automations&rdquo;—so Proofline
-                  checks every quote verbatim, tests entailment blind, and
-                  verifies public artifacts.
+                  <strong className="font-mono text-xs text-primary">01.</strong>{' '}
+                  Three resumes all claim &ldquo;Built AI automations&rdquo;—so
+                  Proofline checks every quote verbatim, tests entailment blind,
+                  and verifies public artifacts.
                 </p>
                 <p>
-                  <strong className="text-foreground">2.</strong> Before a
-                  single resume is scored, Proofline reality-checks your JD
-                  against hiring manager notes to catch contradictions, vague
+                  <strong className="font-mono text-xs text-primary">02.</strong>{' '}
+                  Before a single resume is scored, Proofline reality-checks your
+                  JD against hiring manager notes to catch contradictions, vague
                   buzzwords, and unicorn traps.
                 </p>
                 <p>
-                  <strong className="text-foreground">3.</strong> Lock an
-                  anchored scorecard with explicit dealbreaker gates and
+                  <strong className="font-mono text-xs text-primary">03.</strong>{' '}
+                  Lock an anchored scorecard with explicit dealbreaker gates and
                   business workflow nodes to unlock Posting and Screen.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button size="lg" onClick={loadRoleFixture}>
                   <Sparkles className="size-4" />
                   Run sample demo
@@ -243,40 +253,41 @@ export function AppShell() {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Sample demo loads the fictional <strong>Lanternfield Growth</strong>{' '}
+                Sample demo loads the fictional{' '}
+                <strong className="text-foreground">Lanternfield Growth</strong>{' '}
                 AI-First Full-Stack Engineer role into Intake Reality-Check.
               </p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <Card>
+              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="pt-4">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Reality-Check
                   </div>
-                  <p className="mt-1.5 text-sm text-foreground">
+                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
                     Surfaces JD-vs-HM conflicts, vague claims, and qualitative
                     Unicorn Alerts before screening starts.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="pt-4">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Anchored Rubric
                   </div>
-                  <p className="mt-1.5 text-sm text-foreground">
+                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
                     Deterministic 100-point weights, ≤ 3 dealbreaker gates,
                     0–3 observable anchors, and SHA-256 lock hash.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
                 <CardContent className="pt-4">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
                     Deterministic Math
                   </div>
-                  <p className="mt-1.5 text-sm text-foreground">
+                  <p className="mt-2 text-[13px] leading-relaxed text-foreground">
                     LLMs extract structured signals; pure TypeScript computes
                     weights, hashes, tiers, and verification rules.
                   </p>
@@ -297,8 +308,8 @@ export function AppShell() {
         )}
       </main>
 
-      <footer className="mt-8 border-t py-4">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-muted-foreground">
+      <footer className="mt-8 border-t border-border bg-card/60 py-5">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:px-6">
           <span>
             Proofline · Local browser session storage · Fictional fixtures only
           </span>

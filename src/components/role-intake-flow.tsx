@@ -58,17 +58,23 @@ function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs">
       {trace.model && (
-        <Badge variant="outline" className="font-mono text-[11px]">
+        <Badge
+          variant="outline"
+          className="border-trace-border bg-trace/70 font-mono text-[11px] tabular-nums text-trace-ink"
+        >
           {trace.model}
         </Badge>
       )}
-      <Badge variant="outline" className="font-mono text-[11px]">
+      <Badge
+        variant="outline"
+        className="border-border bg-surface-subtle font-mono text-[11px] tabular-nums text-muted-foreground"
+      >
         {trace.latencyMs} ms · {trace.cache}
       </Badge>
       {trace.fallbackReason && (
         <Badge
           variant="secondary"
-          className="border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+          className="h-auto max-w-full whitespace-normal break-words border border-trace-border bg-trace py-0.5 text-left text-[11px] text-trace-ink"
           title={trace.fallbackReason}
         >
           Fallback to fast ({trace.fallbackReason})
@@ -227,7 +233,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
   return (
     <div className="flex flex-col gap-6">
       {/* Step 1: Role Input */}
-      <Card>
+      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
             <CardTitle className="text-lg">
@@ -313,11 +319,11 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
             </div>
           </div>
 
-          <Alert className="bg-muted/40">
-            <AlertTitle className="text-xs font-semibold">
+          <Alert className="border-border bg-surface-subtle">
+            <AlertTitle className="text-xs font-semibold text-foreground">
               Privacy notice (Google AI Studio)
             </AlertTitle>
-            <AlertDescription className="text-xs">
+            <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
               Live AI calls are sent to Google AI Studio under its tier
               policies. Use fictional roles and synthetic resumes—do not paste
               real personal data or private candidate resumes.
@@ -325,13 +331,16 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
           </Alert>
 
           {intakeError && (
-            <Alert variant="destructive">
-              <AlertTitle>Intake Reality-Check failed</AlertTitle>
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+            <Alert className="border-gate-border bg-gate text-gate-ink">
+              <AlertTitle className="text-gate-ink">
+                Intake Reality-Check failed
+              </AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-gate-ink/90">
                 <span>{intakeError}</span>
                 <Button
                   size="xs"
                   variant="outline"
+                  className="border-gate-border bg-card text-gate-ink hover:bg-gate"
                   onClick={() => void runIntake()}
                   disabled={intakeLoading || liveDisabled}
                 >
@@ -388,7 +397,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
       {/* Step 2: Reality-Check Card + 3 Framing Questions */}
       {intake && (
-        <Card>
+        <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -416,26 +425,26 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
             {intake.unicornAlert.triggered ? (
               <div
                 data-testid="unicorn-alert"
-                className="rounded-xl border border-amber-300 bg-amber-50/80 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+                className="rounded-lg border border-unicorn-border bg-unicorn p-4 text-unicorn-ink"
               >
-                <div className="flex items-center gap-2 font-semibold">
-                  <span aria-hidden="true">🦄</span>
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <AlertTriangle className="size-4 text-unicorn-solid" />
                   <span>Unicorn Alert Triggered</span>
                 </div>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
                   {intake.unicornAlert.reasons.map((reason, idx) => (
                     <li key={idx}>{reason}</li>
                   ))}
                 </ul>
                 {intake.unicornAlert.relaxSuggestion && (
-                  <p className="mt-2.5 rounded-md bg-background/70 px-3 py-2 text-xs font-medium text-foreground">
+                  <p className="mt-2.5 rounded-md border border-unicorn-border/80 bg-card px-3 py-2 text-xs font-medium text-foreground">
                     Suggested relaxation: {intake.unicornAlert.relaxSuggestion}
                   </p>
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-                <Check className="size-3.5 text-emerald-600" />
+              <div className="flex items-center gap-2 rounded-lg border border-evidence-border bg-evidence px-3 py-2 text-xs text-evidence-ink">
+                <Check className="size-3.5 text-evidence-solid" />
                 <span>No Unicorn Alert triggered for this role specification.</span>
               </div>
             )}
@@ -445,12 +454,12 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
                   <h3 className="flex items-center gap-1.5 text-sm font-semibold">
-                    <ShieldAlert className="size-4 text-rose-600" />
+                    <ShieldAlert className="size-4 text-gate-solid" />
                     JD vs. Reality Conflicts ({intake.conflicts.length})
                   </h3>
                 </div>
                 {intake.conflicts.length === 0 ? (
-                  <p className="rounded-lg border p-3 text-xs text-muted-foreground">
+                  <p className="rounded-lg border border-border bg-surface-subtle p-3 text-xs text-muted-foreground">
                     No direct conflicts detected between the JD and hiring
                     manager notes.
                   </p>
@@ -460,38 +469,38 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                       <div
                         key={idx}
                         data-testid="intake-conflict"
-                        className="rounded-lg border bg-background p-3 text-xs"
+                        className="rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
                       >
                         <div className="mb-1.5 flex items-center justify-between gap-2">
                           <span className="font-semibold text-foreground">
                             Conflict {idx + 1}
                           </span>
                           <Badge
-                            variant={
+                            variant="outline"
+                            className={`text-[10px] uppercase tracking-wider ${
                               conflict.severity === 'high'
-                                ? 'destructive'
+                                ? 'border-gate-border bg-gate text-gate-ink'
                                 : conflict.severity === 'medium'
-                                  ? 'secondary'
-                                  : 'outline'
-                            }
-                            className="text-[10px] uppercase"
+                                  ? 'border-conflict-border bg-conflict text-conflict-ink'
+                                  : 'border-border bg-card text-muted-foreground'
+                            }`}
                           >
                             {conflict.severity}
                           </Badge>
                         </div>
-                        <p className="text-muted-foreground">
+                        <p className="leading-relaxed text-muted-foreground">
                           <span className="font-medium text-foreground">
                             JD says:
                           </span>{' '}
                           {conflict.jdSays}
                         </p>
-                        <p className="mt-1 text-muted-foreground">
+                        <p className="mt-1 leading-relaxed text-muted-foreground">
                           <span className="font-medium text-foreground">
                             Reality:
                           </span>{' '}
                           {conflict.realitySays}
                         </p>
-                        <p className="mt-1.5 border-t pt-1.5 text-foreground">
+                        <p className="mt-2 border-t border-border pt-2 leading-relaxed text-foreground">
                           <span className="font-medium">Resolution:</span>{' '}
                           {conflict.suggestedResolution}
                         </p>
@@ -503,11 +512,11 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
               <div className="flex flex-col gap-2.5">
                 <h3 className="flex items-center gap-1.5 text-sm font-semibold">
-                  <AlertTriangle className="size-4 text-amber-600" />
+                  <AlertTriangle className="size-4 text-conflict-solid" />
                   Vague Claims ({intake.vagueClaims.length})
                 </h3>
                 {intake.vagueClaims.length === 0 ? (
-                  <p className="rounded-lg border p-3 text-xs text-muted-foreground">
+                  <p className="rounded-lg border border-border bg-surface-subtle p-3 text-xs text-muted-foreground">
                     No vague buzzwords flagged in this JD.
                   </p>
                 ) : (
@@ -515,15 +524,15 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     {intake.vagueClaims.map((claim, idx) => (
                       <div
                         key={idx}
-                        className="rounded-lg border bg-background p-3 text-xs"
+                        className="rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
                       >
                         <div className="font-semibold text-foreground">
                           &ldquo;{claim.phrase}&rdquo;
                         </div>
-                        <p className="mt-1 text-muted-foreground">
+                        <p className="mt-1 leading-relaxed text-muted-foreground">
                           {claim.whyVague}
                         </p>
-                        <p className="mt-1.5 border-t pt-1.5 text-foreground">
+                        <p className="mt-2 border-t border-border pt-2 leading-relaxed text-foreground">
                           <span className="font-medium">Sharper rewrite:</span>{' '}
                           {claim.sharperRewrite}
                         </p>
@@ -535,7 +544,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
             </div>
 
             {/* 3 Framing Questions */}
-            <div className="flex flex-col gap-3 border-t pt-5">
+            <div className="flex flex-col gap-3 border-t border-border pt-5">
               <div>
                 <h3 className="text-sm font-semibold">
                   3 Framing Questions (recommended defaults pre-selected)
@@ -552,16 +561,16 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                   return (
                     <div
                       key={q.id}
-                      className="flex flex-col justify-between gap-3 rounded-lg border bg-muted/20 p-3.5"
+                      className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-surface-subtle p-3.5"
                     >
                       <div>
-                        <div className="text-xs font-mono text-muted-foreground">
+                        <div className="font-mono text-[11px] tabular-nums text-muted-foreground">
                           Question {idx + 1} · {q.id}
                         </div>
                         <p className="mt-1 text-sm font-medium leading-snug text-foreground">
                           {q.question}
                         </p>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                           {q.whyItMatters}
                         </p>
                       </div>
@@ -584,15 +593,15 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                               onClick={() => setFramingAnswer(q.id, option)}
                               className={`flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-left text-xs transition-colors ${
                                 isSelected
-                                  ? 'border-primary bg-primary/10 font-medium text-foreground'
-                                  : 'border-border bg-background text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                                  ? 'border-primary bg-accent font-medium text-accent-foreground'
+                                  : 'border-border bg-card text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                               } disabled:cursor-not-allowed disabled:opacity-60`}
                             >
                               <span>{option}</span>
                               {isRec && (
                                 <Badge
                                   variant="secondary"
-                                  className="shrink-0 text-[10px]"
+                                  className="shrink-0 bg-muted text-[10px] text-foreground"
                                 >
                                   Rec
                                 </Badge>
@@ -607,13 +616,16 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
               </div>
 
               {scorecardError && (
-                <Alert variant="destructive">
-                  <AlertTitle>Scorecard generation failed</AlertTitle>
-                  <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <Alert className="border-gate-border bg-gate text-gate-ink">
+                  <AlertTitle className="text-gate-ink">
+                    Scorecard generation failed
+                  </AlertTitle>
+                  <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-gate-ink/90">
                     <span>{scorecardError}</span>
                     <Button
                       size="xs"
                       variant="outline"
+                      className="border-gate-border bg-card text-gate-ink hover:bg-gate"
                       onClick={() => void generateScorecard()}
                       disabled={scorecardLoading || liveDisabled}
                     >
@@ -648,7 +660,11 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
       {/* Step 3: Scorecard Editor & Lock */}
       {scorecard && (
-        <Card className={isLocked ? 'border-emerald-600/40' : undefined}>
+        <Card
+          className={`border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0 ${
+            isLocked ? 'border-evidence-border' : 'border-border'
+          }`}
+        >
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -656,8 +672,8 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                   3. Anchored Scorecard &amp; Impact Nodes
                 </CardTitle>
                 {isLocked ? (
-                  <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                    <Lock className="mr-1 size-3" />
+                  <Badge className="border border-evidence-border bg-evidence text-evidence-ink">
+                    <Lock className="mr-1 size-3 text-evidence-solid" />
                     Locked
                   </Badge>
                 ) : (
@@ -673,12 +689,16 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
             <div className="flex flex-wrap items-center gap-2">
               <Badge
-                variant={needsNormalization ? 'destructive' : 'outline'}
-                className="font-mono text-xs"
+                variant="outline"
+                className={`font-mono text-xs tabular-nums ${
+                  needsNormalization
+                    ? 'border-gate-border bg-gate text-gate-ink'
+                    : 'border-evidence-border bg-evidence text-evidence-ink'
+                }`}
               >
                 Weight sum: {weightSum} / 100
               </Badge>
-              <Badge variant="outline" className="font-mono text-xs">
+              <Badge variant="outline" className="font-mono text-xs tabular-nums">
                 Gates: {dealbreakerCount} / 3
               </Badge>
               {!isLocked && needsNormalization && (
@@ -695,7 +715,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
           <CardContent className="flex flex-col gap-5">
             {/* Summary + Top Priorities */}
-            <div className="grid gap-3 rounded-lg border bg-muted/20 p-3.5 md:grid-cols-[1fr_auto]">
+            <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface-subtle p-3.5">
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="scorecard-summary"
@@ -757,10 +777,10 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                   <div
                     key={criterion.id}
                     data-testid={`criterion-row-${criterion.id}`}
-                    className="rounded-lg border bg-background p-3.5"
+                    className="rounded-lg border border-border bg-card p-3.5"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex min-w-[240px] flex-1 flex-col gap-1.5">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                      <div className="flex w-full min-w-0 flex-col gap-1.5 sm:min-w-[240px] sm:flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge
                             variant="outline"
@@ -779,7 +799,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                                 name: e.target.value,
                               })
                             }
-                            className="min-w-[180px] flex-1 rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-sm font-semibold hover:border-border focus:border-input focus:bg-background focus:outline-none disabled:opacity-80"
+                            className="min-w-[140px] flex-1 rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-sm font-semibold hover:border-border focus:border-input focus:bg-background focus:outline-none disabled:opacity-80"
                           />
                           <Badge
                             variant="outline"
@@ -824,8 +844,8 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                         <label
                           className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-xs ${
                             criterion.dealbreaker
-                              ? 'border-rose-300 bg-rose-50 font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200'
-                              : 'border-input bg-background text-muted-foreground'
+                              ? 'border-gate-border bg-gate font-medium text-gate-ink'
+                              : 'border-input bg-card text-muted-foreground'
                           } ${isLocked || dealbreakerBlocked ? 'opacity-60' : 'cursor-pointer'}`}
                           title={
                             dealbreakerBlocked
@@ -842,7 +862,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                                 dealbreaker: e.target.checked,
                               })
                             }
-                            className="accent-rose-600"
+                            className="accent-gate-solid"
                           />
                           Gate
                         </label>
@@ -932,11 +952,11 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                             (anchorKey, level) => (
                               <div
                                 key={anchorKey}
-                                className="flex flex-col gap-1 rounded-md border bg-muted/20 p-2"
+                                className="flex flex-col gap-1 rounded-md border border-border bg-surface-subtle p-2"
                               >
                                 <label
                                   htmlFor={`${criterion.id}-${anchorKey}`}
-                                  className="font-mono text-[11px] font-semibold text-muted-foreground"
+                                  className="font-mono text-[11px] font-semibold tabular-nums text-primary"
                                 >
                                   Score {level}
                                 </label>
@@ -983,7 +1003,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                 {scorecard.impactNodes.map((node) => (
                   <div
                     key={node.id}
-                    className="flex flex-col gap-2 rounded-lg border bg-muted/20 p-3"
+                    className="flex flex-col gap-2 rounded-lg border border-border bg-surface-subtle p-3"
                   >
                     <div className="flex items-center gap-2">
                       <Badge variant="outline" className="font-mono text-[11px]">
@@ -1039,13 +1059,21 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
             </div>
 
             {/* Lock Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 p-4">
+            <div
+              className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 ${
+                isLocked
+                  ? 'border-evidence-border bg-evidence/60'
+                  : 'border-border bg-muted/70'
+              }`}
+            >
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                   {isLocked ? (
                     <>
-                      <Lock className="size-4 text-emerald-600" />
-                      <span>Scorecard locked — Posting &amp; Screen unlocked</span>
+                      <Lock className="size-4 text-evidence-solid" />
+                      <span className="text-evidence-ink">
+                        Scorecard locked — Posting &amp; Screen unlocked
+                      </span>
                     </>
                   ) : (
                     <>
@@ -1054,7 +1082,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     </>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-muted-foreground">
                   <span data-testid="scorecard-hash">
                     sha256: {scorecard.hash.slice(0, 16)}…
                   </span>
@@ -1065,7 +1093,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                   )}
                 </div>
                 {!isLocked && needsNormalization && (
-                  <p className="text-xs text-amber-700 dark:text-amber-400">
+                  <p className="text-xs text-conflict-ink">
                     Locking will automatically renormalize weights to sum to 100
                     (and lift any non-gate 0s to ≥ 1).
                   </p>
@@ -1074,13 +1102,17 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
 
               <div className="flex flex-wrap items-center gap-2">
                 {!isLocked ? (
-                  <Button onClick={() => void lockScorecard()}>
+                  <Button key="lock-scorecard-btn" onClick={() => void lockScorecard()}>
                     <Lock className="size-4" />
                     Lock Scorecard
                   </Button>
                 ) : (
                   <>
-                    <Button variant="outline" onClick={unlockScorecard}>
+                    <Button
+                      key="unlock-scorecard-btn"
+                      variant="outline"
+                      onClick={unlockScorecard}
+                    >
                       <Unlock className="size-4" />
                       Unlock to Edit
                     </Button>

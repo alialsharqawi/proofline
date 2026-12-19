@@ -66,6 +66,12 @@ flowchart LR
 - **Fix & Metric:** Split Playwright verification into two tiers: (1) local mocked headless Playwright Chromium (`0` live LLM calls, verifying landing, fixture load, fallback badge display, collapsed anchors, weight normalization on lock, stepper unlocks, `localStorage` persistence, and real `/api/parse`), plus (2) one single end-to-end live prod check (`2` LLM calls total: `POST /api/intake` `12,229 ms` [1288 in / 2903 out tokens], `POST /api/scorecard` `17,238 ms` [1846 in / 4303 out tokens], both succeeded on `gemini-3-flash-preview` with no fallback, lock hash `a391cbf760e73d91…`, `0` console/page/request errors). Added per-instance LRU caching (`src/lib/llm/cache.ts`) and clear loading feedback to protect RPD and UX.
 - **Commit:** `fe148b9` (deploy `dpl_6r9CKGcMWDcBr2jjY2YA6iGMA9dX`)
 
+### Pre-`T3` · Workflow skills install & Code-First Design System (`v1.0`)
+- **Challenge:** Needed repeatable per-ticket engineering discipline and a cohesive editorial B2B visual language before building `T3`–`T7`, without re-running discovery planning on locked `P0` scope or altering API/engine code.
+- **Root Cause:** Bootstrap `T1`–`T2` views used default shadcn neutrals and inline Tailwind palette classes (`amber`/`rose`/`emerald`) with no shared semantic token layer, no live `/design` sign-off surface, and no installed implementation/review skills.
+- **Fix & Metric:** Inspected `mattpocock/skills` (`6634aff`, MIT) outside the repo and installed only `implement`, `tdd`, `code-review`, and `pr` into `.agents/skills/` (documented precedence in `AGENTS.md`; Figma/Canva MCP: not configured locally). Defined the warm stone (`#F7F6F3`) + deep spruce (`#134E4A`) + 6 WCAG AA semantic pairs (`4.88:1`–`17.80:1`) and `IBM Plex Sans`/`IBM Plex Mono` pairing in `docs/06-design-system.md`, `globals.css`, `layout.tsx`, and `/design` (linked subtly from `/debug` only). Mocked headless Playwright (`0` LLM calls) caught and fixed mobile `C2`/`C4` criterion-row crushing at `390×844`, a React key transition flash on `Lock Scorecard` → `Unlock to Edit`, `Role Success Summary` clipping, and literal backticks on `/design`; final run passed with `0` console/page/request errors and `0px` overflow across all 7 desktop/mobile checks.
+- **Branch / PR:** `chore/skills-and-design-system` (PR pending merge approval)
+
 ---
 
 ## 3. Ticket Audit Trail (`T1`–`T9`)

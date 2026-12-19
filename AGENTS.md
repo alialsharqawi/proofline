@@ -53,6 +53,15 @@ Read these before changing architecture or scope:
 - Starting with `T3` through `T9`, every ticket MUST run on a short feature branch (`feat/t<N>-<slug>`), open a Pull Request against `main` with `Closes #<issue>`, and squash-merge into `main` so Vercel auto-deploys cleanly.
 - Before closing or merging each ticket, append a concise 3–5 line entry to `docs/05-engineering-log.md` (`Challenge / Root Cause / Fix & Metric / Commit or PR`) and update its row in the **Ticket Audit Trail** table.
 
+## Installed Workflow Skills & Precedence
+- Workspace skills installed from `https://github.com/mattpocock/skills` (`6634aff`, MIT — see `.agents/skills/LICENSE-mattpocock-skills`) under Antigravity's workspace discovery path `.agents/skills/`:
+  - `.agents/skills/implement/SKILL.md` (user-invoked: `disable-model-invocation: true`) — drives per-ticket implementation via `tdd` and closes out with `code-review`.
+  - `.agents/skills/tdd/SKILL.md` (+ `tests.md`, `mocking.md`) — red-green-refactor discipline for pure deterministic seams (`src/lib/engine/*`, `src/lib/security/*`).
+  - `.agents/skills/code-review/SKILL.md` — dual-axis Standards + Spec diff review before PR merge.
+  - `.agents/skills/pr/SKILL.md` (+ `CREDITS.md`) — concise PR template (Summary visual, Before/After Evidence, Merge Danger).
+- **Precedence:** `AGENTS.md` rules always override installed skills — including `Branch → PR → Squash Merge`, `Closes #<issue>`, `docs/05-engineering-log.md` updates, `npx vercel` read-only checks, zero-secrets hygiene, quota-safe Playwright, and locked `docs/03-spec.md` seams.
+- **Discovery skills excluded:** `wayfinder`, `to-spec`, `to-tickets`, and `setup-matt-pocock-skills` are intentionally NOT installed and remain reserved for genuinely new or ambiguous features — never re-run planning discovery on already-locked `P0` tickets `T3`–`T9`.
+
 ## Ticket Done Gate
 Before committing any ticket:
 1. `npm run typecheck` (`tsc --noEmit`) passes.
