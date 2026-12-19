@@ -8,10 +8,8 @@ import {
   Lock,
   Sparkles,
 } from 'lucide-react';
-import {
-  LockedScorecardSummary,
-  PostingUnlockedView,
-} from '@/components/locked-step-views';
+import { LockedScorecardSummary } from '@/components/locked-step-views';
+import { PostingStudio } from '@/components/posting/posting-studio';
 import { ReviewWorkbench } from '@/components/review/review-workbench';
 import { RoleIntakeFlow } from '@/components/role-intake-flow';
 import { RankedCandidatesCard } from '@/components/screen/ranked-candidates-card';
@@ -44,6 +42,9 @@ export function AppShell() {
     scorecard,
     candidates,
     scoredCount,
+    postingsScorecardHash,
+    baselinePostings,
+    rewrittenPostings,
     persistWarning,
     hasHydrated,
     setActiveStep,
@@ -73,6 +74,11 @@ export function AppShell() {
   }, []);
 
   const isLocked = Boolean(scorecard?.lockedAt);
+  const hasPostingForScorecard =
+    Boolean(scorecard?.hash) &&
+    postingsScorecardHash === scorecard?.hash &&
+    (Object.keys(baselinePostings).length > 0 ||
+      Object.keys(rewrittenPostings).length > 0);
 
   function isStepEnabled(stepId: Exclude<WorkflowStep, 'landing'>): boolean {
     if (stepId === 'role') return true;
@@ -132,6 +138,7 @@ export function AppShell() {
               const isActive = displayedStep === item.id;
               const isCompleted =
                 (item.id === 'role' && isLocked) ||
+                (item.id === 'posting' && hasPostingForScorecard) ||
                 (item.id === 'screen' && scoredCount >= 1);
 
               return (
@@ -310,7 +317,7 @@ export function AppShell() {
         {displayedStep === 'role' && <RoleIntakeFlow health={health} />}
 
         {displayedStep === 'posting' && scorecard && isLocked && (
-          <PostingUnlockedView scorecard={scorecard} />
+          <PostingStudio scorecard={scorecard} health={health} />
         )}
 
         {displayedStep === 'screen' && scorecard && isLocked && (

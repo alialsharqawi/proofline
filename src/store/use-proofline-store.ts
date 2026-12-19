@@ -9,6 +9,7 @@ import {
 import recordedDemo from '@/fixtures/demo/recorded-demo.json';
 import roleFixture from '@/fixtures/demo/role.json';
 import { MAX_SESSION_CANDIDATES } from '@/lib/client/batch-queue';
+import { getRecordedDemoPostings } from '@/lib/demo-match';
 import type { CalibrationPick } from '@/lib/engine/calibration';
 import {
   computeScorecardHash,
@@ -21,6 +22,8 @@ import type {
   Intake,
   LinkVerdict,
   ParseResult,
+  Posting,
+  Region,
   Scorecard,
   ScoreResponseData,
   TraceStage,
@@ -64,6 +67,11 @@ export type CandidateRecord = {
   addedAt: string;
 };
 
+export type PostingTracesState = {
+  baseline: Partial<Record<Region, TraceStage[]>>;
+  rewritten: Partial<Record<Region, TraceStage[]>>;
+};
+
 export type ProoflineState = {
   activeStep: WorkflowStep;
   jd: string;
@@ -76,6 +84,12 @@ export type ProoflineState = {
   weightsOverride: Record<string, number> | null;
   calibrationPicks: CalibrationPick[];
   proofLensCollapsed: boolean;
+  postingRegion: Region;
+  postingsScorecardHash: string | null;
+  baselinePostings: Partial<Record<Region, Posting>>;
+  rewrittenPostings: Partial<Record<Region, Posting>>;
+  postingVersionView: 'v1' | 'v2';
+  postingTraces: PostingTracesState;
   traces: TraceStage[];
   scoredCount: number;
   persistWarning: string | null;
@@ -122,6 +136,21 @@ export type ProoflineState = {
   setCalibrationPicks: (picks: CalibrationPick[]) => void;
   resetCalibration: () => void;
   setProofLensCollapsed: (collapsed: boolean) => void;
+  setPostingRegion: (region: Region) => void;
+  setPostingVersionView: (view: 'v1' | 'v2') => void;
+  setBaselinePosting: (
+    region: Region,
+    posting: Posting,
+    scorecardHash: string,
+    trace?: TraceStage[],
+  ) => void;
+  setRewrittenPosting: (
+    region: Region,
+    posting: Posting,
+    scorecardHash: string,
+    trace?: TraceStage[],
+  ) => void;
+  clearPostings: () => void;
   resetRole: () => void;
   setPersistWarning: (warning: string | null) => void;
   setHasHydrated: (hydrated: boolean) => void;
@@ -216,6 +245,19 @@ function recomputeDraftDerived(scorecard: Scorecard): Scorecard {
   };
 }
 
+function emptyPostingState() {
+  return {
+    postingsScorecardHash: null as string | null,
+    baselinePostings: {} as Partial<Record<Region, Posting>>,
+    rewrittenPostings: {} as Partial<Record<Region, Posting>>,
+    postingVersionView: 'v1' as 'v1' | 'v2',
+    postingTraces: {
+      baseline: {} as Partial<Record<Region, TraceStage[]>>,
+      rewritten: {} as Partial<Record<Region, TraceStage[]>>,
+    },
+  };
+}
+
 function countScoredCandidates(candidates: ReadonlyArray<CandidateRecord>): number {
   return candidates.filter(
     (c) => c.status === 'scored' && c.scoreData !== null,
@@ -236,6 +278,8 @@ export const useProoflineStore = create<ProoflineState>()(
       weightsOverride: null,
       calibrationPicks: [],
       proofLensCollapsed: false,
+      postingRegion: 'global_remote',
+      ...emptyPostingState(),
       traces: [],
       scoredCount: 0,
       persistWarning: null,
@@ -269,6 +313,7 @@ export const useProoflineStore = create<ProoflineState>()(
           selectedCandidateId: null,
           weightsOverride: null,
           calibrationPicks: [],
+          ...emptyPostingState(),
           scoredCount: 0,
         }),
 
@@ -295,6 +340,10 @@ export const useProoflineStore = create<ProoflineState>()(
         const demoScorecard = recordedDemo.scorecard as Scorecard;
         const demoIntake = recordedDemo.intake as Intake;
         const demoTraces = (recordedDemo.traces ?? []) as TraceStage[];
+        const demoPostings = getRecordedDemoPostings();
+        const postingsMatch =
+          demoPostings !== null &&
+          demoPostings.scorecardHash === demoScorecard.hash;
 
         set({
           activeStep: 'review',
@@ -308,6 +357,20 @@ export const useProoflineStore = create<ProoflineState>()(
           weightsOverride: null,
           calibrationPicks: [],
           proofLensCollapsed: false,
+          postingRegion: 'global_remote',
+          ...(postingsMatch
+            ? {
+                postingsScorecardHash: demoScorecard.hash,
+                baselinePostings: { ...demoPostings.baseline },
+                // Keep v2 hidden behind Diagnose & Rewrite click on unmodified demo
+                rewrittenPostings: {},
+                postingVersionView: 'v1' as const,
+                postingTraces: {
+                  baseline: { ...demoPostings.traces.baseline },
+                  rewritten: {},
+                },
+              }
+            : emptyPostingState()),
           traces: demoTraces,
           scoredCount: countScoredCandidates(demoCandidates),
         });
@@ -326,6 +389,7 @@ export const useProoflineStore = create<ProoflineState>()(
           selectedCandidateId: null,
           weightsOverride: null,
           calibrationPicks: [],
+          ...emptyPostingState(),
           scoredCount: 0,
           traces: [...state.traces, ...trace].slice(-40),
         }));
@@ -347,6 +411,9 @@ export const useProoflineStore = create<ProoflineState>()(
           scorecard: normalized,
           weightsOverride: null,
           calibrationPicks: [],
+          ...(state.postingsScorecardHash !== normalized.hash
+            ? emptyPostingState()
+            : {}),
           traces: [...state.traces, ...trace].slice(-40),
         }));
       },
@@ -513,7 +580,13 @@ export const useProoflineStore = create<ProoflineState>()(
         const locked = normalizeScorecard(current, {
           lockedAt: new Date().toISOString(),
         });
-        set({ scorecard: locked });
+        const state = get();
+        set({
+          scorecard: locked,
+          ...(state.postingsScorecardHash !== locked.hash
+            ? emptyPostingState()
+            : {}),
+        });
         return locked;
       },
 
@@ -653,6 +726,56 @@ export const useProoflineStore = create<ProoflineState>()(
       setProofLensCollapsed: (proofLensCollapsed) =>
         set({ proofLensCollapsed }),
 
+      setPostingRegion: (postingRegion) => set({ postingRegion }),
+
+      setPostingVersionView: (postingVersionView) => set({ postingVersionView }),
+
+      setBaselinePosting: (region, posting, scorecardHash, trace = []) =>
+        set((state) => {
+          const sameHash = state.postingsScorecardHash === scorecardHash;
+          return {
+            postingsScorecardHash: scorecardHash,
+            baselinePostings: {
+              ...(sameHash ? state.baselinePostings : {}),
+              [region]: posting,
+            },
+            rewrittenPostings: sameHash ? state.rewrittenPostings : {},
+            postingVersionView: 'v1',
+            postingTraces: {
+              baseline: {
+                ...(sameHash ? state.postingTraces.baseline : {}),
+                [region]: trace,
+              },
+              rewritten: sameHash ? state.postingTraces.rewritten : {},
+            },
+            traces: [...state.traces, ...trace].slice(-40),
+          };
+        }),
+
+      setRewrittenPosting: (region, posting, scorecardHash, trace = []) =>
+        set((state) => {
+          const sameHash = state.postingsScorecardHash === scorecardHash;
+          return {
+            postingsScorecardHash: scorecardHash,
+            baselinePostings: sameHash ? state.baselinePostings : {},
+            rewrittenPostings: {
+              ...(sameHash ? state.rewrittenPostings : {}),
+              [region]: posting,
+            },
+            postingVersionView: 'v2',
+            postingTraces: {
+              baseline: sameHash ? state.postingTraces.baseline : {},
+              rewritten: {
+                ...(sameHash ? state.postingTraces.rewritten : {}),
+                [region]: trace,
+              },
+            },
+            traces: [...state.traces, ...trace].slice(-40),
+          };
+        }),
+
+      clearPostings: () => set({ ...emptyPostingState() }),
+
       resetRole: () =>
         set({
           jd: '',
@@ -665,6 +788,8 @@ export const useProoflineStore = create<ProoflineState>()(
           weightsOverride: null,
           calibrationPicks: [],
           proofLensCollapsed: false,
+          postingRegion: 'global_remote',
+          ...emptyPostingState(),
           traces: [],
           scoredCount: 0,
         }),
@@ -674,7 +799,7 @@ export const useProoflineStore = create<ProoflineState>()(
     }),
     {
       name: 'proofline-store-v1',
-      version: 3,
+      version: 4,
       migrate: (persistedState: unknown) => {
         const prev = (persistedState ?? {}) as Partial<ProoflineState>;
         const candidates = Array.isArray(prev.candidates)
@@ -691,6 +816,15 @@ export const useProoflineStore = create<ProoflineState>()(
                   : null,
             }))
           : [];
+        const validRegion: Region =
+          prev.postingRegion === 'india' ||
+          prev.postingRegion === 'mena_us' ||
+          prev.postingRegion === 'global_remote'
+            ? prev.postingRegion
+            : 'global_remote';
+        const postingsMatch =
+          Boolean(prev.scorecard?.hash) &&
+          prev.postingsScorecardHash === prev.scorecard?.hash;
         return {
           ...prev,
           candidates,
@@ -703,6 +837,31 @@ export const useProoflineStore = create<ProoflineState>()(
             ? prev.calibrationPicks
             : [],
           proofLensCollapsed: Boolean(prev.proofLensCollapsed),
+          postingRegion: validRegion,
+          ...(postingsMatch
+            ? {
+                postingsScorecardHash: prev.postingsScorecardHash ?? null,
+                baselinePostings:
+                  prev.baselinePostings &&
+                  typeof prev.baselinePostings === 'object'
+                    ? prev.baselinePostings
+                    : {},
+                rewrittenPostings:
+                  prev.rewrittenPostings &&
+                  typeof prev.rewrittenPostings === 'object'
+                    ? prev.rewrittenPostings
+                    : {},
+                postingVersionView:
+                  prev.postingVersionView === 'v2' ? 'v2' : 'v1',
+                postingTraces:
+                  prev.postingTraces && typeof prev.postingTraces === 'object'
+                    ? {
+                        baseline: prev.postingTraces.baseline ?? {},
+                        rewritten: prev.postingTraces.rewritten ?? {},
+                      }
+                    : { baseline: {}, rewritten: {} },
+              }
+            : emptyPostingState()),
           scoredCount: countScoredCandidates(candidates),
         } as ProoflineState;
       },
@@ -719,6 +878,12 @@ export const useProoflineStore = create<ProoflineState>()(
         weightsOverride: state.weightsOverride,
         calibrationPicks: state.calibrationPicks,
         proofLensCollapsed: state.proofLensCollapsed,
+        postingRegion: state.postingRegion,
+        postingsScorecardHash: state.postingsScorecardHash,
+        baselinePostings: state.baselinePostings,
+        rewrittenPostings: state.rewrittenPostings,
+        postingVersionView: state.postingVersionView,
+        postingTraces: state.postingTraces,
         traces: state.traces,
         scoredCount: state.scoredCount,
       }),
