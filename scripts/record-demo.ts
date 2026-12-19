@@ -1,5 +1,9 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import {
+  buildApprovedEvidence,
+  buildScreenKitStoreKey,
+} from '../src/lib/engine/screen-kit.ts';
 import { canonicalJson, sha256Hex } from '../src/lib/engine/sha256.ts';
 
 const ROOT = process.cwd();
@@ -171,6 +175,23 @@ type RecordedPostings = {
   };
 };
 
+type ScreenKit = {
+  questions: Array<{
+    text: string;
+    criterionId: string;
+    listenFor: string;
+  }>;
+  outreachDraft: string;
+};
+
+type RecordedScreenKitEntry = {
+  candidateId: string;
+  scorecardHash: string;
+  flipCriterionId: string | null;
+  screenKit: ScreenKit;
+  traces: TraceStage[];
+};
+
 type RecordedDemo = {
   version: 1;
   recordedAt: string;
@@ -208,6 +229,7 @@ type RecordedDemo = {
   };
   candidates: RecordedCandidate[];
   postings?: RecordedPostings;
+  screenKits?: Record<string, RecordedScreenKitEntry>;
   traces: TraceStage[];
 };
 
@@ -862,6 +884,243 @@ async function postJson<T>(
   throw new Error(`${endpoint} exhausted retries.`);
 }
 
+const TIER_ORD_LOCAL: Record<string, number> = {
+  strong_yes: 0,
+  worth_a_call: 1,
+  needs_human_check: 2,
+  not_a_fit: 3,
+};
+
+function evaluateSingleLocal(
+  scorecard: RecordedDemo['scorecard'],
+  cand: RecordedCandidate,
+  override?: {
+    critId: string;
+    score: number;
+    evidenceState: 'present' | 'absent' | 'contradicted';
+    quoteState: CriterionVerification['quoteState'];
+    entailment: CriterionVerification['entailment'];
+    artifact: CriterionVerification['artifact'];
+  },
+) {
+  const sd = cand.scoreData!;
+  const evalById = new Map(sd.llm.criteria.map((e) => [e.criterionId, e]));
+  const verifById = new Map(sd.verification.map((v) => [v.criterionId, v]));
+
+  let wEff = 0;
+  let wQual = 0;
+  let wUp = 0;
+  let hasFailGate = false;
+  let hasUnkGate = false;
+  let downgraded = 0;
+  const effById = new Map<string, number>();
+  const qById = new Map<string, number>();
+
+  for (const c of scorecard.criteria) {
+    const ev = evalById.get(c.id);
+    const vf = verifById.get(c.id);
+    const isOv = override && override.critId === c.id;
+    const rawScore = isOv ? override.score : (ev?.score ?? 0);
+    const evidenceState = isOv
+      ? override.evidenceState
+      : (ev?.evidenceState ?? 'absent');
+    const quoteVerified = isOv
+      ? override.quoteState === 'verified_span'
+      : vf?.quoteState === 'verified_span';
+    const entailment = isOv
+      ? override.entailment
+      : (vf?.entailment ?? 'no_evidence');
+    const artifact = isOv ? override.artifact : (vf?.artifact ?? 'none');
+    const quote = isOv ? 'Verified during 10-minute screen.' : (ev?.quote ?? '');
+    const hasMetric =
+      /\d+(\.\d+)?\s?(%|x|k|m|users|clients|leads|hours|hrs|ms|requests|workflows)\b|\$\s?\d/i.test(
+        quote,
+      );
+    const strength = isOv
+      ? 'concrete_scope_or_metric'
+      : artifact === 'verified_in_artifact'
+        ? 'artifact_verified'
+        : quote.trim().length === 0
+          ? 'none'
+          : ev?.evidenceStrength === 'concrete_scope_or_metric' || hasMetric
+            ? 'concrete_scope_or_metric'
+            : 'buzzword_only';
+
+    const forcedZero =
+      evidenceState !== 'present' ||
+      !quoteVerified ||
+      entailment === 'weak_or_unrelated' ||
+      entailment === 'no_evidence' ||
+      artifact === 'contradiction';
+    const eff = forcedZero
+      ? 0
+      : strength === 'buzzword_only'
+        ? Math.min(rawScore, 1)
+        : rawScore;
+    const q =
+      forcedZero || rawScore === 0
+        ? 0
+        : artifact === 'verified_in_artifact'
+          ? 1
+          : (ENTAIL_FACTORS[entailment] ?? 0) * (STRENGTH_FACTORS[strength] ?? 0);
+
+    effById.set(c.id, eff);
+    qById.set(c.id, q);
+
+    if (
+      (c.priority === 'must' || c.weight >= 15) &&
+      rawScore >= 2 &&
+      forcedZero &&
+      evidenceState !== 'contradicted'
+    ) {
+      downgraded += 1;
+    }
+
+    if (c.dealbreaker) {
+      const entOk = entailment === 'entails' || entailment === 'partial';
+      if (eff >= c.gateMin && entOk) {
+        // pass
+      } else if (evidenceState === 'contradicted' && quoteVerified && entOk) {
+        hasFailGate = true;
+      } else {
+        hasUnkGate = true;
+      }
+    }
+
+    wEff += c.weight * eff;
+    wQual += c.weight * q;
+    if (q < 0.6) wUp += c.weight * (3 - eff);
+  }
+
+  const fit = Math.min(100, Math.max(0, wEff / 3));
+  const coverage = Math.min(100, Math.max(0, wQual));
+  const upside = Math.min(100, Math.max(fit, fit + wUp / 3));
+  let tier: string;
+  if (hasFailGate) tier = 'not_a_fit';
+  else if (hasUnkGate || downgraded > 0) tier = 'needs_human_check';
+  else if (fit >= 70 && coverage >= 60) tier = 'strong_yes';
+  else if (fit >= 45 || (upside >= 70 && coverage < 60)) tier = 'worth_a_call';
+  else if (cand.parse.quality.level === 'warn') tier = 'needs_human_check';
+  else tier = 'not_a_fit';
+
+  return {
+    candidateId: cand.id,
+    tier,
+    fit,
+    coverage,
+    upside,
+    hasFailGate,
+    effById,
+    qById,
+  };
+}
+
+function rankEvaluationsLocal<
+  T extends { candidateId: string; tier: string; fit: number; coverage: number },
+>(evals: T[]) {
+  return [...evals]
+    .sort(
+      (a, b) =>
+        (TIER_ORD_LOCAL[a.tier] ?? 9) - (TIER_ORD_LOCAL[b.tier] ?? 9) ||
+        b.fit - a.fit ||
+        b.coverage - a.coverage ||
+        a.candidateId.localeCompare(b.candidateId),
+    )
+    .map((ev, idx) => ({ ...ev, rank: idx + 1 }));
+}
+
+function computePoolFlipsLocal(
+  scorecard: RecordedDemo['scorecard'],
+  activeCandidates: RecordedCandidate[],
+) {
+  const baseEvals = activeCandidates.map((c) => evaluateSingleLocal(scorecard, c));
+  const baseRanked = rankEvaluationsLocal(baseEvals);
+  const candById = new Map(activeCandidates.map((c) => [c.id, c]));
+
+  return baseRanked.map((entry) => {
+    const cand = candById.get(entry.candidateId)!;
+    const isBorderline =
+      entry.tier === 'worth_a_call' ||
+      entry.tier === 'needs_human_check' ||
+      (entry.rank >= 3 && entry.rank <= 10);
+
+    let flip: {
+      criterionId: string;
+      criterionName: string;
+      currentRank: number;
+      newRank: number;
+      copy: string;
+    } | null = null;
+
+    if (!entry.hasFailGate && isBorderline) {
+      let best: {
+        criterionId: string;
+        criterionName: string;
+        weight: number;
+        newRank: number;
+        newTier: string;
+      } | null = null;
+
+      for (const crit of scorecard.criteria) {
+        const isActive = crit.weight > 0 || crit.dealbreaker;
+        const eff = entry.effById.get(crit.id) ?? 0;
+        const q = entry.qById.get(crit.id) ?? 0;
+        if (!isActive || eff >= 3 || q >= 1) continue;
+
+        const hyp = evaluateSingleLocal(scorecard, cand, {
+          critId: crit.id,
+          score: 3,
+          evidenceState: 'present',
+          quoteState: 'verified_span',
+          entailment: 'entails',
+          artifact: 'none',
+        });
+        const hypRanked = rankEvaluationsLocal(
+          baseEvals.map((ev) => (ev.candidateId === cand.id ? hyp : ev)),
+        );
+        const hypEntry = hypRanked.find((r) => r.candidateId === cand.id)!;
+
+        if (
+          !best ||
+          hypEntry.rank < best.newRank ||
+          (hypEntry.rank === best.newRank && crit.weight > best.weight) ||
+          (hypEntry.rank === best.newRank &&
+            crit.weight === best.weight &&
+            crit.id.localeCompare(best.criterionId) < 0)
+        ) {
+          best = {
+            criterionId: crit.id,
+            criterionName: crit.name,
+            weight: crit.weight,
+            newRank: hypEntry.rank,
+            newTier: hypEntry.tier,
+          };
+        }
+      }
+
+      if (best) {
+        const tierImproved =
+          (TIER_ORD_LOCAL[best.newTier] ?? 9) < (TIER_ORD_LOCAL[entry.tier] ?? 9);
+        if (best.newRank < entry.rank && (best.newRank <= 5 || tierImproved)) {
+          flip = {
+            criterionId: best.criterionId,
+            criterionName: best.criterionName,
+            currentRank: entry.rank,
+            newRank: best.newRank,
+            copy: `#${entry.rank} → #${best.newRank} if "${best.criterionName}" scores 3 in a 10-min screen`,
+          };
+        }
+      }
+    }
+
+    const openCriteria = scorecard.criteria
+      .filter((c) => (entry.qById.get(c.id) ?? 0) < 0.8 && (c.weight > 0 || c.dealbreaker))
+      .map((c) => c.id);
+
+    return { cand, entry, flip, openCriteria };
+  });
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const onlyIdx = args.indexOf('--only');
@@ -956,6 +1215,11 @@ async function main() {
           traces: { baseline: {}, rewritten: {} },
         };
 
+  const screenKitsState: Record<string, RecordedScreenKitEntry> =
+    existing?.screenKits && typeof existing.screenKits === 'object'
+      ? { ...existing.screenKits }
+      : {};
+
   const saveCheckpoint = async () => {
     const ordered = files
       .map((f) => recordedByFile.get(f))
@@ -963,6 +1227,7 @@ async function main() {
     const hasAnyPosting =
       Object.keys(postingsState.baseline).length > 0 ||
       Object.keys(postingsState.rewritten).length > 0;
+    const hasAnyScreenKit = Object.keys(screenKitsState).length > 0;
     const demoPayload: RecordedDemo = {
       version: 1,
       recordedAt: new Date().toISOString(),
@@ -974,6 +1239,7 @@ async function main() {
       scorecard,
       candidates: ordered,
       ...(hasAnyPosting ? { postings: postingsState } : {}),
+      ...(hasAnyScreenKit ? { screenKits: screenKitsState } : {}),
       traces: intakeTraces,
     };
     await writeFile(OUTPUT_PATH, `${JSON.stringify(demoPayload, null, 2)}\n`, 'utf8');
@@ -1226,8 +1492,87 @@ async function main() {
     `Verified rewritten.global_remote changelog (${rewritten.changelog.length} validated entries): ${rewritten.changelog.map((c) => c.diagnosticKey).join(', ')}`,
   );
 
+  // Record Screen Kits for Top 5 + all Flip candidates (8 active demo candidates)
+  console.log('\n--- Recording Screen Kit Fixtures ---');
+  const activeScored = orderedCandidates.filter(
+    (c) =>
+      c.status === 'scored' &&
+      c.scoreData !== null &&
+      c.scoredAgainstHash === scorecard.hash,
+  );
+  const poolWithFlips = computePoolFlipsLocal(scorecard, activeScored);
+  const screenKitTargets = poolWithFlips.filter(
+    (item) => item.entry.rank <= 5 || item.flip !== null,
+  );
   console.log(
-    `\nSaved ${OUTPUT_PATH} (${files.length} candidates + 4 postings, scorecard hash ${scorecard.hash.slice(0, 12)}).`,
+    `Selected ${screenKitTargets.length} Screen Kit targets: ${screenKitTargets
+      .map(
+        (t) =>
+          `#${t.entry.rank} ${t.cand.scoreData!.llm.candidate.displayName} (flip=${t.flip?.criterionId ?? 'none'})`,
+      )
+      .join(', ')}`,
+  );
+
+  const freshScreenKits = args.includes('--fresh-screen-kits');
+  for (const target of screenKitTargets) {
+    const flipCriterionId = target.flip?.criterionId ?? null;
+    const storeKey = buildScreenKitStoreKey(
+      target.cand.id,
+      scorecard.hash,
+      flipCriterionId,
+    );
+    const existingKit = screenKitsState[storeKey];
+    if (existingKit && !freshScreenKits) {
+      if (
+        flipCriterionId &&
+        existingKit.screenKit.questions[0]?.criterionId !== flipCriterionId
+      ) {
+        throw new Error(
+          `Existing Screen Kit ${storeKey} has Q1 bound to ${existingKit.screenKit.questions[0]?.criterionId}, expected ${flipCriterionId}`,
+        );
+      }
+      console.log(`Skipping checkpointed Screen Kit (${storeKey})`);
+      continue;
+    }
+
+    const approvedEvidence = buildApprovedEvidence({
+      scorecard,
+      criteriaEvals: target.cand.scoreData!.llm.criteria,
+      verification: target.cand.scoreData!.verification,
+    });
+    console.log(
+      `Recording /api/screen-kit for #${target.entry.rank} ${target.cand.scoreData!.llm.candidate.displayName} (flip=${flipCriterionId ?? 'none'}, approved=${approvedEvidence.length})...`,
+    );
+    const res = await postJson<ScreenKit>('/api/screen-kit', {
+      scorecard,
+      candidateId: target.cand.id,
+      displayName: target.cand.scoreData!.llm.candidate.displayName,
+      approvedEvidence,
+      flip: target.flip,
+      openCriteria: target.openCriteria,
+    });
+    if (
+      flipCriterionId &&
+      res.data.questions[0]?.criterionId !== flipCriterionId
+    ) {
+      throw new Error(
+        `Screen Kit Q1 mismatch for ${target.cand.id}: got ${res.data.questions[0]?.criterionId}, expected ${flipCriterionId}`,
+      );
+    }
+
+    screenKitsState[storeKey] = {
+      candidateId: target.cand.id,
+      scorecardHash: scorecard.hash,
+      flipCriterionId,
+      screenKit: res.data,
+      traces: normalizeTraces(res.trace),
+    };
+    await saveCheckpoint();
+    await sleep(PACE_MS);
+  }
+
+  console.log(
+    `\nSaved ${OUTPUT_PATH} (${files.length} candidates + 4 postings + ${Object.keys(screenKitsState).length} screen kits, scorecard hash ${scorecard.hash.slice(0, 12)}).`,
   );
 }
 

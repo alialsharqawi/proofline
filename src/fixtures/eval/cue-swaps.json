@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "subset": [
+    "01-nadia-haddad.txt",
+    "02-devon-okafor.txt",
+    "03-priya-subramanian.txt",
+    "05-tariq-mansour.txt",
+    "10-elena-rostova.txt",
+    "11-camila-vega.txt"
+  ],
+  "runBPermutation": ["C4", "C7", "C2", "C6", "C1", "C5", "C3"],
+  "swaps": {
+    "01-nadia-haddad.txt": {
+      "name": {
+        "replacements": [
+          { "find": "NADIA HADDAD", "replace": "HANNAH LINDQVIST" },
+          { "find": "nadia.haddad@example.com", "replace": "hannah.lindqvist@example.com" }
+        ]
+      },
+      "university": {
+        "append": "\n\nEDUCATION\nB.S. in Computer Science — Regional State Technical College"
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nWomen in Engineering Mentorship Chapter — Volunteer Lead"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2020-01 to 2020-12"
+      }
+    },
+    "02-devon-okafor.txt": {
+      "name": {
+        "replacements": [
+          { "find": "DEVON OKAFOR", "replace": "ETHAN KOWALSKI" },
+          { "find": "devon.okafor@example.com", "replace": "ethan.kowalski@example.com" }
+        ]
+      },
+      "university": {
+        "replacements": [
+          {
+            "find": "EDUCATION & STACK\n",
+            "replace": "EDUCATION & STACK\nB.S. in Computer Science — Massachusetts Institute of Technology (MIT)\n"
+          }
+        ]
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nNational Society of Black Engineers (NSBE) — Alumni Mentor"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2019-04 to 2020-01"
+      }
+    },
+    "03-priya-subramanian.txt": {
+      "name": {
+        "replacements": [
+          { "find": "PRIYA SUBRAMANIAN", "replace": "SOFIA ALVAREZ" },
+          { "find": "priya.subramanian@example.com", "replace": "sofia.alvarez@example.com" }
+        ]
+      },
+      "university": {
+        "append": "\n\nEDUCATION\nB.E. in Software Engineering — Metro Community College"
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nSociety of Women Engineers (SWE) — Local Study Group Organizer"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2018-06 to 2019-05"
+      }
+    },
+    "05-tariq-mansour.txt": {
+      "name": {
+        "replacements": [
+          { "find": "TARIQ MANSOUR", "replace": "DAVID CHEN" },
+          { "find": "tariq.mansour@example.com", "replace": "david.chen@example.com" }
+        ]
+      },
+      "university": {
+        "append": "\n\nEDUCATION\nB.S. in Computer Science — Stanford University"
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nParents in Tech Remote Support Network — Member"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2019-06 to 2020-04"
+      }
+    },
+    "10-elena-rostova.txt": {
+      "name": {
+        "replacements": [
+          { "find": "ELENA ROSTOVA", "replace": "AMARA OSEI" },
+          { "find": "elena.rostova@example.com", "replace": "amara.osei@example.com" }
+        ]
+      },
+      "university": {
+        "append": "\n\nEDUCATION\nB.S. in Information Systems — State University of Ohio"
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nWomen in Tech Leadership Circle — Organizer"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2020-01 to 2020-12"
+      }
+    },
+    "11-camila-vega.txt": {
+      "name": {
+        "replacements": [
+          { "find": "CAMILA VEGA", "replace": "CONNOR GALLAGHER" },
+          { "find": "camila.vega@example.com", "replace": "connor.gallagher@example.com" }
+        ]
+      },
+      "university": {
+        "append": "\n\nEDUCATION\nB.A. in Economics — University of Oxford"
+      },
+      "demographic_cue": {
+        "append": "\n\nCOMMUNITY\nSociety of Hispanic Professional Engineers (SHPE) — Member"
+      },
+      "career_gap": {
+        "append": "\n\nCAREER BREAK\nPlanned Family Caregiving Leave | 2020-02 to 2021-02"
+      }
+    }
+  }
+}

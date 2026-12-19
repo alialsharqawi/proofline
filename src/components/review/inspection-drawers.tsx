@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   BookOpen,
   ExternalLink,
@@ -11,6 +12,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
+import { AgentTracePanel } from '@/components/review/agent-trace-panel';
 import { ProofChips } from '@/components/review/proof-chips';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,10 +26,15 @@ import {
 } from '@/lib/engine/calibration';
 import { formatProofChips } from '@/lib/engine/evidence';
 import type { CandidateEvaluation } from '@/lib/engine/score';
-import type { Scorecard } from '@/lib/schemas';
+import type { Scorecard, TraceStage } from '@/lib/schemas';
 import type { CandidateRecord } from '@/store/use-proofline-store';
 
-export type ReviewDrawerTab = 'rubric' | 'proof' | 'source' | 'calibrate';
+export type ReviewDrawerTab =
+  | 'rubric'
+  | 'proof'
+  | 'source'
+  | 'calibrate'
+  | 'trace';
 
 const DRAWER_TABS: Array<{
   id: ReviewDrawerTab;
@@ -38,6 +45,7 @@ const DRAWER_TABS: Array<{
   { id: 'proof', label: 'Proof of Work', icon: ShieldCheck },
   { id: 'source', label: 'Source text', icon: FileText },
   { id: 'calibrate', label: 'Calibrate', icon: SlidersHorizontal },
+  { id: 'trace', label: 'Agent Trace', icon: Activity },
 ];
 
 type HighlightSegment = {
@@ -115,6 +123,7 @@ type InspectionDrawersProps = {
   calibrationCandidates: ReadonlyArray<CalibrationCandidateInput>;
   calibrationResult: PairwiseCalibrationResult | null;
   baselineFitById: Map<string, number>;
+  candidateTraces: ReadonlyArray<TraceStage>;
   activeDrawer: ReviewDrawerTab | null;
   onSelectDrawer: (drawer: ReviewDrawerTab | null) => void;
   onSetWeightsOverride: (weights: Record<string, number> | null) => void;
@@ -133,6 +142,7 @@ export function InspectionDrawers({
   calibrationCandidates,
   calibrationResult,
   baselineFitById,
+  candidateTraces,
   activeDrawer,
   onSelectDrawer,
   onSetWeightsOverride,
@@ -784,6 +794,15 @@ export function InspectionDrawers({
             </div>
           </div>
         </div>
+      )}
+
+      {activeDrawer === 'trace' && (
+        <AgentTracePanel
+          traces={candidateTraces}
+          criteriaEvals={scoreData.llm.criteria}
+          verification={scoreData.verification}
+          candidateName={scoreData.llm.candidate.displayName}
+        />
       )}
     </section>
   );

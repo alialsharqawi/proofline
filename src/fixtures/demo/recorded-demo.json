@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "recordedAt": "2026-12-19T17:45:06.974Z",
+  "recordedAt": "2026-12-19T18:13:40.547Z",
   "asOf": "2026-12-01",
   "jd": "AI-First Full-Stack Engineer — Lanternfield Growth\n\nAbout Lanternfield Growth:\nLanternfield Growth is a 14-person growth agency running lead generation, paid acquisition, and CRM automation for local financial-services and home-services firms across North America.\n\nAbout the Role:\nWe are looking for a junior-friendly rockstar full-stack builder who can own our AI workflows, client lead-routing pipelines, and internal reporting tools. You will work directly with account leads and engineering in a fast-paced self-starter environment.\n\nRequirements:\n- 6+ years of production full-stack software engineering experience with TypeScript, Next.js, and Node.js APIs\n- 5+ years building and shipping production LLM features, AI agents, and prompt evaluation workflows\n- Proven track record building CRM integrations, webhooks, and workflow automations (HubSpot, Salesforce, Zapier/n8n, or custom APIs)\n- Strong SQL and marketing attribution reporting skills\n- Bachelor's degree in Computer Science or equivalent required\n- Strong communication skills and culture fit with a small agency team\n\nLocation & Work Style:\nRemote-first role with occasional in-office collaboration days at our Austin, TX hub.\n\nWhat You Will Work On:\n- Lead Routing: qualify and route inbound client leads in real time using LLM classification and CRM webhooks\n- Campaign Ops: keep ad-platform, landing-page, and CRM webhook syncs reliable across client accounts\n- Client Reporting: maintain TypeScript and SQL attribution dashboards showing pipeline conversion\n- Internal AI Tools: build small internal AI helpers that cut manual QA and briefing work for account managers",
   "hmNotes": "Slack dump from #hiring-eng (Sam, Head of Engineering):\n- Ignore the CS degree line in the JD — degree doesn't matter at all, we only care about shipped production work.\n- Real priority #1 is shipping reliable automations for lead routing, CRM webhooks, and practical LLM features in production. Don't need 5+ years of LLM experience (almost nobody has that) or strictly 6+ years overall — a strong mid/senior builder who ships end-to-end in a small remote team is ideal.\n- We are 100% remote — nobody goes into Austin (that in-office line was left over from an old template). What we actually require is >= 4 h daily overlap with US Eastern business hours.\n- Nice to have: SQL/attribution reporting and growth/marketing agency familiarity, not dealbreakers.\n- Hard dealbreaker: candidate must have written hands-on production code within the last 2 years (not purely VP/director oversight without recent shipping).",
@@ -3419,6 +3419,304 @@
           }
         ]
       }
+    }
+  },
+  "screenKits": {
+    "demo_01-nadia-haddad:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:no_flip": {
+      "candidateId": "demo_01-nadia-haddad",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": null,
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you walk through how you owned the production LLM classification and structured extraction service handling 42,000 inbound leads per month, specifically detailing your fallback routing and eval checks?",
+            "criterionId": "C1",
+            "listenFor": "Mentions concrete error handling, schema validation, and specific regression check methods rather than vague conceptual answers."
+          },
+          {
+            "text": "How did you design the automated test suites in Vitest and Playwright to cover 85 percent of lead-intake and billing workflows within your Next.js and Node.js APIs?",
+            "criterionId": "C2",
+            "listenFor": "Clear coverage strategies, practical integration testing approaches, and familiarity with multi-tenant API challenges."
+          },
+          {
+            "text": "What strategies did you use to maintain 99.8% delivery reliability across your idempotent webhook sync pipelines for HubSpot, Twilio, and PostgreSQL?",
+            "criterionId": "C3",
+            "listenFor": "Discussion of retry logic, idempotent keys, and Slack anomaly alerting mechanisms."
+          }
+        ],
+        "outreachDraft": "Hi Nadia, I reviewed your background and was impressed by your work shipping Next.js web applications, CRM webhook automations, and structured LLM workflows handling 42,000 inbound leads per month across remote teams. We would love to chat with you about our AI-First Full-Stack Engineer role. Let us know if you have 10 minutes for a brief introductory screen this week."
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1909,
+          "inputTokens": 1324,
+          "outputTokens": 348,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_02-devon-okafor:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:no_flip": {
+      "candidateId": "demo_02-devon-okafor",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": null,
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you walk us through the architecture of the LLM-assisted lead qualification and campaign QA pipeline, particularly how you handled reliability and outputs for the 24 account managers?",
+            "criterionId": "C1",
+            "listenFor": "Clear explanation of LLM service architecture, structured outputs, error handling, and latency management."
+          },
+          {
+            "text": "How did you design the webhook pipelines for HubSpot, Salesforce, and Meta Lead Ads to maintain 99.7% delivery reliability across 110,000 monthly leads?",
+            "criterionId": "C3",
+            "listenFor": "Discussion of idempotency, dead-letter replay mechanisms, schema validation, and monitoring."
+          },
+          {
+            "text": "Can you describe how you designed the PostgreSQL multi-touch attribution views that reduced weekly reporting prep time from 14 hours down to 2 hours?",
+            "criterionId": "C5",
+            "listenFor": "Specific SQL modeling strategies, data aggregation techniques, and focus on end-user dashboard usability."
+          }
+        ],
+        "outreachDraft": "Hi Devon, I reviewed your background in building TypeScript web platforms, production LLM assistants, and reliable webhook pipelines at Cedarline Digital. Your experience shipping the LLM-assisted lead qualification pipeline and PostgreSQL attribution views caught our eye for our AI-First Full-Stack Engineer role. I would love to invite you to a short introductory screen to chat more about your work and our team. Let me know what your availability looks like over the coming week."
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1711,
+          "inputTokens": 1294,
+          "outputTokens": 353,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_11-camila-vega:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:no_flip": {
+      "candidateId": "demo_11-camila-vega",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": null,
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you walk us through the architecture of the internal LLM lead-note summarizer you shipped in TypeScript, specifically how you handled output tagging for call transcripts?",
+            "criterionId": "C1",
+            "listenFor": "Clear discussion of structured output reliability, prompt management, and integration with Slack channels."
+          },
+          {
+            "text": "How did you ensure reliability and idempotency across your Node.js, TypeScript, and n8n webhook pipelines when routing 55,000 monthly leads?",
+            "criterionId": "C3",
+            "listenFor": "Mention of retry logic, error handling, queue management, and tracking lead state across HubSpot and Salesforce."
+          },
+          {
+            "text": "Could you describe your workflow and tooling working remotely at Sunbelt Acquisition Partners, particularly regarding your collaboration habits and US Eastern overlap?",
+            "criterionId": "C4",
+            "listenFor": "Clear communication cadence, async documentation habits, and direct alignment with a small team environment."
+          }
+        ],
+        "outreachDraft": "Hi Camila, thanks for applying to the AI-First Full-Stack Engineer role. We reviewed your background with your internal LLM lead-note summarizer in TypeScript and your webhook pipelines routing 55,000 monthly leads across HubSpot and Salesforce. We would love to chat for a few minutes to learn more about your experience. Let us know when you might be available for a brief introductory screen!"
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1541,
+          "inputTokens": 1302,
+          "outputTokens": 333,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_05-tariq-mansour:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:no_flip": {
+      "candidateId": "demo_05-tariq-mansour",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": null,
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you walk us through your hands-on coding work at Clearpath Systems up to the present, specifically regarding your recent daily development tasks?",
+            "criterionId": "C7",
+            "listenFor": "Clear breakdown of active daily coding responsibilities and recent tech stack usage showing hands-on output through 2026."
+          },
+          {
+            "text": "How have you approached building SQL reporting queries, client dashboards, or marketing attribution tracking views in your past projects?",
+            "criterionId": "C5",
+            "listenFor": "Specific examples of SQL usage, schema design for analytics, or reporting tools built for stakeholders."
+          },
+          {
+            "text": "Can you share how you handled production routing services and AI triage tooling end-to-end from spec to deployment?",
+            "criterionId": "C1",
+            "listenFor": "Discussion of architecture, handling edge cases, monitoring, and successful production deployment of LLM workflows."
+          }
+        ],
+        "outreachDraft": "Hi Tariq, I came across your background at Clearpath Systems and your experience building webhook ingestion workers and internal AI triage tooling. We would love to chat with you about our AI-First Full-Stack Engineer role. Let me know if you have time for a brief intro call this week!"
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1419,
+          "inputTokens": 1208,
+          "outputTokens": 301,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_06-jordan-blake:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:no_flip": {
+      "candidateId": "demo_06-jordan-blake",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": null,
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you walk through your hands-on coding work as Chief AI Full-Stack Engineer at HyperScale AI Syndicate since 2023, specifically detailing your primary programming tasks and delivery cadence?",
+            "criterionId": "C7",
+            "listenFor": "Concrete examples of recent hands-on code contributions rather than purely managing others or high-level architecture."
+          },
+          {
+            "text": "You mentioned building AI automations with omnichannel LLM orchestration. What specific production architecture, fallback handling, or evaluation checks did you implement for real traffic?",
+            "criterionId": "C1",
+            "listenFor": "Discussion of concrete production systems, structured outputs, and operational metrics rather than vague or prototype-level concepts."
+          },
+          {
+            "text": "How have you handled webhook reliability, idempotency, or retry queues when integrating external APIs or automated workflows in your past projects?",
+            "criterionId": "C3",
+            "listenFor": "Mention of failure handling, retries, and monitoring strategies for distributed or event-driven integrations."
+          }
+        ],
+        "outreachDraft": "Hi Jordan, I reviewed your background in AI engineering and full-stack development, and I would love to chat with you about the AI-First Full-Stack Engineer role at Proofline. Let's schedule a brief 10-minute introductory call to discuss your experience and see if there is a strong mutual fit."
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1865,
+          "inputTokens": 1157,
+          "outputTokens": 326,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_12-dr-arjun-mehta:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:C1": {
+      "candidateId": "demo_12-dr-arjun-mehta",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": "C1",
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Could you walk us through the parameter-efficient LoRA fine-tuning work you evaluated across open-weight language models, and how those offline pipelines transition to live production environments?",
+            "criterionId": "C1",
+            "listenFor": "Clarity on production deployment details, traffic handling, latency constraints, and evaluation methods beyond offline benchmarks."
+          },
+          {
+            "text": "What has your experience been with building full-stack web applications using TypeScript and Next.js, particularly around typed APIs and database integration?",
+            "criterionId": "C2",
+            "listenFor": "Concrete examples of end-to-end full-stack development, schema design, and production Next.js architecture."
+          },
+          {
+            "text": "How have you managed autonomous execution and collaboration while working in your recent remote research and engineering roles?",
+            "criterionId": "C4",
+            "listenFor": "Evidence of self-directed ownership, asynchronous communication habits, and effective collaboration in distributed teams."
+          }
+        ],
+        "outreachDraft": "Hi Arjun, Thanks for your interest in the AI-First Full-Stack Engineer role. We reviewed your background with the Keystone Institute for Language Technologies, particularly your work on Python and PyTorch training pipelines and evaluating parameter-efficient LoRA fine-tuning. We would love to chat with you briefly to learn more about your experience. Let us know when you might have 10 minutes to connect this week!"
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1569,
+          "inputTokens": 1146,
+          "outputTokens": 331,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_03-priya-subramanian:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:C4": {
+      "candidateId": "demo_03-priya-subramanian",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": "C4",
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Can you describe how you managed your day-to-day workflow and autonomy while working remotely on your 12-person team at Veloce Intake Systems, and how you ensured daily alignment and communication?",
+            "criterionId": "C4",
+            "listenFor": "Clear examples of self-directed ownership, asynchronous communication habits, and robust overlap with US Eastern hours."
+          },
+          {
+            "text": "How did you design the error handling and idempotency keys for the bi-directional webhook integrations connecting custom Node.js APIs with HubSpot and Pipedrive?",
+            "criterionId": "C3",
+            "listenFor": "Mention of exponential backoff, deduplication logic, retry queues, and handling duplicate webhook deliveries safely."
+          },
+          {
+            "text": "When architecting the LLM intake summarization and triage workflow in TypeScript and Next.js, how did you handle structured outputs and fallback mechanisms for the 28,000 monthly submissions?",
+            "criterionId": "C1",
+            "listenFor": "Use of typed schema validation, handling rate limits or API failures gracefully, and maintaining output consistency."
+          }
+        ],
+        "outreachDraft": "Hi Priya, I read your background in architecting structured LLM intake workflows and building bi-directional webhook integrations for Node.js and HubSpot. We are looking for an AI-First Full-Stack Engineer who can hit the ground running with Next.js, production LLM pipelines, and remote team ownership. I would love to invite you to a short introductory chat to discuss the role and learn more about your experience at Veloce Intake Systems. Let me know when you might be available for a brief call next week."
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2273,
+          "inputTokens": 1313,
+          "outputTokens": 384,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
+    },
+    "demo_10-elena-rostova:16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537:C7": {
+      "candidateId": "demo_10-elena-rostova",
+      "scorecardHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "flipCriterionId": "C7",
+      "screenKit": {
+        "questions": [
+          {
+            "text": "Could you walk me through your recent hands-on coding work, specifically highlighting your active development commits and production code delivery over the past year?",
+            "criterionId": "C7",
+            "listenFor": "Specific recent dates, repositories, or shipped deliverables demonstrating active hands-on coding rather than purely oversight."
+          },
+          {
+            "text": "Can you describe the LLM lead-scoring service you designed in TypeScript and Next.js, and how it handles inputs from web intake forms?",
+            "criterionId": "C1",
+            "listenFor": "Concrete architecture details regarding the LLM service, handling of structured data, and integration with Next.js."
+          },
+          {
+            "text": "How do you typically approach autonomy and collaboration when operating as an independent software architect and consultant in remote environments?",
+            "criterionId": "C4",
+            "listenFor": "Examples of independent delivery, async communication habits, and managing end-to-end features without heavy oversight."
+          }
+        ],
+        "outreachDraft": "Hi Elena, thanks for sharing your background in TypeScript web applications, CRM workflow integrations, and LLM classification prototypes. We are currently scheduling brief introductory screens for the AI-First Full-Stack Engineer role and would love to chat with you about your experience building the lead qualification prototype and CRM sync architecture. Let us know if you have some availability next week for a quick 10-minute chat!"
+      },
+      "traces": [
+        {
+          "stage": "screen_kit",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1664,
+          "inputTokens": 1342,
+          "outputTokens": 327,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "screen-kit-v1"
+        }
+      ]
     }
   },
   "traces": [

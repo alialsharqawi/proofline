@@ -1,5 +1,11 @@
 import recordedDemo from '@/fixtures/demo/recorded-demo.json';
-import type { Posting, Region, Scorecard, TraceStage } from '@/lib/schemas';
+import type {
+  Posting,
+  Region,
+  Scorecard,
+  ScreenKit,
+  TraceStage,
+} from '@/lib/schemas';
 
 export type RecordedDemoPostings = {
   scorecardHash: string;
@@ -10,6 +16,28 @@ export type RecordedDemoPostings = {
     rewritten: Partial<Record<Region, TraceStage[]>>;
   };
 };
+
+export type RecordedDemoScreenKitEntry = {
+  candidateId: string;
+  scorecardHash: string;
+  flipCriterionId: string | null;
+  screenKit: ScreenKit;
+  traces: TraceStage[];
+};
+
+/**
+ * Safely extracts additive `screenKits` fixture data from `recorded-demo.json`.
+ */
+export function getRecordedDemoScreenKits(): Record<
+  string,
+  RecordedDemoScreenKitEntry
+> {
+  const maybe = (
+    recordedDemo as { screenKits?: Record<string, RecordedDemoScreenKitEntry> }
+  ).screenKits;
+  if (!maybe || typeof maybe !== 'object') return {};
+  return maybe;
+}
 
 /**
  * Safely extracts additive `postings` fixture data from `recorded-demo.json`
