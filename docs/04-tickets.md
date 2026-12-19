@@ -109,3 +109,17 @@ In this order, each as its own commit; stop at any point:
 - **Commit:** `docs: add readme with architecture, build process, and known limitations`
 
 > **If behind schedule, cut in this order:** T8 entirely → the source-text drawer (keep chips) → Proof Lens animation → Print PDF (keep Copy Markdown) → HN line. **Never cut:** the demo loader, dealbreaker semantics, quote verification, standalone Posting.
+
+---
+
+## Buildathon Execution Priority & Cutoff (Dec 19, 2026)
+- **Hard deadline:** Sunday, Dec 20, 2026, **10:00 AM IST = 06:30 AM EET (Cairo)**. Ignore Unstop's live countdown widget bug (+3h 30m offset), `EEST` typo, and conflicting template dates (`Friday 6 PM IST`, `Saturday 20 Dec`).
+- **Target code freeze:** **~03:00–03:30 AM EET** to preserve ~3h for video recording, upload, Incognito QA, and Unstop submission.
+- **Priority sequence:**
+  1. **`T4` (`#4`, GitHub Verifier):** Keep scope tight and clean (SSRF guard + `github-snapshots.json` + `rate_limited`/`claim_only` fallback) — avoid over-engineering.
+  2. **`T5` (`#5`, `Review` + `Proof Lens` + `Flip Conditions` + 12-candidate clickable demo pool):** Required to visually satisfy the official Core Feature (*"with clear reasoning for each pick"*) without manual uploads.
+  3. **`T6` (`#6`, `2 Posting` + platform recommendations):** **MANDATORY / NON-NEGOTIABLE** official Additional Feature.
+  4. **`T7` (`#7`, `Brief` + `Eval`):** **Simplifiable** if nearing code freeze (keep concise `Brief` + automated test/eval summary instead of a heavy Eval UI).
+  5. **`#11` (UI polish):** Already carries live-screenshot catch comments for `1 Role` and `3 Screen`.
+  6. **Final Release / Docs:** Create `README.md` (5 required sections) + final `Solution Write-up` + Incognito checks + video upload + submission.
+- **Quota note:** Dual Antigravity pools (`Gemini 5h` resets ~6:53 PM EET with ~75% weekly remaining; `Claude/GPT` weekly resets ~7:23 PM EET). Single-agent execution only; prefer `Medium` models for routine tasks.
