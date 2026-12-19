@@ -5,6 +5,7 @@ Read these before changing architecture or scope:
 - `docs/02-decisions.md` — Locked architecture, `P0`/`P1` scope, Google AI Studio privacy/rate-limit notes, and trade-offs.
 - `docs/03-spec.md` — Pinned package versions, Zod schemas, deterministic engine formulas, API contracts, security guards, and fixture blueprint.
 - `docs/04-tickets.md` — Vertical-slice tickets (`T1`–`T9`) and per-ticket Done gates.
+- `docs/05-engineering-log.md` — Living engineering mindset, Mermaid SDLC diagram, append-only challenge/fix log, Ticket Audit Trail, and demo cheat sheet.
 
 ## LLM SDK Contract (`ai@7.1.15` + `@ai-sdk/google@4.0.146`)
 - **Required structured-output pattern (only allowed LLM call pattern):**
@@ -45,7 +46,12 @@ Read these before changing architecture or scope:
     - `npx vercel logs --environment production --since 15m` (check `npx vercel logs --help` before adding flags)
   - Never run `npx vercel env pull` into tracked files, and never print, read aloud, or commit `.env.local` or `VERCEL_OIDC_TOKEN` (`.vercel` and `.env*` except `.env.example` stay gitignored).
 - **HTTP smoke checks:** Run targeted `curl` checks against local `next start` or prod (`https://proofline-blush.vercel.app`). Keep live LLM pings (`GET /api/health?ping=1`) to **1 shot per check** to conserve Google AI Studio free-tier RPD.
-- **Browser UI checks (Ticket 2+):** Use isolated headless Playwright Chromium for UI, console-error, and Network-tab verification (never attach to or touch the user's Brave browser).
+- **Browser UI checks (Ticket 2+):** Use isolated headless Playwright Chromium for UI, console-error, and Network-tab verification (never attach to or touch the user's Brave browser). Keep UI checks quota-safe: run local mocked headless Playwright Chromium (0 RPD) first, then run minimal targeted live checks only where needed.
+
+## Branch, PR & Engineering Log Workflow (`T3`–`T9`)
+- `T1` (`#1`) and `T2` (`#2`) were committed directly to `main` during initial bootstrap.
+- Starting with `T3` through `T9`, every ticket MUST run on a short feature branch (`feat/t<N>-<slug>`), open a Pull Request against `main` with `Closes #<issue>`, and squash-merge into `main` so Vercel auto-deploys cleanly.
+- Before closing or merging each ticket, append a concise 3–5 line entry to `docs/05-engineering-log.md` (`Challenge / Root Cause / Fix & Metric / Commit or PR`) and update its row in the **Ticket Audit Trail** table.
 
 ## Ticket Done Gate
 Before committing any ticket:
