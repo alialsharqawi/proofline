@@ -1,10 +1,12 @@
 'use client';
 
 import { Badge } from '@/components/ui/badge';
+import { formatWorkflowTracePill } from '@/lib/engine/intake-display';
 import type { TraceStage } from '@/lib/schemas';
 
 export function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
   if (!trace) return null;
+  const pill = formatWorkflowTracePill(trace);
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs">
       {trace.model && (
@@ -18,10 +20,9 @@ export function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
       <Badge
         variant="outline"
         className="border-border bg-surface-subtle font-mono text-[11px] tabular-nums text-muted-foreground"
+        title={pill.title}
       >
-        {trace.cache === 'fixture'
-          ? 'fixture · $0'
-          : `${trace.latencyMs} ms · ${trace.cache}`}
+        {pill.text}
       </Badge>
       {trace.fallbackReason && (
         <Badge

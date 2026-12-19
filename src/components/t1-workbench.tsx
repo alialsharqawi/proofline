@@ -235,7 +235,7 @@ export function T1Workbench() {
       </header>
 
       <Alert>
-        <AlertTitle>Privacy Notice (Google AI Studio)</AlertTitle>
+        <AlertTitle>Privacy notice (Google AI Studio)</AlertTitle>
         <AlertDescription>
           Live AI calls use Google AI Studio, which has tier rate limits and
           provider content-handling policies. Please do not upload real personal

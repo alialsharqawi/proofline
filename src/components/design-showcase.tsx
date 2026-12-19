@@ -334,7 +334,7 @@ export function DesignShowcase() {
               {TYPE_SCALE.map((row) => (
                 <div
                   key={row.role}
-                  className="grid gap-2 px-5 py-4 md:grid-cols-[230px_1fr] md:items-baseline"
+                  className="grid gap-2 px-5 py-4 md:grid-cols-[280px_1fr] md:items-baseline"
                 >
                   <div>
                     <div className="text-xs font-semibold text-foreground">

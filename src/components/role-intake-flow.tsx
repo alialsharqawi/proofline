@@ -11,10 +11,12 @@ import {
   Plus,
   RefreshCw,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Trash2,
   Unlock,
 } from 'lucide-react';
+import { TraceBadge } from '@/components/trace-badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,12 +30,16 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import type { ApiEnvelope } from '@/lib/api/envelope';
 import { useElapsedSeconds } from '@/lib/client/use-elapsed-seconds';
+import {
+  deriveConflictTopic,
+  extractConfirmedConstraints,
+  formatRoleFamilyLabel,
+} from '@/lib/engine/intake-display';
 import type {
   Criterion,
   HealthData,
   Intake,
   Scorecard,
-  TraceStage,
 } from '@/lib/schemas';
 import { useProoflineStore } from '@/store/use-proofline-store';
 
@@ -54,34 +60,63 @@ const SOURCE_LABELS: Record<Criterion['source'], string> = {
   framing_answer: 'Framing Q',
 };
 
-function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
-  if (!trace) return null;
+function IntakeSkeletonCard() {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 text-xs">
-      {trace.model && (
-        <Badge
-          variant="outline"
-          className="border-trace-border bg-trace/70 font-mono text-[11px] tabular-nums text-trace-ink"
-        >
-          {trace.model}
-        </Badge>
-      )}
-      <Badge
-        variant="outline"
-        className="border-border bg-surface-subtle font-mono text-[11px] tabular-nums text-muted-foreground"
-      >
-        {trace.latencyMs} ms · {trace.cache}
-      </Badge>
-      {trace.fallbackReason && (
-        <Badge
-          variant="secondary"
-          className="h-auto max-w-full whitespace-normal break-words border border-trace-border bg-trace py-0.5 text-left text-[11px] text-trace-ink"
-          title={trace.fallbackReason}
-        >
-          Fallback to fast ({trace.fallbackReason})
-        </Badge>
-      )}
-    </div>
+    <Card
+      aria-busy="true"
+      aria-label="Loading Intake Reality-Check"
+      data-testid="intake-skeleton"
+      className="pl-stage-enter border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0"
+    >
+      <CardHeader className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="h-5 w-48 animate-pulse rounded bg-muted" />
+          <div className="h-5 w-28 animate-pulse rounded-full bg-muted" />
+          <div className="h-5 w-24 animate-pulse rounded-full bg-muted" />
+        </div>
+        <div className="h-3.5 w-3/4 animate-pulse rounded bg-muted/80" />
+      </CardHeader>
+      <CardContent className="space-y-5">
+        <div className="h-20 w-full animate-pulse rounded-lg border border-border bg-surface-subtle" />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="space-y-2.5">
+            <div className="h-4 w-44 animate-pulse rounded bg-muted" />
+            <div className="h-24 animate-pulse rounded-lg border border-border bg-surface-subtle" />
+            <div className="h-24 animate-pulse rounded-lg border border-border bg-surface-subtle" />
+          </div>
+          <div className="space-y-2.5">
+            <div className="h-4 w-36 animate-pulse rounded bg-muted" />
+            <div className="h-24 animate-pulse rounded-lg border border-border bg-surface-subtle" />
+            <div className="h-24 animate-pulse rounded-lg border border-border bg-surface-subtle" />
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ScorecardSkeletonCard() {
+  return (
+    <Card
+      aria-busy="true"
+      aria-label="Loading Anchored Scorecard"
+      data-testid="scorecard-skeleton"
+      className="pl-stage-enter border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0"
+    >
+      <CardHeader className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="h-5 w-56 animate-pulse rounded bg-muted" />
+          <div className="h-5 w-24 animate-pulse rounded-full bg-muted" />
+        </div>
+        <div className="h-3.5 w-2/3 animate-pulse rounded bg-muted/80" />
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div className="h-16 w-full animate-pulse rounded-lg border border-border bg-surface-subtle" />
+        <div className="h-16 w-full animate-pulse rounded-lg border border-border bg-surface-subtle" />
+        <div className="h-16 w-full animate-pulse rounded-lg border border-border bg-surface-subtle" />
+        <div className="h-16 w-full animate-pulse rounded-lg border border-border bg-surface-subtle" />
+      </CardContent>
+    </Card>
   );
 }
 
@@ -233,6 +268,10 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
     ? scorecard.criteria.some((c) => !c.dealbreaker && c.weight === 0)
     : false;
   const needsNormalization = weightSum !== 100 || hasInvalidNonGateZero;
+  const confirmedConstraints = extractConfirmedConstraints({
+    hmNotes,
+    scorecard,
+  });
 
   return (
     <div className="flex flex-col gap-6">
@@ -402,8 +441,9 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
       </Card>
 
       {/* Step 2: Reality-Check Card + 3 Framing Questions */}
+      {intakeLoading && !intake && <IntakeSkeletonCard />}
       {intake && (
-        <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+        <Card className="pl-stage-enter border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -414,8 +454,8 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                 <Badge variant="secondary">
                   {SENIORITY_LABELS[intake.seniority]}
                 </Badge>
-                <Badge variant="outline" className="font-mono text-xs">
-                  {intake.roleFamily}
+                <Badge variant="outline" className="font-sans text-xs">
+                  {formatRoleFamilyLabel(intake.roleFamily)}
                 </Badge>
               </div>
               <CardDescription className="mt-1">
@@ -479,7 +519,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                       >
                         <div className="mb-1.5 flex items-center justify-between gap-2">
                           <span className="font-semibold text-foreground">
-                            Conflict {idx + 1}
+                            {deriveConflictTopic(conflict, idx)}
                           </span>
                           <Badge
                             variant="outline"
@@ -546,6 +586,54 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     ))}
                   </div>
                 )}
+
+                <div
+                  data-testid="confirmed-constraints"
+                  className="mt-1.5 flex flex-col gap-2"
+                >
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+                    <ShieldCheck className="size-4 text-primary" />
+                    Confirmed Constraints &amp; Explicit Dealbreakers (
+                    {confirmedConstraints.length})
+                  </h3>
+                  {confirmedConstraints.length === 0 ? (
+                    <p className="rounded-lg border border-border bg-surface-subtle p-3 text-xs text-muted-foreground">
+                      No explicit non-conflicting constraints extracted from
+                      hiring manager notes yet.
+                    </p>
+                  ) : (
+                    <div className="flex flex-col gap-2">
+                      {confirmedConstraints.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className={`rounded-lg border p-3 text-xs ${
+                            item.kind === 'dealbreaker'
+                              ? 'border-gate-border bg-gate/55'
+                              : 'border-evidence-border bg-evidence/45'
+                          }`}
+                        >
+                          <div className="mb-1 flex items-center gap-2">
+                            <Badge
+                              variant="outline"
+                              className={`text-[10px] uppercase tracking-wider ${
+                                item.kind === 'dealbreaker'
+                                  ? 'border-gate-border bg-card text-gate-ink'
+                                  : 'border-evidence-border bg-card text-evidence-ink'
+                              }`}
+                            >
+                              {item.kind === 'dealbreaker'
+                                ? 'Dealbreaker'
+                                : 'Constraint'}
+                            </Badge>
+                          </div>
+                          <p className="leading-relaxed text-foreground">
+                            {item.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -667,9 +755,10 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
       )}
 
       {/* Step 3: Scorecard Editor & Lock */}
+      {scorecardLoading && !scorecard && <ScorecardSkeletonCard />}
       {scorecard && (
         <Card
-          className={`border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0 ${
+          className={`pl-stage-enter border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0 ${
             isLocked ? 'border-evidence-border' : 'border-border'
           }`}
         >
@@ -955,7 +1044,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                       </button>
 
                       {anchorsOpen && (
-                        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                        <div className="pl-stage-enter mt-2 grid gap-2 sm:grid-cols-2">
                           {(['a0', 'a1', 'a2', 'a3'] as const).map(
                             (anchorKey, level) => (
                               <div
