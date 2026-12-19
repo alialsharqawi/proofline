@@ -1,0 +1,46 @@
+{
+  "name": "proofline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fixtures:make": "node scripts/make-fixtures.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4.0.146",
+    "@base-ui/react": "^1.10.0",
+    "ai": "7.1.15",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "fastest-levenshtein": "1.0.16",
+    "ipaddr.js": "2.5.0",
+    "lucide-react": "^1.94.0",
+    "lz-string": "1.5.0",
+    "mammoth": "1.13.1",
+    "next": "16.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0",
+    "unpdf": "3.1.0",
+    "zod": "4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "docx": "^9.0.0",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "5.1.2"
+  }
+}
