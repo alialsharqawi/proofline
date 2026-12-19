@@ -1,0 +1,101 @@
+{
+  "https://github.com/lanternfield-demo/lead-router-agent": {
+    "url": "https://github.com/lanternfield-demo/lead-router-agent",
+    "kind": "github_repo",
+    "verdict": "verified_in_artifact",
+    "reasons": [
+      "Original non-fork repository with 5 recent owner commits.",
+      "README documentation and automated test files detected.",
+      "Primary language TypeScript matches claimed stack."
+    ],
+    "signals": {
+      "fork": false,
+      "ownerCommitsInLast5": 5,
+      "hasReadme": true,
+      "hasTests": true,
+      "primaryLanguage": "TypeScript",
+      "pushedAt": "2026-11-18T14:22:00Z",
+      "languageMatch": true,
+      "httpStatus": 200
+    },
+    "cache": "snapshot"
+  },
+  "https://devon-okafor.example.com": {
+    "url": "https://devon-okafor.example.com",
+    "kind": "web",
+    "verdict": "reachable",
+    "reasons": [
+      "Snapshot verified portfolio URL responded HTTP 200."
+    ],
+    "signals": {
+      "fork": null,
+      "ownerCommitsInLast5": null,
+      "hasReadme": null,
+      "hasTests": null,
+      "primaryLanguage": null,
+      "pushedAt": null,
+      "languageMatch": null,
+      "httpStatus": 200
+    },
+    "cache": "snapshot"
+  },
+  "https://github.com/lanternfield-priya": {
+    "url": "https://github.com/lanternfield-priya",
+    "kind": "github_profile",
+    "verdict": "profile_only",
+    "reasons": [
+      "GitHub profile link summarizes 6 non-fork repos (TypeScript, Python, SQL); last push 2026-11-10.",
+      "Profile links are never marked verified_in_artifact or contradiction."
+    ],
+    "signals": {
+      "fork": null,
+      "ownerCommitsInLast5": null,
+      "hasReadme": null,
+      "hasTests": null,
+      "primaryLanguage": "TypeScript",
+      "pushedAt": "2026-11-10T09:15:00Z",
+      "languageMatch": null,
+      "httpStatus": 200
+    },
+    "cache": "snapshot"
+  },
+  "https://github.com/lanternfield-demo/ai-automation-fork": {
+    "url": "https://github.com/lanternfield-demo/ai-automation-fork",
+    "kind": "github_repo",
+    "verdict": "contradiction",
+    "reasons": [
+      "Repository is a fork with 0 owner commits in the last 5 commits.",
+      "Contradicts claim of building the automation repository from scratch."
+    ],
+    "signals": {
+      "fork": true,
+      "ownerCommitsInLast5": 0,
+      "hasReadme": true,
+      "hasTests": false,
+      "primaryLanguage": "Python",
+      "pushedAt": "2025-08-03T11:40:00Z",
+      "languageMatch": null,
+      "httpStatus": 200
+    },
+    "cache": "snapshot"
+  },
+  "https://github.com/lanternfield-demo/stealth-ai-engine": {
+    "url": "https://github.com/lanternfield-demo/stealth-ai-engine",
+    "kind": "github_repo",
+    "verdict": "claim_only",
+    "reasons": [
+      "Repository is not publicly inspectable (HTTP 404 or private)."
+    ],
+    "signals": {
+      "fork": null,
+      "ownerCommitsInLast5": null,
+      "hasReadme": null,
+      "hasTests": null,
+      "primaryLanguage": null,
+      "pushedAt": null,
+      "languageMatch": null,
+      "httpStatus": 404
+    },
+    "cache": "snapshot"
+  }
+}

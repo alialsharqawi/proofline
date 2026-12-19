@@ -84,6 +84,12 @@ flowchart LR
 - **Rules & form audit:** Recorded the Unstop video-length conflict (`1–2 min` in WhatsApp + Timeline vs. `3–5 min` in the submission form remark), confirmed Round 2 is `Demo & Technical Discussion`, elevated `T6` (`2 Posting`) to mandatory `P0`, documented the stateless + browser-side storage trade-off (`localStorage` in current code, PostgreSQL migration path), and locked AI-tool disclosure + `.agents/` separation.
 - **Branch / PR:** `docs/buildathon-handoff-sync`
 
+### `T4` · SSRF-guarded Proof-of-Work verifier, GitHub short-circuit & snapshot fixtures
+- **Challenge:** Needed verifiable artifact checks (GitHub repos/profiles + general portfolio URLs) without exposing server-side SSRF/DNS-rebinding vectors, hitting GitHub API rate limits on demo URLs, or tainting unrelated scoring criteria on contradictions.
+- **Root Cause:** Candidate URLs can point to private/metadata IPs (incl. IPv4-mapped or transition IPv6 like NAT64/6to4), redirect to internal hosts, or trigger missing `User-Agent` `403`s, `409` empty-commit errors, or oversized `/readme` bodies on GitHub's REST API.
+- **Fix & Metric:** Built headless `T4`: `LinkVerdictSchema` + `VerifyLinksRequestSchema` (`src/lib/schemas.ts`), `isPublicIp`/`checkWebUrl` (`src/lib/security/ssrf.ts` using `ipaddr.js@2.5.0`, rejecting IPv6 transition prefixes outright, pinned `dns.lookup` handling both `opts.all` and single callbacks, literal-IP validation before `https.request`, SNI guard, single shared 3s deadline across redirects and `HEAD`→ranged `GET`), `inspectGitHubLink` (`src/lib/security/github.ts` with `User-Agent: proofline-verifier`, `403`/`404`/`429` short-circuit, `409` empty repo handling, top-level author/committer login match, HTTP-200 README check, 256 KB streaming cap), `src/fixtures/github-snapshots.json` covering all 5 demo URLs, `applyLinkVerdicts` (`src/lib/engine/artifacts.ts`, criterion-scoped precedence `contradiction > verified_in_artifact > claim_only`), and `POST /api/verify-links` (returns `ok: true` with `verdict: 'blocked'` per SSRF target). Verified `20/20` Vitest suites (`92/92` tests), `typecheck`, and `next build` cleanly.
+- **Branch / PR:** `feat/t4-proof-of-work` (`Closes #4`)
+
 ---
 
 ## 3. Ticket Audit Trail (`T1`–`T9`)
@@ -93,7 +99,7 @@ flowchart LR
 | `T1` Scaffold, live deploy & risk proof | [#1](https://github.com/alialsharqawi/proofline/issues/1) (Closed) | `main` (bootstrap) | `d962124`, `dad5692`, `54b5d8e`, `c33c1d3` | `GET /api/health` green on Vercel (`keyConfigured: true`); 4/4 parser fixtures passed (`unpdf`, `mammoth`, scanned paste fallback, dedup); `fast` ping `~0.56s`. |
 | `T2` Intake Reality-Check → locked Scorecard | [#2](https://github.com/alialsharqawi/proofline/issues/2) (Closed) | `main` (bootstrap) | `fe148b9` | `8/8` test files (`40/40` tests); prod `dpl_6r9CKGcMWDcBr2jjY2YA6iGMA9dX` (`Ready`); live `intake` `12,229 ms` (Unicorn Alert + 4 conflicts) & `scorecard` `17,238 ms` (7 criteria, sum 100); hash `a391cbf760e73d91…`; `0` console/request errors. |
 | `T3` Scoring engine + batch queue + ranked list | [#3](https://github.com/alialsharqawi/proofline/issues/3) (Closed) | `feat/t3-scoring-engine` / PR [#12](https://github.com/alialsharqawi/proofline/pull/12) | `51f8eb5` | `16/16` test files (`70/70` tests); 2-pass `/api/score` + blind entailment + `verifyQuote` (`0.90` Levenshtein); 12 synthetic personas; Playwright batch (`01–04` + `429` retry + scanned paste recovery, `0` errors, `0px` overflow). |
-| `T4` Proof-of-Work engine (links + SSRF) | [#4](https://github.com/alialsharqawi/proofline/issues/4) | Pending | Pending | Pending |
+| `T4` Proof-of-Work engine (links + SSRF) | [#4](https://github.com/alialsharqawi/proofline/issues/4) | `feat/t4-proof-of-work` (PR pending) | Pending | `20/20` test files (`92/92` tests); SSRF guard + GitHub short-circuit verifier + 5 snapshot URLs + `applyLinkVerdicts` + `POST /api/verify-links` (`typecheck` & `build` green). |
 | `T5` Decision-Story Review + Impact Map + Flip + Calibration + demo | [#5](https://github.com/alialsharqawi/proofline/issues/5) | Pending | Pending | Pending |
 | `T6` Posting Studio + Pool Diagnostics | [#6](https://github.com/alialsharqawi/proofline/issues/6) | Pending | Pending | Pending |
 | `T7` Screen Kit + HM Brief + Trace + pre-cached Eval | [#7](https://github.com/alialsharqawi/proofline/issues/7) | Pending | Pending | Pending |
@@ -126,7 +132,8 @@ Most resume tools take a PDF and spit out a magic `Match 84%` with a two-line su
 2. **What happens on corrupt PDFs or GitHub rate limits during a live demo?** Local `$0` duplicate stop, inline paste recovery for unreadable scans, and `github-snapshots.json` / `rate_limited` (`claim_only`) fallback for GitHub links.
 3. **How do you prevent flattery from buzzwords like *"rockstar"*?** Upfront rewrite into testable criteria during Intake, verbatim quote verification in code (`verifyQuote`), and a blind entailment second pass stripped of candidate name and score.
 
-### Video Target & Conflict Note
-- **Length conflict:** WhatsApp + Timeline state **`1–2 min` presenting yourself and your solution**; the Unstop submission form remark says **`3–5 min`**.
-- **Safe default unless organizers confirm otherwise:** **`1:50–1:55 min`**, presenting Ali on camera (intro or PiP), uploaded as YouTube Unlisted (`anyone with link`).
+### Video Target & Clarifications
+- **Resolved WhatsApp clarification (Issue `#14`, Dec 19, 17:23–17:24 EET):** **`1–5 min` videos are all accepted** (*"Keep it crisp: introduce yourself, explain your approach, and show your app working"*).
+- **Camera & format:** Camera is **optional** (skipping camera does not lose points as long as the approach is explained clearly). Simple screen recording with voice is sufficient; no editing required. Upload as YouTube Unlisted (`anyone with link`).
+- **Deadline assumption:** Organizer deadline reply still pending as of 17:25 EET — keep assuming **Sun Dec 20, `10:00 AM IST` / `06:30 AM EET`** until confirmed otherwise.
 - **Ranking disclaimer:** Do NOT promise a fixed `#1` candidate order (`Devon` vs. `Nadia` variance across live runs due to scorecard hash changes and/or `gemini-3.5-flash-lite` variance).
