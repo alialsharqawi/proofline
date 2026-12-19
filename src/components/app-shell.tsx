@@ -12,6 +12,7 @@ import {
   LockedScorecardSummary,
   PostingUnlockedView,
 } from '@/components/locked-step-views';
+import { ReviewWorkbench } from '@/components/review/review-workbench';
 import { RoleIntakeFlow } from '@/components/role-intake-flow';
 import { RankedCandidatesCard } from '@/components/screen/ranked-candidates-card';
 import { ScreenBatchView } from '@/components/screen/screen-batch-view';
@@ -46,7 +47,7 @@ export function AppShell() {
     persistWarning,
     hasHydrated,
     setActiveStep,
-    loadRoleFixture,
+    loadSampleDemo,
     setPersistWarning,
   } = useProoflineStore();
 
@@ -244,7 +245,11 @@ export function AppShell() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button size="lg" onClick={loadRoleFixture}>
+                <Button
+                  size="lg"
+                  data-testid="run-sample-demo-btn"
+                  onClick={loadSampleDemo}
+                >
                   <Sparkles className="size-4" />
                   Run sample demo
                 </Button>
@@ -258,9 +263,9 @@ export function AppShell() {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Sample demo loads the fictional{' '}
+                Loads the pre-recorded 12-candidate fictional{' '}
                 <strong className="text-foreground">Lanternfield Growth</strong>{' '}
-                AI-First Full-Stack Engineer role into Intake Reality-Check.
+                demo directly into Review at $0 (zero live LLM calls).
               </p>
             </div>
 
@@ -312,17 +317,20 @@ export function AppShell() {
           <ScreenBatchView scorecard={scorecard} health={health} />
         )}
 
-        {(displayedStep === 'review' || displayedStep === 'brief') &&
-          scorecard &&
-          scoredCount >= 1 && (
-            <div className="flex flex-col gap-5">
-              <LockedScorecardSummary scorecard={scorecard} />
-              <RankedCandidatesCard
-                scorecard={scorecard}
-                candidates={candidates}
-              />
-            </div>
-          )}
+        {displayedStep === 'review' && scorecard && scoredCount >= 1 && (
+          <ReviewWorkbench scorecard={scorecard} candidates={candidates} />
+        )}
+
+        {displayedStep === 'brief' && scorecard && scoredCount >= 1 && (
+          <div className="flex flex-col gap-5">
+            <LockedScorecardSummary scorecard={scorecard} />
+            <RankedCandidatesCard
+              scorecard={scorecard}
+              candidates={candidates}
+              showOpenReviewCta
+            />
+          </div>
+        )}
       </main>
 
       <footer className="mt-8 border-t border-border bg-card/60 py-5">

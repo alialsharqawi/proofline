@@ -8,7 +8,7 @@ Full-stack TypeScript engineer with 5 years of production experience shipping Ne
 
 EXPERIENCE
 Senior Product Engineer — Northstar Field Ops (Remote) | 2023-04 to present
-- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript, cutting manual triage time by 64% across 18 local service clients.
+- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript (https://github.com/lanternfield-demo/lead-router-agent), cutting manual triage time by 64% across 18 local service clients.
 - Owned production LLM classification and structured extraction service handling 42,000 inbound leads per month with schema validation, deterministic fallback routing, and weekly eval regression checks.
 - Designed idempotent webhook sync pipelines across HubSpot, Twilio, and PostgreSQL with 99.8% delivery reliability and automated Slack anomaly alerts.
 - Built client attribution reporting dashboards in SQL and React showing weekly cost-per-qualified-lead across Google Ads and Meta paid campaigns.

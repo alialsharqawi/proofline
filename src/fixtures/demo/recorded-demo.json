@@ -1,0 +1,3070 @@
+{
+  "version": 1,
+  "recordedAt": "2026-12-19T17:14:14.881Z",
+  "asOf": "2026-12-01",
+  "jd": "AI-First Full-Stack Engineer — Lanternfield Growth\n\nAbout Lanternfield Growth:\nLanternfield Growth is a 14-person growth agency running lead generation, paid acquisition, and CRM automation for local financial-services and home-services firms across North America.\n\nAbout the Role:\nWe are looking for a junior-friendly rockstar full-stack builder who can own our AI workflows, client lead-routing pipelines, and internal reporting tools. You will work directly with account leads and engineering in a fast-paced self-starter environment.\n\nRequirements:\n- 6+ years of production full-stack software engineering experience with TypeScript, Next.js, and Node.js APIs\n- 5+ years building and shipping production LLM features, AI agents, and prompt evaluation workflows\n- Proven track record building CRM integrations, webhooks, and workflow automations (HubSpot, Salesforce, Zapier/n8n, or custom APIs)\n- Strong SQL and marketing attribution reporting skills\n- Bachelor's degree in Computer Science or equivalent required\n- Strong communication skills and culture fit with a small agency team\n\nLocation & Work Style:\nRemote-first role with occasional in-office collaboration days at our Austin, TX hub.\n\nWhat You Will Work On:\n- Lead Routing: qualify and route inbound client leads in real time using LLM classification and CRM webhooks\n- Campaign Ops: keep ad-platform, landing-page, and CRM webhook syncs reliable across client accounts\n- Client Reporting: maintain TypeScript and SQL attribution dashboards showing pipeline conversion\n- Internal AI Tools: build small internal AI helpers that cut manual QA and briefing work for account managers",
+  "hmNotes": "Slack dump from #hiring-eng (Sam, Head of Engineering):\n- Ignore the CS degree line in the JD — degree doesn't matter at all, we only care about shipped production work.\n- Real priority #1 is shipping reliable automations for lead routing, CRM webhooks, and practical LLM features in production. Don't need 5+ years of LLM experience (almost nobody has that) or strictly 6+ years overall — a strong mid/senior builder who ships end-to-end in a small remote team is ideal.\n- We are 100% remote — nobody goes into Austin (that in-office line was left over from an old template). What we actually require is >= 4 h daily overlap with US Eastern business hours.\n- Nice to have: SQL/attribution reporting and growth/marketing agency familiarity, not dealbreakers.\n- Hard dealbreaker: candidate must have written hands-on production code within the last 2 years (not purely VP/director oversight without recent shipping).",
+  "intake": {
+    "roleTitle": "AI-First Full-Stack Engineer",
+    "roleFamily": "software_engineering",
+    "seniority": "senior",
+    "conflicts": [
+      {
+        "jdSays": "Bachelor's degree in Computer Science or equivalent required",
+        "realitySays": "HM states degree doesn't matter at all; focus is strictly on shipped production work.",
+        "severity": "medium",
+        "suggestedResolution": "Remove the degree requirement from the JD to avoid filtering out self-taught or non-CS senior talent."
+      },
+      {
+        "jdSays": "6+ years full-stack and 5+ years building production LLM features.",
+        "realitySays": "HM notes 5+ years LLM is unrealistic and 6+ total is flexible; priority is reliable automation shipping.",
+        "severity": "high",
+        "suggestedResolution": "Update JD to 3-5 years full-stack and 1-2 years LLM experience to align with market reality and HM needs."
+      },
+      {
+        "jdSays": "Remote-first role with occasional in-office collaboration days at our Austin, TX hub.",
+        "realitySays": "HM confirms 100% remote with no office requirement; needs 4+ hours daily overlap with US Eastern time.",
+        "severity": "high",
+        "suggestedResolution": "Delete Austin office mention; specify the 4-hour US Eastern timezone overlap requirement."
+      },
+      {
+        "jdSays": "Junior-friendly rockstar... 6+ years of production experience.",
+        "realitySays": "HM seeks a strong mid/senior builder; 6+ years is a JD template error.",
+        "severity": "medium",
+        "suggestedResolution": "Remove 'junior-friendly' and 'rockstar' labels; anchor the role at the Senior level."
+      }
+    ],
+    "vagueClaims": [
+      {
+        "phrase": "rockstar",
+        "whyVague": "Subjective term that doesn't define technical proficiency or behavioral expectations.",
+        "sharperRewrite": "Engineer who has independently owned and deployed at least 3 production-grade LLM features."
+      },
+      {
+        "phrase": "fast-paced self-starter environment",
+        "whyVague": "Often code for 'lack of documentation' or 'unstructured processes'.",
+        "sharperRewrite": "Ability to define technical tasks from high-level business goals with minimal daily supervision."
+      },
+      {
+        "phrase": "culture fit",
+        "whyVague": "Prone to bias; doesn't describe the specific values or behaviors needed for the team.",
+        "sharperRewrite": "Alignment with agency values: high responsiveness to client needs and proactive communication of technical blockers."
+      }
+    ],
+    "unicornAlert": {
+      "triggered": true,
+      "reasons": [
+        "JD requires 5+ years of production LLM experience, which predates the mainstream availability of modern LLM APIs.",
+        "Contradictory leveling: 'junior-friendly' label paired with 6+ years of experience and specialized AI/CRM requirements.",
+        "Combines deep AI agent expertise with niche marketing attribution and CRM automation skills."
+      ],
+      "relaxSuggestion": "Lower LLM experience to 1-2 years, remove 'junior-friendly' branding, and prioritize CRM/automation reliability over specialized marketing attribution."
+    },
+    "framingQuestions": [
+      {
+        "id": "Q1",
+        "question": "Which is the primary dealbreaker: deep LLM agent expertise or reliable CRM/automation engineering?",
+        "whyItMatters": "The JD emphasizes AI, but HM notes suggest lead routing and CRM reliability are the actual top priorities.",
+        "options": [
+          "Deep LLM/Agent Expertise",
+          "Reliable CRM/Automation Engineering"
+        ],
+        "recommendedOption": "Reliable CRM/Automation Engineering"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the absolute minimum years of hands-on production experience required for this role?",
+        "whyItMatters": "The JD says 6+, the HM says 'don't need 6+', and 'junior-friendly' is also mentioned.",
+        "options": [
+          "2-3 years (Mid)",
+          "4-5 years (Senior)",
+          "6+ years (Staff)"
+        ],
+        "recommendedOption": "4-5 years (Senior)"
+      },
+      {
+        "id": "Q3",
+        "question": "How strict is the requirement for marketing attribution and SQL reporting knowledge?",
+        "whyItMatters": "HM listed this as a 'nice to have', but it occupies significant space in the JD requirements.",
+        "options": [
+          "Hard requirement (Gatekeeper)",
+          "Nice to have (Will train)",
+          "Not required"
+        ],
+        "recommendedOption": "Nice to have (Will train)"
+      }
+    ]
+  },
+  "framingAnswers": {
+    "Q1": "Reliable CRM/Automation Engineering",
+    "Q2": "4-5 years (Senior)",
+    "Q3": "Nice to have (Will train)"
+  },
+  "scorecard": {
+    "version": 1,
+    "roleTitle": "AI-First Full-Stack Engineer",
+    "roleFamily": "software_engineering",
+    "seniority": "senior",
+    "summary": "Hands-on remote full-stack builder owning production LLM lead-routing workflows, TypeScript/Next.js APIs, and CRM webhook integrations for Lanternfield Growth.",
+    "criteria": [
+      {
+        "id": "C1",
+        "name": "Shipped LLM features in production",
+        "description": "Has built and operated production LLM workflows (classification, extraction, routing, or eval checks) with real traffic rather than toy prototypes.",
+        "priority": "must",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 25,
+        "anchors": {
+          "a0": "No LLM experience or only theoretical coursework.",
+          "a1": "Prompt templates, RAG demos, or unshipped internal experiments only.",
+          "a2": "Shipped at least one LLM workflow into production with defined handling.",
+          "a3": "Owned production LLM service with structured outputs, fallbacks, evals, or measurable volume."
+        },
+        "source": "hm_notes"
+      },
+      {
+        "id": "C2",
+        "name": "TypeScript full-stack (Next.js/APIs)",
+        "description": "Builds production web apps, typed APIs, and database-backed services end-to-end with TypeScript, Next.js, and Node.js.",
+        "priority": "must",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 20,
+        "anchors": {
+          "a0": "No TypeScript, React, or Node.js backend delivery.",
+          "a1": "Frontend-only pages, templates, or minor endpoint edits.",
+          "a2": "Delivered full-stack TypeScript features and APIs in production.",
+          "a3": "Architected and scaled multi-tenant Next.js/Node APIs with automated testing."
+        },
+        "source": "jd"
+      },
+      {
+        "id": "C3",
+        "name": "Workflow automation & integrations",
+        "description": "Designs reliable CRM, ad-platform, and webhook automations (HubSpot, Salesforce, Zapier/n8n, or custom workers).",
+        "priority": "must",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 20,
+        "anchors": {
+          "a0": "No integration or workflow automation experience.",
+          "a1": "Basic contact forms or ad-hoc no-code triggers without reliability handling.",
+          "a2": "Built CRM webhooks and background automation workflows for live clients.",
+          "a3": "Owned idempotent multi-system webhook pipelines with retry queues, monitoring, and volume metrics."
+        },
+        "source": "hm_notes"
+      },
+      {
+        "id": "C4",
+        "name": "Ownership in small remote teams",
+        "description": "Ships autonomously end-to-end in small remote teams with clear US Eastern overlap (>= 4h daily).",
+        "priority": "must",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 15,
+        "anchors": {
+          "a0": "Only worked in heavily layered teams or with no remote ownership shown.",
+          "a1": "Executed scoped tickets under direct supervision without end-to-end ownership.",
+          "a2": "Owned features end-to-end in a small or remote engineering team.",
+          "a3": "Explicitly operated autonomously in an <=20-person remote team with >=4h US Eastern overlap."
+        },
+        "source": "hm_notes"
+      },
+      {
+        "id": "C5",
+        "name": "Data & reporting (SQL, attribution)",
+        "description": "Builds SQL reporting queries, client dashboards, or marketing attribution tracking views.",
+        "priority": "nice",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 10,
+        "anchors": {
+          "a0": "No SQL or analytics reporting evidence.",
+          "a1": "Basic spreadsheets or read-only dashboard consumption.",
+          "a2": "Built SQL queries or dashboards supporting business reporting.",
+          "a3": "Delivered production SQL attribution dashboards measuring pipeline or paid-campaign ROI."
+        },
+        "source": "jd"
+      },
+      {
+        "id": "C6",
+        "name": "Growth/marketing domain",
+        "description": "Familiarity with lead generation, paid acquisition funnels, or local agency client operations.",
+        "priority": "nice",
+        "dealbreaker": false,
+        "gateMin": 2,
+        "weight": 10,
+        "anchors": {
+          "a0": "No marketing, growth, or lead-gen domain exposure.",
+          "a1": "Built general websites or unrelated consumer apps.",
+          "a2": "Worked with CRM, ad platforms, or client funnels in a SaaS or agency context.",
+          "a3": "Shipped lead-gen, paid-acquisition, or attribution systems directly for local service or agency clients."
+        },
+        "source": "jd"
+      },
+      {
+        "id": "C7",
+        "name": "Hands-on coding in last 2 years",
+        "description": "Must have written hands-on production code within the last 2 years (not purely executive oversight).",
+        "priority": "must",
+        "dealbreaker": true,
+        "gateMin": 2,
+        "weight": 0,
+        "anchors": {
+          "a0": "Explicitly stopped writing hands-on code more than 2 years ago.",
+          "a1": "Unclear recency or undocumented dates on recent engineering work.",
+          "a2": "Recent individual-contributor shipping shown within the last 2 years.",
+          "a3": "Continuous hands-on production coding commits or delivery through 2025–2026."
+        },
+        "source": "hm_notes"
+      }
+    ],
+    "topPriorities": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "impactNodes": [
+      {
+        "id": "N1",
+        "label": "Lead Routing",
+        "workflow": "Qualify and route inbound client leads in real time using LLM classification and CRM webhooks.",
+        "criterionIds": [
+          "C3",
+          "C1"
+        ]
+      },
+      {
+        "id": "N2",
+        "label": "Campaign Ops",
+        "workflow": "Keep ad-platform, landing-page, and CRM webhook syncs reliable across client accounts.",
+        "criterionIds": [
+          "C3",
+          "C2"
+        ]
+      },
+      {
+        "id": "N3",
+        "label": "Client Reporting",
+        "workflow": "Maintain TypeScript and SQL attribution dashboards showing pipeline conversion.",
+        "criterionIds": [
+          "C5",
+          "C2"
+        ]
+      },
+      {
+        "id": "N4",
+        "label": "Internal AI Tools",
+        "workflow": "Build small internal AI helpers that cut manual QA and briefing work for account managers.",
+        "criterionIds": [
+          "C1",
+          "C4"
+        ]
+      }
+    ],
+    "lockedAt": "2026-12-01T12:00:00.000Z",
+    "hash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537"
+  },
+  "candidates": [
+    {
+      "id": "demo_01-nadia-haddad",
+      "filename": "01-nadia-haddad.txt",
+      "status": "scored",
+      "parse": {
+        "text": "NADIA HADDAD\nAI-First Full-Stack Engineer | Remote (UTC+2, 5h daily US Eastern overlap)\nEmail: nadia.haddad@example.com | Phone: +1 (415) 555-0142\nGitHub: https://github.com/lanternfield-demo/lead-router-agent\n\nSUMMARY\nFull-stack TypeScript engineer with 5 years of production experience shipping Next.js web applications, CRM webhook automations, and structured LLM workflows end-to-end inside 8-to-15 person fully remote teams.\n\nEXPERIENCE\nSenior Product Engineer — Northstar Field Ops (Remote) | 2023-04 to present\n- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript (https://github.com/lanternfield-demo/lead-router-agent), cutting manual triage time by 64% across 18 local service clients.\n- Owned production LLM classification and structured extraction service handling 42,000 inbound leads per month with schema validation, deterministic fallback routing, and weekly eval regression checks.\n- Designed idempotent webhook sync pipelines across HubSpot, Twilio, and PostgreSQL with 99.8% delivery reliability and automated Slack anomaly alerts.\n- Built client attribution reporting dashboards in SQL and React showing weekly cost-per-qualified-lead across Google Ads and Meta paid campaigns.\n\nFull-Stack Engineer — Brightloop Studio (Remote) | 2021-01 to 2023-03\n- Shipped multi-tenant Next.js and Node.js APIs serving 12,000 monthly active users for SMB marketing teams.\n- Integrated Zapier, Stripe webhooks, and custom TypeScript background workers to automate client onboarding sequences and campaign status notifications.\n- Wrote automated test suites in Vitest and Playwright covering 85% of lead-intake and billing workflows.\n\nSELECTED OPEN-SOURCE ARTIFACT\n- lead-router-agent (https://github.com/lanternfield-demo/lead-router-agent): TypeScript lead qualification agent and CRM webhook worker with Zod schemas, retry queues, README architecture docs, and Vitest unit tests.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "nadia.haddad@example.com",
+          "phoneKey": "4155550142",
+          "textHash": "5daabef80427127fa76d79400da6fdf0a7a4d12c2c7b562d2b5a755c253dc006"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Nadia Haddad",
+            "headline": "AI-First Full-Stack Engineer",
+            "yearsExperience": 5,
+            "location": "Remote (UTC+2, 5h daily US Eastern overlap)",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Owned production LLM classification and structured extraction service handling 42,000 inbound leads per month with schema validation, deterministic fallback routing, and weekly eval regression checks.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned a production LLM service with structured outputs, fallbacks, evals, and high monthly volume."
+            },
+            {
+              "criterionId": "C2",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Shipped multi-tenant Next.js and Node.js APIs serving 12,000 monthly active users for SMB marketing teams. ... Wrote automated test suites in Vitest and Playwright covering 85% of lead-intake and billing workflows.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Architected and scaled multi-tenant Next.js and Node APIs with automated testing."
+            },
+            {
+              "criterionId": "C3",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Designed idempotent webhook sync pipelines across HubSpot, Twilio, and PostgreSQL with 99.8% delivery reliability and automated Slack anomaly alerts.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned idempotent multi-system webhook pipelines with retry/reliability handling and monitoring."
+            },
+            {
+              "criterionId": "C4",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "shipping Next.js web applications, CRM webhook automations, and structured LLM workflows end-to-end inside 8-to-15 person fully remote teams.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Explicitly operated autonomously in an <=20-person remote team with >=4h US Eastern overlap."
+            },
+            {
+              "criterionId": "C5",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built client attribution reporting dashboards in SQL and React showing weekly cost-per-qualified-lead across Google Ads and Meta paid campaigns.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered production SQL attribution dashboards measuring paid-campaign ROI and lead costs."
+            },
+            {
+              "criterionId": "C6",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript ... cutting manual triage time by 64% across 18 local service clients.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Shipped lead-gen and CRM systems directly for local service and agency clients."
+            },
+            {
+              "criterionId": "C7",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Senior Product Engineer — Northstar Field Ops (Remote) | 2023-04 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on production coding commits and delivery through present day (2026)."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Senior Product Engineer",
+              "org": "Northstar Field Ops",
+              "start": "2023-04",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Full-Stack Engineer",
+              "org": "Brightloop Studio",
+              "start": "2021-01",
+              "end": "2023-03",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Exceptional match with strong verified production delivery across Next.js, LLM services, webhook pipelines, and SQL attribution (C1, C2, C3, C5, C6, C7)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 738,
+              "end": 938,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote explicitly details owning production LLM classification and structured extraction handling 42k leads/month with validation and evals.",
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1311,
+              "end": 1677,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Context confirms multi-tenant Next.js and Node.js APIs, background workers, and testing suites built with TypeScript.",
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 941,
+              "end": 1090,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote and context confirm design of webhook sync pipelines across HubSpot, Twilio, and PostgreSQL plus CRM enrichments.",
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 288,
+              "end": 429,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Summary and metadata confirm end-to-end shipping in 8-15 person remote teams with 5h daily US Eastern overlap.",
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1093,
+              "end": 1237,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote explicitly details building client attribution reporting dashboards in SQL and React.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 520,
+              "end": 735,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 442,
+              "end": 517,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Current role from 2023-04 to present building AI automations and LLM production services confirms hands-on coding in the last 2 years.",
+            "strength": "artifact_verified",
+            "artifact": "verified_in_artifact"
+          }
+        ],
+        "consistency": [],
+        "links": [
+          {
+            "url": "https://github.com/lanternfield-demo/lead-router-agent",
+            "kind": "github_repo",
+            "claimText": "Email: nadia.haddad@example.com | Phone: +1 (415) 555-0142\nGitHub: https://github.com/lanternfield-demo/lead-router-agent",
+            "criterionIds": [
+              "C4",
+              "C6",
+              "C7",
+              "C1",
+              "C3",
+              "C2"
+            ]
+          }
+        ],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [
+        {
+          "url": "https://github.com/lanternfield-demo/lead-router-agent",
+          "kind": "github_repo",
+          "verdict": "verified_in_artifact",
+          "reasons": [
+            "Original non-fork repository with 5 recent owner commits.",
+            "README documentation and automated test files detected.",
+            "Primary language TypeScript matches claimed stack."
+          ],
+          "signals": {
+            "fork": false,
+            "ownerCommitsInLast5": 5,
+            "hasReadme": true,
+            "hasTests": true,
+            "primaryLanguage": "TypeScript",
+            "pushedAt": "2026-11-18T14:22:00Z",
+            "languageMatch": true,
+            "httpStatus": 200
+          },
+          "criterionIds": [
+            "C4",
+            "C6",
+            "C7",
+            "C1",
+            "C3",
+            "C2"
+          ],
+          "cache": "snapshot"
+        }
+      ],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 11,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2285,
+          "inputTokens": 2473,
+          "outputTokens": 1057,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1352,
+          "inputTokens": 2007,
+          "outputTokens": 356,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        },
+        {
+          "stage": "verify_links",
+          "model": null,
+          "latencyMs": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "t4-verify-links-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_02-devon-okafor",
+      "filename": "02-devon-okafor.txt",
+      "status": "scored",
+      "parse": {
+        "text": "DEVON OKAFOR\nFull-Stack TypeScript & Growth Automation Engineer | Remote (Chicago, IL — US Central)\nEmail: devon.okafor@example.com | Phone: (312) 555-0188\nPortfolio: https://devon-okafor.example.com\n\nSUMMARY\nProduct-focused software engineer with 6 years building TypeScript web platforms, CRM integrations, and production LLM assistants for remote digital marketing agencies.\n\nEXPERIENCE\nStaff-Track Full-Stack Engineer — Cedarline Digital (Remote, 16-person agency) | 2022-06 to present\n- Shipped an LLM-assisted lead qualification and campaign QA pipeline in Next.js and Node.js used daily by 24 account managers across 90 home-services client accounts.\n- Built HubSpot, Salesforce, and Meta Lead Ads webhook pipelines syncing 110,000 monthly leads with 99.7% delivery reliability, dead-letter replay, and schema checks.\n- Designed PostgreSQL multi-touch attribution views and client reporting dashboards that reduced weekly agency reporting prep from 14 hours to 2 hours.\n- Acted as sole technical owner from intake spec with account leads through Vercel/Node deployment and production on-call.\n\nSoftware Engineer — Harborlight Commerce (Remote) | 2020-02 to 2022-05\n- Developed React, TypeScript, and Express APIs powering checkout conversion analytics and automated lifecycle CRM triggers for 8,500 merchants.\n- Led migration to strict TypeScript and CI integration tests across 14 backend webhook handlers.\n\nEDUCATION & STACK\nTypeScript, Next.js, React, Node.js, PostgreSQL, SQL, HubSpot API, Salesforce Webhooks, Vitest.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "devon.okafor@example.com",
+          "phoneKey": "3125550188",
+          "textHash": "6089b5dfff06c9af6a782f57e1e790904e3fe4b6d88b1607a688dc87db5132bb"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Devon Okafor",
+            "headline": "Full-Stack TypeScript & Growth Automation Engineer",
+            "yearsExperience": 6,
+            "location": "Chicago, IL",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Shipped an LLM-assisted lead qualification and campaign QA pipeline in Next.js and Node.js used daily by 24 account managers across 90 home-services client accounts.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned production LLM pipeline with daily real usage across multiple client accounts."
+            },
+            {
+              "criterionId": "C2",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Product-focused software engineer with 6 years building TypeScript web platforms, CRM integrations, and production LLM assistants for remote digital marketing agencies.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Built full-stack TypeScript web platforms and Node.js APIs over several years."
+            },
+            {
+              "criterionId": "C3",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built HubSpot, Salesforce, and Meta Lead Ads webhook pipelines syncing 110,000 monthly leads with 99.7% delivery reliability, dead-letter replay, and schema checks.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operated multi-system webhook pipelines with high volume, reliability, and retry mechanisms."
+            },
+            {
+              "criterionId": "C4",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Acted as sole technical owner from intake spec with account leads through Vercel/Node deployment and production on-call.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operated autonomously in a 16-person remote team with US-compatible timezone."
+            },
+            {
+              "criterionId": "C5",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Designed PostgreSQL multi-touch attribution views and client reporting dashboards that reduced weekly agency reporting prep from 14 hours to 2 hours.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered production SQL attribution reporting and measurable efficiency gains."
+            },
+            {
+              "criterionId": "C6",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Shipped an LLM-assisted lead qualification and campaign QA pipeline in Next.js and Node.js used daily by 24 account managers across 90 home-services client accounts.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Directly served digital marketing agencies and home-services clients with lead-gen systems."
+            },
+            {
+              "criterionId": "C7",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Staff-Track Full-Stack Engineer — Cedarline Digital (Remote, 16-person agency) | 2022-06 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on software engineering work extending into 2026."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Staff-Track Full-Stack Engineer",
+              "org": "Cedarline Digital",
+              "start": "2022-06",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Software Engineer",
+              "org": "Harborlight Commerce",
+              "start": "2020-02",
+              "end": "2022-05",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Strong production LLM, Next.js, and webhook automation delivery (C1, C2, C3, C6), with continuous recent coding (C7)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 492,
+              "end": 657,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Explicitly details a shipped LLM-assisted lead qualification and campaign QA pipeline used daily in production.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 209,
+              "end": 377,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Summary and experience confirm extensive full-stack experience building TypeScript web platforms, Next.js, and Node.js.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 660,
+              "end": 824,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Directly confirms building HubSpot, Salesforce, and Meta Lead Ads webhook integration pipelines.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 979,
+              "end": 1099,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Shows autonomous end-to-end ownership from specs to deployment in a remote agency environment.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 827,
+              "end": 976,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms designing PostgreSQL multi-touch attribution views and client reporting dashboards.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 492,
+              "end": 657,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 390,
+              "end": 489,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Current role from 2022 to present demonstrates hands-on engineering and production work within the last 2 years.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [
+          {
+            "url": "https://devon-okafor.example.com",
+            "kind": "web",
+            "claimText": "Email: devon.okafor@example.com | Phone: (312) 555-0188\nPortfolio: https://devon-okafor.example.com",
+            "criterionIds": [
+              "C1",
+              "C2",
+              "C6",
+              "C7"
+            ]
+          }
+        ],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [
+        {
+          "url": "https://devon-okafor.example.com",
+          "kind": "web",
+          "verdict": "reachable",
+          "reasons": [
+            "Snapshot verified portfolio URL responded HTTP 200."
+          ],
+          "signals": {
+            "fork": null,
+            "ownerCommitsInLast5": null,
+            "hasReadme": null,
+            "hasTests": null,
+            "primaryLanguage": null,
+            "pushedAt": null,
+            "languageMatch": null,
+            "httpStatus": 200
+          },
+          "criterionIds": [
+            "C1",
+            "C2",
+            "C6",
+            "C7"
+          ],
+          "cache": "snapshot"
+        }
+      ],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 2,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3076,
+          "inputTokens": 2377,
+          "outputTokens": 1024,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1646,
+          "inputTokens": 2021,
+          "outputTokens": 326,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        },
+        {
+          "stage": "verify_links",
+          "model": null,
+          "latencyMs": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "t4-verify-links-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_03-priya-subramanian",
+      "filename": "03-priya-subramanian.txt",
+      "status": "scored",
+      "parse": {
+        "text": "PRIYA SUBRAMANIAN\nSenior Full-Stack Engineer | Remote (UTC+1, 5h daily overlap with US Eastern)\nEmail: priya.subramanian@example.com | Phone: +1 (646) 555-0194\nGitHub Profile: https://github.com/lanternfield-priya\n\nSUMMARY\nFull-stack engineer with 6.5 years shipping TypeScript, Next.js, and API integration systems in small distributed SaaS teams, with 2 years shipping production LLM document extraction and triage tools.\n\nEXPERIENCE\nSenior Full-Stack Engineer — Veloce Intake Systems (Remote, 12-person team) | 2022-09 to present\n- Architected and shipped a structured LLM intake summarization and triage workflow in TypeScript and Next.js processing 28,000 financial-services form submissions per month.\n- Built bi-directional webhook integrations connecting custom Node.js APIs with Pipedrive, HubSpot, and Slack notifications with exponential backoff and idempotency keys.\n- Owned feature delivery end-to-end from customer discovery calls to production telemetry and SQL funnel queries.\n\nFull-Stack Software Engineer — MetricGrid (Remote) | 2019-06 to 2022-08\n- Built React, TypeScript, and PostgreSQL analytics portals tracking customer acquisition cohorts for 320 B2B subscribers.\n- Maintained REST webhook consumers and scheduled Node.js ETL jobs with 99.5% uptime.\n\nSKILLS\nTypeScript, Next.js, Node.js, PostgreSQL, SQL, Webhook Integrations, Structured LLM Outputs, GitHub Actions.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "priya.subramanian@example.com",
+          "phoneKey": "6465550194",
+          "textHash": "77099530f4462c67d1800dc4f1d6a301ce0553b8bc6dd2b02beb5bab046304bf"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Priya Subramanian",
+            "headline": "Senior Full-Stack Engineer",
+            "yearsExperience": 6.5,
+            "location": "Remote (UTC+1, 5h daily overlap with US Eastern)",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Architected and shipped a structured LLM intake summarization and triage workflow in TypeScript and Next.js processing 28,000 financial-services form submissions per month.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned production LLM service processing 28k monthly forms with structured output."
+            },
+            {
+              "criterionId": "C2",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Architected and shipped a structured LLM intake summarization and triage workflow in TypeScript and Next.js processing 28,000 financial-services form submissions per month.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered full-stack TypeScript features and APIs in production using Next.js."
+            },
+            {
+              "criterionId": "C3",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built bi-directional webhook integrations connecting custom Node.js APIs with Pipedrive, HubSpot, and Slack notifications with exponential backoff and idempotency keys.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned idempotent multi-system webhook pipelines with retry queues (exponential backoff) and idempotency keys."
+            },
+            {
+              "criterionId": "C4",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Senior Full-Stack Engineer — Veloce Intake Systems (Remote, 12-person team) | 2022-09 to present ... 5h daily overlap with US Eastern",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operates autonomously in a 12-person remote team with 5 hours of US Eastern overlap."
+            },
+            {
+              "criterionId": "C5",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Owned feature delivery end-to-end from customer discovery calls to production telemetry and SQL funnel queries.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Built SQL queries supporting production funnel reporting."
+            },
+            {
+              "criterionId": "C6",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Built bi-directional webhook integrations connecting custom Node.js APIs with Pipedrive, HubSpot, and Slack notifications",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Worked with CRM and ad/sales platforms (Pipedrive, HubSpot) in a SaaS context."
+            },
+            {
+              "criterionId": "C7",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Senior Full-Stack Engineer — Veloce Intake Systems (Remote, 12-person team) | 2022-09 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on production coding and delivery extending through present (2026)."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Senior Full-Stack Engineer",
+              "org": "Veloce Intake Systems",
+              "start": "2022-09",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Full-Stack Software Engineer",
+              "org": "MetricGrid",
+              "start": "2019-06",
+              "end": "2022-08",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Strong production LLM, TypeScript full-stack, and idempotent webhook integration delivery in small remote teams (C1, C2, C3, C4, C7)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 535,
+              "end": 707,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Directly confirms shipping a production LLM workflow processing 28k monthly submissions.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 535,
+              "end": 707,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms shipping TypeScript and Next.js applications and API integration systems.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 710,
+              "end": 878,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Details custom Node.js webhook integrations with HubSpot and Pipedrive.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "unverified",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 881,
+              "end": 992,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Explicitly mentions writing SQL funnel queries and PostgreSQL analytics portals.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 710,
+              "end": 831,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Shows integration work with CRM tools like HubSpot and Pipedrive.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 436,
+              "end": 532,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Shows active hands-on full-stack engineering role from 2022-09 to present.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [
+          {
+            "url": "https://github.com/lanternfield-priya",
+            "kind": "github_profile",
+            "claimText": "Email: priya.subramanian@example.com | Phone: +1 (646) 555-0194\nGitHub Profile: https://github.com/lanternfield-priya",
+            "criterionIds": [
+              "C1",
+              "C2",
+              "C7"
+            ]
+          }
+        ],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [
+        {
+          "url": "https://github.com/lanternfield-priya",
+          "kind": "github_profile",
+          "verdict": "profile_only",
+          "reasons": [
+            "GitHub profile link summarizes 6 non-fork repos (TypeScript, Python, SQL); last push 2026-11-10.",
+            "Profile links are never marked verified_in_artifact or contradiction."
+          ],
+          "signals": {
+            "fork": null,
+            "ownerCommitsInLast5": null,
+            "hasReadme": null,
+            "hasTests": null,
+            "primaryLanguage": "TypeScript",
+            "pushedAt": "2026-11-10T09:15:00Z",
+            "languageMatch": null,
+            "httpStatus": 200
+          },
+          "criterionIds": [
+            "C1",
+            "C2",
+            "C7"
+          ],
+          "cache": "snapshot"
+        }
+      ],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2592,
+          "inputTokens": 2354,
+          "outputTokens": 1043,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1280,
+          "inputTokens": 1969,
+          "outputTokens": 302,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        },
+        {
+          "stage": "verify_links",
+          "model": null,
+          "latencyMs": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "t4-verify-links-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_04-marcus-vance",
+      "filename": "04-marcus-vance.txt",
+      "status": "scored",
+      "parse": {
+        "text": "MARCUS VANCE\nAI Architect & Full-Stack Visionary | Remote (US Eastern)\nEmail: marcus.vance@example.com | Phone: +1 (512) 555-0163\nGitHub: https://github.com/lanternfield-demo/ai-automation-fork\n\nSUMMARY\nHigh-velocity AI builder passionate about next-generation autonomous agents, prompt ecosystems, and modern JavaScript web experiences.\n\nEXPERIENCE\nLead AI Solutions Developer — Vance Digital Labs (Remote) | 2024-02 to present\n- Built AI automations and autonomous multi-agent lead pipelines showcased at https://github.com/lanternfield-demo/ai-automation-fork for modern growth workflows.\n- Worked with OpenAI and Gemini prompt templates and explored RAG prototypes for internal team brainstorming.\n- Built client marketing websites and landing pages using React, TypeScript, and Tailwind CSS for 6 local businesses.\n\nFrontend Developer — PixelPulse Creative (Austin, TX) | 2021-07 to 2024-01\n- Developed responsive React and Next.js marketing frontends and connected basic contact forms to email notifications.\n- Collaborated with designers to improve page load scores and UI component styling across agency microsites.\n\nSKILLS\nTypeScript, React, Next.js, Tailwind CSS, Prompt Engineering, AI Agents, Git.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "marcus.vance@example.com",
+          "phoneKey": "5125550163",
+          "textHash": "667781a0b33e8ccb70a52dd6657ff4f24cfdd7d0bcf1ea374b54ec85aeff9ea5"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Marcus Vance",
+            "headline": "AI Architect & Full-Stack Visionary",
+            "yearsExperience": 5,
+            "location": "Remote (US Eastern)",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Worked with OpenAI and Gemini prompt templates and explored RAG prototypes for internal team brainstorming.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Candidate mentions prompt templates and RAG prototypes for internal brainstorming, matching score 1 (unshipped experiments)."
+            },
+            {
+              "criterionId": "C2",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Developed responsive React and Next.js marketing frontends and connected basic contact forms to email notifications.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Shows frontend React and Next.js agency work with basic contact forms, matching score 1 (frontend-only pages/templates)."
+            },
+            {
+              "criterionId": "C3",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "connected basic contact forms to email notifications.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Shows basic contact forms without advanced webhook pipelines or error handling, matching score 1."
+            },
+            {
+              "criterionId": "C4",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Lead AI Solutions Developer — Vance Digital Labs (Remote) | 2024-02 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operates remotely in a US Eastern aligned setup with ownership in a small boutique setting, matching score 2."
+            },
+            {
+              "criterionId": "C5",
+              "score": 0,
+              "evidenceState": "absent",
+              "quote": "",
+              "evidenceStrength": "none",
+              "rationale": "No SQL, database reporting, or attribution tracking views are mentioned anywhere in the resume."
+            },
+            {
+              "criterionId": "C6",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Built client marketing websites and landing pages using React, TypeScript, and Tailwind CSS for 6 local businesses.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered websites and landing pages for 6 local businesses in an agency context, matching score 2."
+            },
+            {
+              "criterionId": "C7",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Lead AI Solutions Developer — Vance Digital Labs (Remote) | 2024-02 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Current role from 2024-02 to present indicates active individual contributor development within the last 2 years, meeting the gate."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Lead AI Solutions Developer",
+              "org": "Vance Digital Labs",
+              "start": "2024-02",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Frontend Developer",
+              "org": "PixelPulse Creative",
+              "start": "2021-07",
+              "end": "2024-01",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Demonstrates recent remote agency development and local business landing pages (C4, C6, C7), but lacks production LLM shipping (C1) and SQL analytics (C5)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 594,
+              "end": 701,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "contradiction"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 898,
+              "end": 1014,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "contradiction"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 961,
+              "end": 1014,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "contradiction"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 350,
+              "end": 428,
+              "similarity": 1
+            },
+            "entailment": "partial",
+            "entailmentReason": "Indicates a remote role and autonomous building, but lacks explicit detail on team size or US Eastern overlap.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "contradiction"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "none",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "none",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 704,
+              "end": 819,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Directly confirms building client marketing websites and landing pages for local businesses.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "contradiction"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 350,
+              "end": 428,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Shows hands-on development role from Feb 2024 to present with built automations and prototypes.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "contradiction"
+          }
+        ],
+        "consistency": [],
+        "links": [
+          {
+            "url": "https://github.com/lanternfield-demo/ai-automation-fork",
+            "kind": "github_repo",
+            "claimText": "Email: marcus.vance@example.com | Phone: +1 (512) 555-0163\nGitHub: https://github.com/lanternfield-demo/ai-automation-fork",
+            "criterionIds": [
+              "C4",
+              "C7",
+              "C1",
+              "C2",
+              "C3",
+              "C6"
+            ]
+          }
+        ],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [
+        {
+          "url": "https://github.com/lanternfield-demo/ai-automation-fork",
+          "kind": "github_repo",
+          "verdict": "contradiction",
+          "reasons": [
+            "Repository is a fork with 0 owner commits in the last 5 commits.",
+            "Contradicts claim of building the automation repository from scratch."
+          ],
+          "signals": {
+            "fork": true,
+            "ownerCommitsInLast5": 0,
+            "hasReadme": true,
+            "hasTests": false,
+            "primaryLanguage": "Python",
+            "pushedAt": "2025-08-03T11:40:00Z",
+            "languageMatch": null,
+            "httpStatus": 200
+          },
+          "criterionIds": [
+            "C4",
+            "C7",
+            "C1",
+            "C2",
+            "C3",
+            "C6"
+          ],
+          "cache": "snapshot"
+        }
+      ],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2325,
+          "inputTokens": 2289,
+          "outputTokens": 933,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1294,
+          "inputTokens": 1083,
+          "outputTokens": 167,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        },
+        {
+          "stage": "verify_links",
+          "model": null,
+          "latencyMs": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "t4-verify-links-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_05-tariq-mansour",
+      "filename": "05-tariq-mansour.txt",
+      "status": "scored",
+      "parse": {
+        "text": "TARIQ MANSOUR\nFull-Stack & Integrations Engineer | Remote (Halifax, Canada — US Eastern overlap)\nEmail: tariq.mansour@example.com | Phone: +1 (902) 555-0177\n\nPROFILE\nPragmatic backend-leaning TypeScript engineer (5 years). Keeps CVs brief; happy to walk through recent production systems live.\n\nEXPERIENCE\nSenior Software Engineer — Clearpath Systems (Remote, 9-person team) | 2022-11 to present\n- Built fault-tolerant HubSpot and Salesforce webhook ingestion workers in TypeScript and Next.js processing 65,000 events/month with PostgreSQL outbox queues and zero dropped payloads over 18 months.\n- Owned internal routing services and AI triage tooling end-to-end from spec to production deploys.\n\nSoftware Engineer — EastCoast Web Works (Remote) | 2020-05 to 2022-10\n- Built Node.js REST APIs, React admin consoles, and Stripe webhook integrations for SMB accounts.\n\nSTACK\nTypeScript, Next.js, Node.js, PostgreSQL, Webhooks, Git.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "tariq.mansour@example.com",
+          "phoneKey": "9025550177",
+          "textHash": "7ec51bceafb9e3095c3430ea50b89270279066859e05a01c122397a2d69d22f9"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Tariq Mansour",
+            "headline": "Full-Stack & Integrations Engineer",
+            "yearsExperience": 6,
+            "location": "Halifax, Canada",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Owned internal routing services and AI triage tooling end-to-end from spec to production deploys.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Shipped AI triage tooling end-to-end into production."
+            },
+            {
+              "criterionId": "C2",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Built fault-tolerant HubSpot and Salesforce webhook ingestion workers in TypeScript and Next.js",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered full-stack TypeScript features and APIs in production using Next.js and Node.js."
+            },
+            {
+              "criterionId": "C3",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built fault-tolerant HubSpot and Salesforce webhook ingestion workers in TypeScript and Next.js processing 65,000 events/month with PostgreSQL outbox queues and zero dropped payloads over 18 months.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned multi-system webhook pipelines with retry queues, monitoring, and measurable volume."
+            },
+            {
+              "criterionId": "C4",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Senior Software Engineer — Clearpath Systems (Remote, 9-person team) | 2022-11 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned features end-to-end in a small 9-person remote engineering team."
+            },
+            {
+              "criterionId": "C5",
+              "score": 0,
+              "evidenceState": "absent",
+              "quote": "",
+              "evidenceStrength": "none",
+              "rationale": "No SQL reporting, attribution views, or analytics dashboard evidence is mentioned."
+            },
+            {
+              "criterionId": "C6",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Built fault-tolerant HubSpot and Salesforce webhook ingestion workers in TypeScript and Next.js",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Worked directly with CRM platforms (HubSpot, Salesforce) in a SaaS/agency context."
+            },
+            {
+              "criterionId": "C7",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Senior Software Engineer — Clearpath Systems (Remote, 9-person team) | 2022-11 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on production coding and delivery extending straight through to present (2026)."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Senior Software Engineer",
+              "org": "Clearpath Systems",
+              "start": "2022-11",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Software Engineer",
+              "org": "EastCoast Web Works",
+              "start": "2020-05",
+              "end": "2022-10",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Strong production TypeScript, LLM routing, and CRM webhook integration ownership (C1, C2, C3, C7), but lacks SQL reporting evidence (C5)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 599,
+              "end": 696,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms ownership of AI triage tooling and internal routing from spec to production.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 398,
+              "end": 493,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Direct evidence of building webhook ingestion workers and services in TypeScript and Next.js.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 398,
+              "end": 596,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Explicitly details building HubSpot and Salesforce webhook ingestion workers with PostgreSQL queues.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 306,
+              "end": 395,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms remote work in a 9-person team with US Eastern overlap and full-stack ownership.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "none",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "none",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 398,
+              "end": 493,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Shows direct integration work with CRM platforms like HubSpot and Salesforce for tracking/lead pipelines.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 306,
+              "end": 395,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Clear confirmation of hands-on senior engineering work from 2022 to present.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2415,
+          "inputTokens": 2249,
+          "outputTokens": 946,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1756,
+          "inputTokens": 2030,
+          "outputTokens": 311,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_06-jordan-blake",
+      "filename": "06-jordan-blake.txt",
+      "status": "scored",
+      "parse": {
+        "text": "JORDAN BLAKE\n10x AI Rockstar & Full-Stack Ninja | Remote\nEmail: jordan.blake@example.com | Phone: +1 (305) 555-0119\nProject Link: https://github.com/lanternfield-demo/stealth-ai-engine\n\nEXPERT SKILLS (MASTER LEVEL)\nKubernetes, Rust, Solidity, Terraform, Elixir, Kafka, Cassandra, Ray, CUDA, Haskell, Erlang, Zig, GraphQL, Snowflake, Databricks, Scala, WebAssembly, OCaml, Flink, CockroachDB, TypeScript, React.\n\nEXPERIENCE\nChief AI Full-Stack Engineer — HyperScale AI Syndicate (Full-Time, Remote) | 2023-02 to present\n- Built AI automations leveraging cutting-edge neural synergy and omnichannel LLM orchestration (https://github.com/lanternfield-demo/stealth-ai-engine).\n- Leveraged next-gen full-stack cloud paradigms and synergistic API ecosystems across enterprise verticals.\n- Spearheaded dynamic digital transformation workflows and cross-functional stakeholder alignment.\n\nSenior Full-Stack Developer — Apex Web Builders (Full-Time, Miami, FL) | 2023-04 to 2024-11\n- Maintained internal React dashboards and updated JSON endpoints in TypeScript for internal ticketing forms.\n- Participated in sprint standups and fixed UI bugs across legacy PHP and JavaScript portals.\n\nJunior Web Developer — SunCoast Media | 2021-06 to 2023-01\n- Edited HTML/CSS email templates and WordPress landing pages.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "jordan.blake@example.com",
+          "phoneKey": "3055550119",
+          "textHash": "e07264bb4811fea2812c2a9744b4b3bdb5bd90f26515f99132cd0bdd42a47b22"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "JORDAN BLAKE",
+            "headline": "10x AI Rockstar & Full-Stack Ninja",
+            "yearsExperience": 5,
+            "location": "Miami, FL",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Built AI automations leveraging cutting-edge neural synergy and omnichannel LLM orchestration",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Mentions omnichannel LLM orchestration and AI automations, but lacks concrete production metrics or implementation details."
+            },
+            {
+              "criterionId": "C2",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Maintained internal React dashboards and updated JSON endpoints in TypeScript for internal ticketing forms.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Did frontend React and minor TypeScript endpoint updates, but lacks broader full-stack production architecture scope."
+            },
+            {
+              "criterionId": "C3",
+              "score": 0,
+              "evidenceState": "absent",
+              "quote": "",
+              "evidenceStrength": "none",
+              "rationale": "No mention of CRM integrations, webhooks, Zapier, n8n, or background automation workflows."
+            },
+            {
+              "criterionId": "C4",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Participated in sprint standups and fixed UI bugs across legacy PHP and JavaScript portals.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Participated in team sprints and fixed bugs under general team structure without showing end-to-end autonomous ownership."
+            },
+            {
+              "criterionId": "C5",
+              "score": 0,
+              "evidenceState": "absent",
+              "quote": "",
+              "evidenceStrength": "none",
+              "rationale": "No SQL, analytics queries, or attribution tracking evidence provided."
+            },
+            {
+              "criterionId": "C6",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Junior Web Developer — SunCoast Media | 2021-06 to 2023-01 ... Edited HTML/CSS email templates and WordPress landing pages.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Built basic landing pages and email templates for an agency-like context, matching basic web presence exposure."
+            },
+            {
+              "criterionId": "C7",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Chief AI Full-Stack Engineer — HyperScale AI Syndicate (Full-Time, Remote) | 2023-02 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on or active role titles extending from 2023 through the present day (2026)."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Chief AI Full-Stack Engineer",
+              "org": "HyperScale AI Syndicate",
+              "start": "2023-02",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Senior Full-Stack Developer",
+              "org": "Apex Web Builders",
+              "start": "2023-04",
+              "end": "2024-11",
+              "fullTime": true
+            },
+            {
+              "title": "Junior Web Developer",
+              "org": "SunCoast Media",
+              "start": "2021-06",
+              "end": "2023-01",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [
+            "Kubernetes",
+            "Rust",
+            "Solidity",
+            "Terraform",
+            "Elixir",
+            "Kafka",
+            "Cassandra",
+            "Ray",
+            "CUDA",
+            "Haskell",
+            "Erlang",
+            "Zig",
+            "GraphQL",
+            "Snowflake",
+            "Databricks",
+            "Scala",
+            "WebAssembly",
+            "OCaml",
+            "Flink",
+            "CockroachDB",
+            "TypeScript",
+            "React"
+          ],
+          "whyLine": "Recent hands-on coding (C7) and basic LLM mention (C1), but lacks robust workflow automation (C3) and SQL reporting (C5) evidence."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 521,
+              "end": 614,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "claim_only"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 975,
+              "end": 1082,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "claim_only"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "none",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "none",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1085,
+              "end": 1176,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "none",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "none",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1178,
+              "end": 1299,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 423,
+              "end": 518,
+              "similarity": 1
+            },
+            "entailment": "partial",
+            "entailmentReason": "Lists a current role from 2023-present and github links, but details use buzzwords and lack concrete coding evidence.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "claim_only"
+          }
+        ],
+        "consistency": [
+          {
+            "kind": "expert_unbacked",
+            "detail": "20 claimed expert skills appear ≤1 time in the document (Kubernetes, Rust, Solidity, Terraform, +16 more)."
+          },
+          {
+            "kind": "timeline_overlap",
+            "detail": "Full-time roles Chief AI Full-Stack Engineer (HyperScale AI Syndicate) and Senior Full-Stack Developer (Apex Web Builders) overlap by 19 months."
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/lanternfield-demo/stealth-ai-engine",
+            "kind": "github_repo",
+            "claimText": "Email: jordan.blake@example.com | Phone: +1 (305) 555-0119\nProject Link: https://github.com/lanternfield-demo/stealth-ai-engine",
+            "criterionIds": [
+              "C1",
+              "C7",
+              "C2"
+            ]
+          }
+        ],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [
+        {
+          "url": "https://github.com/lanternfield-demo/stealth-ai-engine",
+          "kind": "github_repo",
+          "verdict": "claim_only",
+          "reasons": [
+            "Repository is not publicly inspectable (HTTP 404 or private)."
+          ],
+          "signals": {
+            "fork": null,
+            "ownerCommitsInLast5": null,
+            "hasReadme": null,
+            "hasTests": null,
+            "primaryLanguage": null,
+            "pushedAt": null,
+            "languageMatch": null,
+            "httpStatus": 404
+          },
+          "criterionIds": [
+            "C1",
+            "C7",
+            "C2"
+          ],
+          "cache": "snapshot"
+        }
+      ],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3011,
+          "inputTokens": 2346,
+          "outputTokens": 1119,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 714,
+          "inputTokens": 588,
+          "outputTokens": 71,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        },
+        {
+          "stage": "verify_links",
+          "model": null,
+          "latencyMs": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "t4-verify-links-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_07-nadia-haddad-dup",
+      "filename": "07-nadia-haddad-dup.txt",
+      "status": "duplicate",
+      "parse": {
+        "text": "NADIA HADDAD — UPDATED CV (2026)\nContact: NADIA.HADDAD@example.com | Tel: +1-415-555-0142\nRepo: https://github.com/lanternfield-demo/lead-router-agent\n\nPROFILE\nFull-stack TypeScript engineer specializing in Next.js, CRM webhook automation, and production LLM workflows for remote growth teams.\n\nRECENT WORK\nSenior Product Engineer, Northstar Field Ops (2023-04 - present)\n- Built AI automations for lead routing and HubSpot CRM enrichment in Next.js and TypeScript, reducing manual triage time by 64% across 18 clients.\n- Maintained webhook ingestion processing 42,000 monthly events with PostgreSQL audit trails and weekly SQL attribution reports.\n\nFull-Stack Engineer, Brightloop Studio (2021-01 - 2023-03)\n- Delivered TypeScript and Next.js applications for 12,000 monthly active users with automated onboarding and Stripe webhook sync.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "nadia.haddad@example.com",
+          "phoneKey": "4155550142",
+          "textHash": "fde1c4035b3f90d0122c984844dc5dd2e7ab0acb4d64781c73c30c0fd186c337"
+        }
+      },
+      "duplicateOfId": "demo_01-nadia-haddad",
+      "duplicateOfLabel": "01-nadia-haddad.txt",
+      "scoreData": null,
+      "linkVerdicts": [],
+      "scoredAgainstHash": null,
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_08-corrupt-scan",
+      "filename": "08-corrupt-scan.txt",
+      "status": "parse_failed",
+      "parse": {
+        "text": "(cid:14) (cid:02) SCANNED_IMG_0048.TIFF\n   (cid:88) \nR e s u m e   P a g e   1\n   (cid:31)\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "fail",
+          "flags": [
+            "too_short",
+            "garbled_chars",
+            "char_split",
+            "font_encoding"
+          ]
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": null,
+          "phoneKey": null,
+          "textHash": "272fb422d01cf40ad2388d62c9df58e4f59787be0596631706efeb2a2ae42ebe"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": null,
+      "linkVerdicts": [],
+      "scoredAgainstHash": null,
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 2,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_09-richard-sterling",
+      "filename": "09-richard-sterling.txt",
+      "status": "scored",
+      "parse": {
+        "text": "RICHARD STERLING\nVice President of Engineering | Remote (Boston, MA — US Eastern)\nEmail: richard.sterling@example.com | Phone: +1 (617) 555-0130\n\nEXECUTIVE SUMMARY\nSeasoned engineering executive with 18 years leading software organizations across AdTech, CRM automation, and marketing analytics platforms.\n\nEXPERIENCE\nVP of Engineering — Apex Cloud Growth (Remote) | 2021-01 to present\n- Executive org leadership across 45 engineers and 4 engineering managers; transitioned completely out of hands-on coding and individual code commits in early 2021 to focus 100% on org strategy, hiring, and vendor budgets.\n- Sponsored company-wide adoption of LLM customer-support triage and HubSpot CRM pipeline reporting delivered by the platform engineering squad.\n- Managed $6.4M annual cloud and AI vendor budget and presented quarterly attribution KPIs to the board.\n\nDirector of Engineering — LeadStream Media | 2017-05 to 2020-12\n- Managed 3 full-stack teams building Node.js, TypeScript, and SQL marketing attribution products for financial-services advertisers; last hands-on production code commits were in late 2020.\n\nPrincipal Software Engineer — AdVantage Systems | 2008-06 to 2017-04\n- Built high-throughput Java and early Node.js webhook ingestion and SQL reporting services.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "richard.sterling@example.com",
+          "phoneKey": "6175550130",
+          "textHash": "30c97e21bfb767174b2e8f2b97900ec250b4ede70e856252789cd1337890bdfc"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Richard Sterling",
+            "headline": "Vice President of Engineering",
+            "yearsExperience": 18,
+            "location": "Boston, MA",
+            "roleFamily": "management"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 0,
+              "evidenceState": "present",
+              "quote": "Sponsored company-wide adoption of LLM customer-support triage and HubSpot CRM pipeline reporting delivered by the platform engineering squad.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Candidate sponsored LLM adoption delivered by an engineering squad rather than personally building or operating production LLM workflows."
+            },
+            {
+              "criterionId": "C2",
+              "score": 0,
+              "evidenceState": "present",
+              "quote": "Managed 3 full-stack teams building Node.js, TypeScript, and SQL marketing attribution products for financial-services advertisers; last hands-on production code commits were in late 2020.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Managed teams building TypeScript/Node.js products, but did not personally deliver full-stack features hands-on recently."
+            },
+            {
+              "criterionId": "C3",
+              "score": 0,
+              "evidenceState": "present",
+              "quote": "Sponsored company-wide adoption of LLM customer-support triage and HubSpot CRM pipeline reporting delivered by the platform engineering squad.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Oversaw CRM reporting sponsorship at the executive level without hands-on webhook or automation pipeline delivery."
+            },
+            {
+              "criterionId": "C4",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Executive org leadership across 45 engineers and 4 engineering managers; transitioned completely out of hands-on coding and individual code commits in early 2021",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operates in remote executive management rather than individual contributor remote shipping."
+            },
+            {
+              "criterionId": "C5",
+              "score": 0,
+              "evidenceState": "present",
+              "quote": "Managed 3 full-stack teams building Node.js, TypeScript, and SQL marketing attribution products for financial-services advertisers",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Managed teams building SQL attribution products, but did not personally build reporting queries or dashboards."
+            },
+            {
+              "criterionId": "C6",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Managed 3 full-stack teams building Node.js, TypeScript, and SQL marketing attribution products for financial-services advertisers",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Extensive executive experience in marketing attribution and ad-platform domains."
+            },
+            {
+              "criterionId": "C7",
+              "score": 0,
+              "evidenceState": "contradicted",
+              "quote": "transitioned completely out of hands-on coding and individual code commits in early 2021 to focus 100% on org strategy, hiring, and vendor budgets.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Explicitly stopped writing hands-on code in early 2021, violating the 2-year recency dealbreaker gate."
+            }
+          ],
+          "roles": [
+            {
+              "title": "VP of Engineering",
+              "org": "Apex Cloud Growth",
+              "start": "2021-01",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Director of Engineering",
+              "org": "LeadStream Media",
+              "start": "2017-05",
+              "end": "2020-12",
+              "fullTime": true
+            },
+            {
+              "title": "Principal Software Engineer",
+              "org": "AdVantage Systems",
+              "start": "2008-06",
+              "end": "2017-04",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Seasoned VP of Engineering with strong growth and marketing domain expertise (C6), but fails the hands-on coding recency dealbreaker gate (C7) having stopped coding in 2021."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 611,
+              "end": 753,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 926,
+              "end": 1114,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 611,
+              "end": 753,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 388,
+              "end": 549,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 926,
+              "end": 1056,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 926,
+              "end": 1056,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote demonstrates direct experience building marketing attribution products for financial-services advertisers.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 461,
+              "end": 608,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote confirms candidate transitioned out of coding in early 2021, verifying they do not meet the 2-year recent coding requirement.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3144,
+          "inputTokens": 2313,
+          "outputTokens": 1076,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 747,
+          "inputTokens": 832,
+          "outputTokens": 121,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_10-elena-rostova",
+      "filename": "10-elena-rostova.txt",
+      "status": "scored",
+      "parse": {
+        "text": "ELENA ROSTOVA\nFull-Stack & AI Workflow Consultant | Remote (US Eastern overlap)\nEmail: elena.rostova@example.com | Phone: +1 (212) 555-0158\n\nCAPABILITIES PROFILE (FUNCTIONAL / UNDATED SUMMARY)\nIndependent software architect and consultant with background across TypeScript web applications, CRM workflow integrations, and LLM classification prototypes for boutique service businesses.\n\nSELECTED ENGAGEMENTS & DELIVERABLES (DATES OMITTED)\n- Lead Qualification Prototype: Designed an LLM lead-scoring service in TypeScript and Next.js connecting web intake forms to HubSpot deals for a regional mortgage group.\n- CRM Sync Architecture: Built webhook synchronization handlers between Salesforce, Stripe, and PostgreSQL reporting tables reducing manual CSV imports across 12 client accounts.\n- Attribution Views: Authored SQL queries tracking paid-search conversion rates for agency account leads.\n\nCAREER HISTORY SUMMARY\n- Independent Technology Advisor & Systems Consultant — Rostova Advisory (Remote, engagement dates not listed)\n- Full-Stack Software Engineer — Meridian Web Partners (Remote, historical tenure dates omitted)\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "elena.rostova@example.com",
+          "phoneKey": "2125550158",
+          "textHash": "6352de747b143fbda008cb89f152c5f2c365dc81f01b746a29dfb72f02c81018"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Elena Rostova",
+            "headline": "Full-Stack & AI Workflow Consultant",
+            "yearsExperience": null,
+            "location": "Remote (US Eastern overlap)",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Lead Qualification Prototype: Designed an LLM lead-scoring service in TypeScript and Next.js connecting web intake forms to HubSpot deals for a regional mortgage group.",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Describes an LLM lead-scoring service prototype but lacks explicit production metrics or operating details, matching anchor a1."
+            },
+            {
+              "criterionId": "C2",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Lead Qualification Prototype: Designed an LLM lead-scoring service in TypeScript and Next.js connecting web intake forms to HubSpot deals for a regional mortgage group.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered full-stack TypeScript and Next.js features connecting intake forms to HubSpot for clients, matching anchor a2."
+            },
+            {
+              "criterionId": "C3",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "CRM Sync Architecture: Built webhook synchronization handlers between Salesforce, Stripe, and PostgreSQL reporting tables reducing manual CSV imports across 12 client accounts.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Built CRM webhook synchronization handlers for live clients across multiple accounts, matching anchor a2."
+            },
+            {
+              "criterionId": "C4",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Independent software architect and consultant with background across TypeScript web applications, CRM workflow integrations, and LLM classification prototypes",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Mentions independent work but lacks clear context on small team size and verified US Eastern overlap duration, matching anchor a1."
+            },
+            {
+              "criterionId": "C5",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Attribution Views: Authored SQL queries tracking paid-search conversion rates for agency account leads.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Authored SQL queries tracking conversion rates supporting agency marketing reports, matching anchor a2."
+            },
+            {
+              "criterionId": "C6",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "CRM Sync Architecture: Built webhook synchronization handlers between Salesforce, Stripe, and PostgreSQL reporting tables reducing manual CSV imports across 12 client accounts.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Worked with CRM and ad platforms/client tools in an agency and consulting context, matching anchor a2."
+            },
+            {
+              "criterionId": "C7",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "SELECTED ENGAGEMENTS & DELIVERABLES (DATES OMITTED)",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Dates are completely omitted from the engagement history, making the recency of hands-on coding unclear under anchor a1."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Independent Technology Advisor & Systems Consultant",
+              "org": "Rostova Advisory",
+              "start": null,
+              "end": null,
+              "fullTime": false
+            },
+            {
+              "title": "Full-Stack Software Engineer",
+              "org": "Meridian Web Partners",
+              "start": null,
+              "end": null,
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Elena shows solid full-stack TypeScript (C2), CRM sync (C3), and SQL reporting experience (C5), but engagement dates are entirely omitted, leaving C7 and recency unclear."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 440,
+              "end": 608,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 440,
+              "end": 608,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote and context confirm designing an LLM service in TypeScript and Next.js connecting web forms and CRM deals.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 611,
+              "end": 787,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Directly demonstrates building webhook synchronization handlers between Salesforce, Stripe, and PostgreSQL.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 193,
+              "end": 351,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 790,
+              "end": 893,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Explicitly states authoring SQL queries tracking paid-search conversion rates.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 611,
+              "end": 787,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Demonstrates experience with CRM integrations, lead qualification prototypes, and agency account conversion tracking.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 386,
+              "end": 437,
+              "similarity": 1
+            },
+            "entailment": "partial",
+            "entailmentReason": "Shows hands-on deliverables but dates are explicitly omitted, failing to prove recency within the last 2 years.",
+            "strength": "buzzword_only",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2549,
+          "inputTokens": 2229,
+          "outputTokens": 983,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1056,
+          "inputTokens": 1471,
+          "outputTokens": 267,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_11-camila-vega",
+      "filename": "11-camila-vega.txt",
+      "status": "scored",
+      "parse": {
+        "text": "CAMILA VEGA\nGrowth Operations & Automation Engineer | Remote (Austin, TX — US Central)\nEmail: camila.vega@example.com | Phone: +1 (737) 555-0181\n\nSUMMARY\nMarketing-ops turned TypeScript automation engineer (4.5 years) shipping CRM webhooks, SQL attribution reporting, and lightweight LLM lead-enrichment scripts inside an 11-person remote performance agency.\n\nEXPERIENCE\nGrowth Automation Engineer — Sunbelt Acquisition Partners (Remote, 11-person agency) | 2022-08 to present\n- Built and maintained Node.js, TypeScript, and n8n webhook pipelines routing 55,000 monthly leads across HubSpot, GoHighLevel, and Salesforce for 35 home-services and dental clients.\n- Shipped an internal LLM lead-note summarizer in TypeScript that tags call transcripts with service urgency before posting to client Slack channels.\n- Owned SQL attribution tables in BigQuery and PostgreSQL reconciling Google Local Services Ads spend against booked appointments.\n- Built lightweight Next.js internal status pages for account managers to inspect failed webhook payloads.\n\nMarketing Operations Analyst — BrightPath Local | 2021-03 to 2022-07\n- Configured Zapier automations, HubSpot lifecycle stages, and weekly SQL pipeline conversion reports across 20 SMB accounts.\n\nSTACK\nTypeScript, Node.js, SQL, PostgreSQL, HubSpot/Salesforce Webhooks, Next.js (internal tools), n8n, Zapier.\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "camila.vega@example.com",
+          "phoneKey": "7375550181",
+          "textHash": "95dee779baff5104ed907da3df5564c87d8a18c83d05849ae3a716645f852633"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "CAMILA VEGA",
+            "headline": "Growth Operations & Automation Engineer",
+            "yearsExperience": 4.5,
+            "location": "Austin, TX — US Central",
+            "roleFamily": "software_engineering"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Shipped an internal LLM lead-note summarizer in TypeScript that tags call transcripts with service urgency before posting to client Slack channels.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Shipped an LLM lead-note summarizer in TypeScript into production use, meeting level 2."
+            },
+            {
+              "criterionId": "C2",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Built and maintained Node.js, TypeScript, and n8n webhook pipelines routing 55,000 monthly leads across HubSpot, GoHighLevel, and Salesforce for 35 home-services and dental clients.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered full-stack TypeScript features, Node.js backend pipelines, and internal Next.js status pages in production."
+            },
+            {
+              "criterionId": "C3",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built and maintained Node.js, TypeScript, and n8n webhook pipelines routing 55,000 monthly leads across HubSpot, GoHighLevel, and Salesforce for 35 home-services and dental clients.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Owned multi-system webhook pipelines with specific monthly volume metrics (55k leads) and failure handling."
+            },
+            {
+              "criterionId": "C4",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Growth Automation Engineer — Sunbelt Acquisition Partners (Remote, 11-person agency) | 2022-08 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Operated end-to-end features in an 11-person remote agency team (US Central)."
+            },
+            {
+              "criterionId": "C5",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Owned SQL attribution tables in BigQuery and PostgreSQL reconciling Google Local Services Ads spend against booked appointments.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Delivered production SQL attribution tables measuring ad spend against booked appointments."
+            },
+            {
+              "criterionId": "C6",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Built and maintained Node.js, TypeScript, and n8n webhook pipelines routing 55,000 monthly leads across HubSpot, GoHighLevel, and Salesforce for 35 home-services and dental clients.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Shipped lead-gen and CRM attribution systems directly for home-services and dental clients in an agency context."
+            },
+            {
+              "criterionId": "C7",
+              "score": 3,
+              "evidenceState": "present",
+              "quote": "Growth Automation Engineer — Sunbelt Acquisition Partners (Remote, 11-person agency) | 2022-08 to present",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on IC production delivery extending from 2022 through present day."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Growth Automation Engineer",
+              "org": "Sunbelt Acquisition Partners",
+              "start": "2022-08",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Marketing Operations Analyst",
+              "org": "BrightPath Local",
+              "start": "2021-03",
+              "end": "2022-07",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Strong production TypeScript, LLM automation, webhook routing, and SQL attribution delivery (C1, C2, C3, C5, C6, C7)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 663,
+              "end": 810,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Quote and context confirm shipping an internal LLM tool processing real call transcripts.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 479,
+              "end": 660,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Context details building Node.js, TypeScript, and Next.js applications and pipelines.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 479,
+              "end": 660,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Directly details building CRM webhooks and pipelines across HubSpot, Salesforce, and n8n.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 371,
+              "end": 476,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms remote work in an 11-person agency with US timezone indicators.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 813,
+              "end": 941,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Confirms owning SQL attribution tables in BigQuery and PostgreSQL for marketing spend.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 479,
+              "end": 660,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 371,
+              "end": 476,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Current role from 2022 to present directly confirms hands-on coding within the last 2 years.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 4993,
+          "inputTokens": 2325,
+          "outputTokens": 1063,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1366,
+          "inputTokens": 1976,
+          "outputTokens": 316,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        }
+      ]
+    },
+    {
+      "id": "demo_12-dr-arjun-mehta",
+      "filename": "12-dr-arjun-mehta.txt",
+      "status": "scored",
+      "parse": {
+        "text": "DR. ARJUN MEHTA\nPostdoctoral Machine Learning Researcher | Remote (Pittsburgh, PA — US Eastern)\nEmail: arjun.mehta@example.com | Phone: +1 (412) 555-0126\n\nSUMMARY\nAcademic NLP and deep learning researcher (4 years) specializing in transformer fine-tuning, sparse attention benchmarks, and PyTorch distributed training loops.\n\nRESEARCH EXPERIENCE\nPostdoctoral Research Fellow — Keystone Institute for Language Technologies | 2023-09 to present\n- Authored Python and PyTorch training pipelines evaluating parameter-efficient LoRA fine-tuning across 4 open-weight language models on offline academic reasoning benchmarks.\n- Co-authored 3 peer-reviewed conference papers on token pruning and synthetic dataset curation using SLURM GPU clusters.\n- Maintained reproducible Python evaluation notebooks and LaTeX result tables for lab collaborators.\n\nGraduate Research Assistant — Computational Linguistics Lab | 2020-08 to 2023-08\n- Implemented custom PyTorch loss functions and tokenization scripts for domain-specific named-entity recognition corpora.\n\nTECHNICAL STACK\nPython, PyTorch, HuggingFace Transformers, CUDA, SLURM, LaTeX, Jupyter. (No commercial TypeScript, Next.js, CRM webhook, or marketing agency production experience.)\n",
+        "truncated": false,
+        "pages": null,
+        "kind": "paste",
+        "quality": {
+          "level": "ok",
+          "flags": []
+        },
+        "sanitizer": {
+          "removedChars": 0,
+          "directiveHits": 0
+        },
+        "dedupe": {
+          "emailKey": "arjun.mehta@example.com",
+          "phoneKey": "4125550126",
+          "textHash": "4b99cd5ebf640c17618547d72ee1f347d1b102f1ae5af0f99169b809936ddebd"
+        }
+      },
+      "duplicateOfId": null,
+      "duplicateOfLabel": null,
+      "scoreData": {
+        "llm": {
+          "candidate": {
+            "displayName": "Dr. Arjun Mehta",
+            "headline": "Postdoctoral Machine Learning Researcher",
+            "yearsExperience": 4,
+            "location": "Pittsburgh, PA",
+            "roleFamily": "machine_learning_research"
+          },
+          "criteria": [
+            {
+              "criterionId": "C1",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "evaluating parameter-efficient LoRA fine-tuning across 4 open-weight language models on offline academic reasoning benchmarks.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Candidate evaluated open-weight LLMs on offline academic benchmarks rather than shipping production LLM services with traffic."
+            },
+            {
+              "criterionId": "C2",
+              "score": 0,
+              "evidenceState": "contradicted",
+              "quote": "No commercial TypeScript, Next.js, CRM webhook, or marketing agency production experience.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Explicitly states no commercial TypeScript or Next.js experience."
+            },
+            {
+              "criterionId": "C3",
+              "score": 0,
+              "evidenceState": "contradicted",
+              "quote": "No commercial TypeScript, Next.js, CRM webhook, or marketing agency production experience.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Explicitly states no CRM webhook or integration production experience."
+            },
+            {
+              "criterionId": "C4",
+              "score": 1,
+              "evidenceState": "present",
+              "quote": "Postdoctoral Research Fellow — Keystone Institute for Language Technologies | 2023-09 to present",
+              "evidenceStrength": "buzzword_only",
+              "rationale": "Shows remote academic research roles without demonstrating commercial team feature ownership."
+            },
+            {
+              "criterionId": "C5",
+              "score": 0,
+              "evidenceState": "absent",
+              "quote": "",
+              "evidenceStrength": "none",
+              "rationale": "No SQL, database reporting, or marketing attribution tracking evidence provided."
+            },
+            {
+              "criterionId": "C6",
+              "score": 0,
+              "evidenceState": "contradicted",
+              "quote": "No commercial TypeScript, Next.js, CRM webhook, or marketing agency production experience.",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Explicitly disclaims marketing agency production experience."
+            },
+            {
+              "criterionId": "C7",
+              "score": 2,
+              "evidenceState": "present",
+              "quote": "Postdoctoral Research Fellow — Keystone Institute for Language Technologies | 2023-09 to present ... Authored Python and PyTorch training pipelines",
+              "evidenceStrength": "concrete_scope_or_metric",
+              "rationale": "Continuous hands-on Python/PyTorch research code delivery demonstrated through present in current postdoc role."
+            }
+          ],
+          "roles": [
+            {
+              "title": "Postdoctoral Research Fellow",
+              "org": "Keystone Institute for Language Technologies",
+              "start": "2023-09",
+              "end": "present",
+              "fullTime": true
+            },
+            {
+              "title": "Graduate Research Assistant",
+              "org": "Computational Linguistics Lab",
+              "start": "2020-08",
+              "end": "2023-08",
+              "fullTime": true
+            }
+          ],
+          "claimedExpertSkills": [],
+          "whyLine": "Strong PyTorch and academic LLM research background (C1, C7), but explicitly lacks TypeScript, CRM integrations, and marketing domain experience (C2, C3, C6)."
+        },
+        "verification": [
+          {
+            "criterionId": "C1",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 492,
+              "end": 618,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C2",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1137,
+              "end": 1227,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C3",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1137,
+              "end": 1227,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C4",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 346,
+              "end": 442,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "buzzword_only",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C5",
+            "quoteState": "none",
+            "span": null,
+            "entailment": "no_evidence",
+            "entailmentReason": null,
+            "strength": "none",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C6",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 1137,
+              "end": 1227,
+              "similarity": 1
+            },
+            "entailment": "unchecked",
+            "entailmentReason": null,
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          },
+          {
+            "criterionId": "C7",
+            "quoteState": "verified_span",
+            "span": {
+              "start": 346,
+              "end": 491,
+              "similarity": 1
+            },
+            "entailment": "entails",
+            "entailmentReason": "Recent 2023-present role explicitly details authored Python and PyTorch training pipelines.",
+            "strength": "concrete_scope_or_metric",
+            "artifact": "none"
+          }
+        ],
+        "consistency": [],
+        "links": [],
+        "missingCriterionIds": []
+      },
+      "linkVerdicts": [],
+      "scoredAgainstHash": "16c2d912122b049d57271f0040d5cbe6cb79441b05d676b02f43e27f143bc537",
+      "traces": [
+        {
+          "stage": "parse",
+          "model": null,
+          "latencyMs": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "parse-v1"
+        },
+        {
+          "stage": "score",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2331,
+          "inputTokens": 2275,
+          "outputTokens": 905,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "score-v1"
+        },
+        {
+          "stage": "entail",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 755,
+          "inputTokens": 569,
+          "outputTokens": 64,
+          "estCostUsd": null,
+          "cache": "fixture",
+          "promptVersion": "entail-v1"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "stage": "intake",
+      "model": "gemini-3-flash-preview",
+      "latencyMs": 11995,
+      "inputTokens": 1288,
+      "outputTokens": 2903,
+      "estCostUsd": null,
+      "cache": "fixture",
+      "promptVersion": "intake-v1"
+    }
+  ]
+}

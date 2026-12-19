@@ -1,0 +1,797 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Copy,
+  FileWarning,
+  Link2,
+  RotateCcw,
+  ShieldAlert,
+} from 'lucide-react';
+import { ImpactMapStrip } from '@/components/review/impact-map-strip';
+import {
+  InspectionDrawers,
+  type ReviewDrawerTab,
+} from '@/components/review/inspection-drawers';
+import { ProofChips } from '@/components/review/proof-chips';
+import {
+  pickProofLensEntries,
+  ProofLens,
+} from '@/components/review/proof-lens';
+import { TierBadge } from '@/components/screen/tier-badge';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  computePairwiseCalibration,
+  getEffectiveWeights,
+  selectCalibrationPairs,
+} from '@/lib/engine/calibration';
+import { selectTopEvidence } from '@/lib/engine/evidence';
+import { computeFlipCondition } from '@/lib/engine/flip';
+import { computeImpactMap } from '@/lib/engine/impact';
+import { evaluateCandidate, rankCandidates } from '@/lib/engine/score';
+import type { CandidateTier, Scorecard } from '@/lib/schemas';
+import {
+  useProoflineStore,
+  type CandidateDecision,
+  type CandidateRecord,
+} from '@/store/use-proofline-store';
+
+const COMPACT_TIER: Record<CandidateTier, { dot: string; label: string; cls: string }> = {
+  strong_yes: { dot: '●', label: 'Strong', cls: 'text-evidence-ink' },
+  worth_a_call: { dot: '◐', label: 'Call', cls: 'text-accent-foreground' },
+  needs_human_check: { dot: '◌', label: 'Check', cls: 'text-conflict-ink' },
+  not_a_fit: { dot: '○', label: 'No fit', cls: 'text-duplicate-ink' },
+};
+
+const DECISION_OPTIONS: Array<{
+  id: CandidateDecision;
+  label: string;
+  activeClass: string;
+}> = [
+  {
+    id: 'shortlist',
+    label: 'Shortlist',
+    activeClass:
+      'border-evidence-solid bg-evidence text-evidence-ink hover:bg-evidence/85',
+  },
+  {
+    id: 'hold',
+    label: 'Hold',
+    activeClass:
+      'border-conflict-solid bg-conflict text-conflict-ink hover:bg-conflict/85',
+  },
+  {
+    id: 'pass',
+    label: 'Pass',
+    activeClass:
+      'border-duplicate-solid bg-duplicate text-duplicate-ink hover:bg-duplicate/85',
+  },
+];
+
+function MiniBar({
+  value,
+  tone,
+}: {
+  value: number;
+  tone: 'primary' | 'evidence';
+}) {
+  const clamped = Math.max(0, Math.min(100, value));
+  return (
+    <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+      <div
+        className={`h-full rounded-full transition-colors duration-150 ${
+          tone === 'evidence' ? 'bg-evidence-solid' : 'bg-primary'
+        }`}
+        style={{ width: `${clamped}%` }}
+      />
+    </div>
+  );
+}
+
+function RankDeltaBadge({ delta }: { delta: number }) {
+  if (delta === 0) return null;
+  const up = delta > 0;
+  return (
+    <span
+      data-testid="rank-delta-badge"
+      className={`font-mono text-[10px] font-semibold tabular-nums ${
+        up ? 'text-evidence-ink' : 'text-gate-ink'
+      }`}
+    >
+      {up ? `▲${delta}` : `▼${Math.abs(delta)}`}
+    </span>
+  );
+}
+
+type ReviewWorkbenchProps = {
+  scorecard: Scorecard;
+  candidates: ReadonlyArray<CandidateRecord>;
+};
+
+export function ReviewWorkbench({
+  scorecard,
+  candidates,
+}: ReviewWorkbenchProps) {
+  const {
+    selectedCandidateId,
+    weightsOverride,
+    calibrationPicks,
+    proofLensCollapsed,
+    setSelectedCandidateId,
+    setCandidateDecision,
+    setWeightsOverride,
+    setCalibrationPicks,
+    resetCalibration,
+    setProofLensCollapsed,
+  } = useProoflineStore();
+
+  // Closed by default so initial Review view shows only Proof Lens + Ranked List + 5 Beats + Impact Map.
+  const [activeDrawer, setActiveDrawer] = useState<ReviewDrawerTab | null>(null);
+
+  const effectiveWeights = useMemo(
+    () => getEffectiveWeights(scorecard, weightsOverride),
+    [scorecard, weightsOverride],
+  );
+
+  const activeRecords = useMemo(
+    () =>
+      candidates.filter(
+        (c) =>
+          c.status === 'scored' &&
+          c.scoreData !== null &&
+          (c.scoredAgainstHash === null ||
+            c.scoredAgainstHash === scorecard.hash),
+      ),
+    [candidates, scorecard.hash],
+  );
+
+  const byId = useMemo(
+    () => new Map(activeRecords.map((c) => [c.id, c] as const)),
+    [activeRecords],
+  );
+
+  const duplicates = useMemo(
+    () => candidates.filter((c) => c.status === 'duplicate'),
+    [candidates],
+  );
+  const parseFailures = useMemo(
+    () => candidates.filter((c) => c.status === 'parse_failed'),
+    [candidates],
+  );
+
+  const { baselineRanked, baselineRankById, baselineFitById } = useMemo(() => {
+    const evals = activeRecords.map((c) =>
+      evaluateCandidate({
+        candidateId: c.id,
+        scorecard,
+        criteriaEvals: c.scoreData!.llm.criteria,
+        verification: c.scoreData!.verification,
+        parseQuality: c.parse?.quality.level ?? 'ok',
+        duplicateOf: c.duplicateOfId,
+      }),
+    );
+    const ranked = rankCandidates(evals);
+    const rankMap = new Map(ranked.map((r) => [r.candidateId, r.rank] as const));
+    const fitMap = new Map(ranked.map((r) => [r.candidateId, r.fit] as const));
+    return {
+      baselineRanked: ranked,
+      baselineRankById: rankMap,
+      baselineFitById: fitMap,
+    };
+  }, [activeRecords, scorecard]);
+
+  const { effectiveRanked, effectiveRankById } = useMemo(() => {
+    const evals = activeRecords.map((c) =>
+      evaluateCandidate({
+        candidateId: c.id,
+        scorecard,
+        criteriaEvals: c.scoreData!.llm.criteria,
+        verification: c.scoreData!.verification,
+        parseQuality: c.parse?.quality.level ?? 'ok',
+        duplicateOf: c.duplicateOfId,
+        weightsOverride: weightsOverride ?? undefined,
+      }),
+    );
+    const ranked = rankCandidates(evals);
+    return {
+      effectiveRanked: ranked,
+      effectiveRankById: new Map(
+        ranked.map((r) => [r.candidateId, r.rank] as const),
+      ),
+    };
+  }, [activeRecords, scorecard, weightsOverride]);
+
+  const topPriorities = useMemo(() => {
+    return [...scorecard.criteria]
+      .filter((c) => c.weight > 0)
+      .sort(
+        (a, b) =>
+          (effectiveWeights[b.id] ?? b.weight) -
+            (effectiveWeights[a.id] ?? a.weight) || a.id.localeCompare(b.id),
+      )
+      .slice(0, 3);
+  }, [scorecard.criteria, effectiveWeights]);
+
+  const proofLensEntries = useMemo(() => {
+    const topCritId = topPriorities[0]?.id ?? scorecard.criteria[0]?.id;
+    if (!topCritId) return [];
+    return pickProofLensEntries({
+      candidates: activeRecords,
+      rankById: effectiveRankById,
+      criterionId: topCritId,
+    });
+  }, [activeRecords, effectiveRankById, topPriorities, scorecard.criteria]);
+
+  const calibrationCandidates = useMemo(
+    () =>
+      activeRecords.map((c) => ({
+        candidateId: c.id,
+        displayName: c.scoreData!.llm.candidate.displayName,
+        criteriaEvals: c.scoreData!.llm.criteria,
+        verification: c.scoreData!.verification,
+        parseQuality: c.parse?.quality.level ?? 'ok',
+        duplicateOf: c.duplicateOfId,
+      })),
+    [activeRecords],
+  );
+
+  // Use baseline top-8 pairs so the 3 cards stay stable while clicking picks.
+  const calibrationPairs = useMemo(
+    () =>
+      selectCalibrationPairs({
+        scorecard,
+        candidates: calibrationCandidates,
+      }),
+    [scorecard, calibrationCandidates],
+  );
+
+  const calibrationResult = useMemo(() => {
+    if (calibrationPicks.length === 0) return null;
+    return computePairwiseCalibration({
+      scorecard,
+      candidates: calibrationCandidates,
+      picks: calibrationPicks,
+    });
+  }, [scorecard, calibrationCandidates, calibrationPicks]);
+
+  const selectedRanked =
+    effectiveRanked.find((r) => r.candidateId === selectedCandidateId) ??
+    effectiveRanked[0] ??
+    null;
+  const selectedRecord = selectedRanked
+    ? (byId.get(selectedRanked.candidateId) ?? null)
+    : null;
+
+  const topEvidence = useMemo(() => {
+    if (!selectedRecord?.scoreData) return [];
+    return selectTopEvidence({
+      scorecard,
+      criteriaEvals: selectedRecord.scoreData.llm.criteria,
+      verification: selectedRecord.scoreData.verification,
+      weightsOverride,
+    });
+  }, [scorecard, selectedRecord, weightsOverride]);
+
+  const flipCondition = useMemo(() => {
+    if (!selectedRecord) return null;
+    return computeFlipCondition({
+      candidateId: selectedRecord.id,
+      scorecard,
+      candidates: activeRecords.map((c) => ({
+        candidateId: c.id,
+        criteriaEvals: c.scoreData!.llm.criteria,
+        verification: c.scoreData!.verification,
+        parseQuality: c.parse?.quality.level ?? 'ok',
+        duplicateOf: c.duplicateOfId,
+      })),
+      weightsOverride,
+    });
+  }, [activeRecords, scorecard, selectedRecord, weightsOverride]);
+
+  const impactNodes = useMemo(() => {
+    if (!selectedRecord?.scoreData) return [];
+    return computeImpactMap({
+      scorecard,
+      criteriaEvals: selectedRecord.scoreData.llm.criteria,
+      verification: selectedRecord.scoreData.verification,
+      weightsOverride,
+    });
+  }, [scorecard, selectedRecord, weightsOverride]);
+
+  if (!selectedRanked || !selectedRecord || !selectedRecord.scoreData) {
+    return (
+      <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
+        No scored candidates match the current locked scorecard hash. Return to
+        Screen to evaluate resumes.
+      </div>
+    );
+  }
+
+  const baseRankOfSelected =
+    baselineRankById.get(selectedRecord.id) ?? selectedRanked.rank;
+  const selectedRankDelta =
+    weightsOverride !== null ? baseRankOfSelected - selectedRanked.rank : 0;
+
+  const gateEntries = Object.entries(selectedRanked.gateStates);
+  const failedGateIds = gateEntries
+    .filter(([, status]) => status === 'fail')
+    .map(([id]) => id);
+  const unknownGateIds = gateEntries
+    .filter(([, status]) => status === 'unknown')
+    .map(([id]) => id);
+
+  const criterionName = (cid: string) =>
+    scorecard.criteria.find((c) => c.id === cid)?.name ?? cid;
+
+  return (
+    <div data-testid="review-workbench" className="flex flex-col gap-4">
+      {/* Proof Lens (top of Review, collapsible) */}
+      <ProofLens
+        scorecard={scorecard}
+        effectiveWeights={effectiveWeights}
+        entries={proofLensEntries}
+        selectedCandidateId={selectedRecord.id}
+        collapsed={proofLensCollapsed}
+        onToggleCollapsed={() => setProofLensCollapsed(!proofLensCollapsed)}
+        onSelectCandidate={(id) => setSelectedCandidateId(id)}
+      />
+
+      {/* Responsive 2-Column Decision Workbench */}
+      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+        {/* Left: Compact Ranked List */}
+        <aside
+          aria-label="Ranked candidates"
+          className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+        >
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+              Ranked List ({effectiveRanked.length})
+            </h2>
+            {weightsOverride !== null && (
+              <Badge
+                variant="outline"
+                className="border-primary/35 bg-accent px-1.5 py-0 text-[10px] text-accent-foreground"
+              >
+                Calibrated
+              </Badge>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            {effectiveRanked.map((ev) => {
+              const rec = byId.get(ev.candidateId);
+              if (!rec || !rec.scoreData) return null;
+              const isSelected = rec.id === selectedRecord.id;
+              const baseRank = baselineRankById.get(rec.id) ?? ev.rank;
+              const delta = weightsOverride !== null ? baseRank - ev.rank : 0;
+              const compactTier = COMPACT_TIER[ev.tier];
+              const hasArtifact =
+                rec.linkVerdicts.some(
+                  (lv) =>
+                    lv.verdict === 'verified_in_artifact' ||
+                    lv.verdict === 'contradiction',
+                ) || rec.scoreData.links.length > 0;
+              const hasConsistency = rec.scoreData.consistency.length > 0;
+
+              return (
+                <button
+                  key={rec.id}
+                  type="button"
+                  data-testid={`review-rank-row-${rec.id}`}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCandidateId(rec.id)}
+                  className={`flex w-full flex-col gap-1.5 rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                    isSelected
+                      ? 'border-primary bg-accent/40'
+                      : 'border-border/80 bg-surface-subtle/50 hover:bg-surface-subtle'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-foreground">
+                        #{ev.rank}
+                      </span>
+                      <span className="truncate text-xs font-semibold text-foreground">
+                        {rec.scoreData.llm.candidate.displayName}
+                      </span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <RankDeltaBadge delta={delta} />
+                      <span
+                        className={`text-[10px] font-medium ${compactTier.cls}`}
+                      >
+                        <span aria-hidden="true" className="mr-0.5">
+                          {compactTier.dot}
+                        </span>
+                        {compactTier.label}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 flex-1 items-center gap-1 font-mono text-[10px] tabular-nums text-muted-foreground">
+                      <span>F</span>
+                      <MiniBar value={ev.displayFit} tone="primary" />
+                      <span className="w-5 text-right text-foreground">
+                        {ev.displayFit}
+                      </span>
+                    </div>
+                    <div className="flex min-w-0 flex-1 items-center gap-1 font-mono text-[10px] tabular-nums text-muted-foreground">
+                      <span>C</span>
+                      <MiniBar value={ev.displayCoverage} tone="evidence" />
+                      <span className="w-5 text-right text-foreground">
+                        {ev.displayCoverage}
+                      </span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {hasArtifact && (
+                        <Link2
+                          aria-label="Has artifact link"
+                          className="size-3 text-muted-foreground"
+                        />
+                      )}
+                      {hasConsistency && (
+                        <AlertTriangle
+                          aria-label="Consistency flag"
+                          className="size-3 text-conflict-solid"
+                        />
+                      )}
+                      {rec.decision && (
+                        <span
+                          title={`Decision: ${rec.decision}`}
+                          className={`size-2 rounded-full ${
+                            rec.decision === 'shortlist'
+                              ? 'bg-evidence-solid'
+                              : rec.decision === 'hold'
+                                ? 'bg-conflict-solid'
+                                : 'bg-duplicate-solid'
+                          }`}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {(duplicates.length > 0 || parseFailures.length > 0) && (
+            <div className="space-y-1.5 border-t border-border pt-2.5">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                Excluded ($0 LLM)
+              </div>
+              {duplicates.map((dup) => (
+                <div
+                  key={dup.id}
+                  data-testid="review-excluded-duplicate"
+                  className="flex items-center gap-1.5 rounded border border-duplicate-border bg-duplicate px-2 py-1 text-[11px] text-duplicate-ink"
+                >
+                  <Copy className="size-3 shrink-0 text-duplicate-solid" />
+                  <span className="min-w-0 truncate">
+                    {dup.filename} · dup
+                  </span>
+                </div>
+              ))}
+              {parseFailures.map((failed) => (
+                <div
+                  key={failed.id}
+                  data-testid="review-excluded-parse-fail"
+                  className="flex items-center gap-1.5 rounded border border-gate-border bg-gate px-2 py-1 text-[11px] text-gate-ink"
+                >
+                  <FileWarning className="size-3 shrink-0 text-gate-solid" />
+                  <span className="min-w-0 truncate">
+                    {failed.filename} · parse fail
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {baselineRanked.length > 0 && weightsOverride !== null && (
+            <button
+              type="button"
+              onClick={resetCalibration}
+              className="inline-flex items-center justify-center gap-1 text-[11px] font-medium text-primary underline-offset-2 hover:underline"
+            >
+              <RotateCcw className="size-3" />
+              Reset to locked weights
+            </button>
+          )}
+        </aside>
+
+        {/* Right: 5 Decision-Story Beats + Impact Map Strip */}
+        <div className="flex min-w-0 flex-col gap-3">
+          {/* Beat 1 · Role strip */}
+          <div
+            data-testid="beat-1-role-strip"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface-subtle px-4 py-2.5 text-xs"
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-semibold text-foreground">
+                {scorecard.roleTitle}
+              </span>
+              <span className="text-muted-foreground">·</span>
+              <span className="text-muted-foreground">Priorities:</span>
+              {topPriorities.map((c) => {
+                const wt = effectiveWeights[c.id] ?? c.weight;
+                return (
+                  <Badge
+                    key={c.id}
+                    variant="outline"
+                    className="border-border bg-card px-2 py-0.5 text-[11px]"
+                  >
+                    <span className="max-w-[160px] truncate">{c.name}</span>
+                    <span className="ml-1 font-mono tabular-nums text-muted-foreground">
+                      ({wt})
+                    </span>
+                  </Badge>
+                );
+              })}
+            </div>
+
+            {weightsOverride !== null && (
+              <div className="flex items-center gap-2">
+                <Badge
+                  variant="outline"
+                  data-testid="calibrated-badge"
+                  className="border-primary/35 bg-accent text-[11px] text-accent-foreground"
+                >
+                  Calibrated
+                </Badge>
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={resetCalibration}
+                >
+                  Reset
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Beats 2–5 Decision Card */}
+          <article className="flex flex-col divide-y divide-border rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+            {/* Beat 2 · Reveal */}
+            <div
+              data-testid="beat-2-reveal"
+              className="flex flex-col gap-3 p-5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between"
+            >
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-border bg-surface-subtle px-1.5 font-mono text-xs font-semibold tabular-nums text-foreground">
+                    #{selectedRanked.rank}
+                  </span>
+                  <RankDeltaBadge delta={selectedRankDelta} />
+                  <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                    {selectedRecord.scoreData.llm.candidate.displayName}
+                  </h2>
+                  <TierBadge tier={selectedRanked.tier} />
+                  {failedGateIds.length > 0 && (
+                    <Badge
+                      variant="outline"
+                      className="border-gate-border bg-gate text-[11px] text-gate-ink"
+                    >
+                      <ShieldAlert className="mr-1 size-3 text-gate-solid" />
+                      Gate failed ({failedGateIds.join(', ')})
+                    </Badge>
+                  )}
+                  {failedGateIds.length === 0 && unknownGateIds.length > 0 && (
+                    <Badge
+                      variant="outline"
+                      className="border-conflict-border bg-conflict text-[11px] text-conflict-ink"
+                    >
+                      Gate unknown ({unknownGateIds.join(', ')})
+                    </Badge>
+                  )}
+                  {failedGateIds.length === 0 &&
+                    unknownGateIds.length === 0 &&
+                    gateEntries.length > 0 && (
+                      <Badge
+                        variant="outline"
+                        className="border-evidence-border bg-evidence text-[11px] text-evidence-ink"
+                      >
+                        Gate passed
+                      </Badge>
+                    )}
+                  {selectedRanked.parseQuality === 'warn' && (
+                    <Badge
+                      variant="outline"
+                      className="border-conflict-border bg-conflict text-[11px] text-conflict-ink"
+                    >
+                      Parse warn
+                    </Badge>
+                  )}
+                </div>
+
+                <p className="text-xs text-muted-foreground">
+                  {selectedRecord.scoreData.llm.candidate.headline}
+                  {selectedRecord.scoreData.llm.candidate.location
+                    ? ` · ${selectedRecord.scoreData.llm.candidate.location}`
+                    : ''}
+                  {selectedRecord.scoreData.llm.candidate.yearsExperience !== null
+                    ? ` · ${selectedRecord.scoreData.llm.candidate.yearsExperience} yrs`
+                    : ''}
+                </p>
+              </div>
+
+              <div className="flex shrink-0 self-start items-center divide-x divide-border rounded-md border border-border bg-surface-subtle font-mono tabular-nums">
+                {[
+                  { label: 'Fit', value: selectedRanked.displayFit },
+                  { label: 'Coverage', value: selectedRanked.displayCoverage },
+                  { label: 'Upside', value: selectedRanked.displayUpside },
+                ].map((metric) => (
+                  <div key={metric.label} className="px-3 py-1.5 text-center">
+                    <div className="text-[10px] uppercase tracking-[0.05em] text-muted-foreground">
+                      {metric.label}
+                    </div>
+                    <div className="text-sm font-semibold text-foreground">
+                      {metric.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Beat 3 · Proof (Top-3 Evidence Lines) */}
+            <div data-testid="beat-3-proof" className="space-y-3 p-5">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                Top Evidence ({topEvidence.length})
+              </div>
+
+              {topEvidence.length === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  No direct resume quotes were extracted for this candidate.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {topEvidence.map((item) => (
+                    <div
+                      key={item.criterionId}
+                      className={`rounded-lg border p-3 ${
+                        item.isWarning
+                          ? 'border-conflict-border bg-conflict/45'
+                          : 'border-border bg-surface-subtle'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                          <span className="font-mono text-[11px] font-semibold text-primary">
+                            {item.criterionId}
+                          </span>
+                          <span className="font-medium text-foreground">
+                            {item.criterionName}
+                          </span>
+                          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                            (w={item.weight} · s&prime;={item.effectiveScore})
+                          </span>
+                        </div>
+                        <ProofChips chips={item.chips} compact />
+                      </div>
+                      <blockquote className="mt-1.5 text-xs leading-relaxed text-foreground/90">
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Beat 4 · Uncertainty */}
+            <div
+              data-testid="beat-4-uncertainty"
+              className="flex flex-col gap-2 p-5"
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                Uncertainty &amp; Flip Condition
+              </div>
+
+              {flipCondition ? (
+                <div className="rounded-md border border-primary/25 bg-accent/45 px-3.5 py-2.5 text-xs font-medium text-accent-foreground">
+                  <span className="font-mono">{flipCondition.copy}</span>
+                </div>
+              ) : failedGateIds.length > 0 ? (
+                <p className="text-xs text-gate-ink">
+                  Confirmed dealbreaker gate failure on{' '}
+                  {failedGateIds.map(criterionName).join(', ')} caps this
+                  candidate at <strong className="font-semibold">Not a Fit</strong>{' '}
+                  regardless of Fit score.
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  No single-criterion rank-improving flip applies under the
+                  current pool and weights.
+                </p>
+              )}
+
+              {(unknownGateIds.length > 0 ||
+                selectedRanked.downgradedCriterionIds.length > 0) && (
+                <div className="flex flex-wrap gap-2 text-xs text-conflict-ink">
+                  {unknownGateIds.length > 0 && (
+                    <span className="rounded border border-conflict-border bg-conflict/70 px-2.5 py-1">
+                      Unverified gate: {unknownGateIds.map(criterionName).join(', ')}{' '}
+                      (routed to human check, never silently rejected).
+                    </span>
+                  )}
+                  {selectedRanked.downgradedCriterionIds.length > 0 && (
+                    <span className="rounded border border-unicorn-border bg-unicorn/70 px-2.5 py-1 text-unicorn-ink">
+                      Downgrade trigger fired on{' '}
+                      {selectedRanked.downgradedCriterionIds
+                        .map(criterionName)
+                        .join(', ')}
+                      : high-stakes claim lacked verified entailment or artifact
+                      support.
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Beat 5 · Action */}
+            <div
+              data-testid="beat-5-action"
+              className="flex flex-wrap items-center justify-between gap-3 p-5"
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                Decision
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {DECISION_OPTIONS.map((opt) => {
+                  const isActive = selectedRecord.decision === opt.id;
+                  return (
+                    <Button
+                      key={opt.id}
+                      size="sm"
+                      variant="outline"
+                      data-testid={`decision-${opt.id}`}
+                      aria-pressed={isActive}
+                      onClick={() =>
+                        setCandidateDecision(
+                          selectedRecord.id,
+                          isActive ? null : opt.id,
+                        )
+                      }
+                      className={
+                        isActive
+                          ? `${opt.activeClass} font-semibold`
+                          : 'bg-card text-foreground hover:bg-muted'
+                      }
+                    >
+                      {opt.label}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+          </article>
+
+          {/* SVG / CSS Impact Map Strip */}
+          <ImpactMapStrip
+            nodes={impactNodes}
+            candidateKey={selectedRecord.id}
+          />
+        </div>
+      </div>
+
+      {/* Single Inline Collapsible Inspection Drawer Panel (closed by default) */}
+      <InspectionDrawers
+        scorecard={scorecard}
+        record={selectedRecord}
+        evaluation={selectedRanked}
+        effectiveWeights={effectiveWeights}
+        weightsOverride={weightsOverride}
+        calibrationPairs={calibrationPairs}
+        calibrationPicks={calibrationPicks}
+        calibrationCandidates={calibrationCandidates}
+        calibrationResult={calibrationResult}
+        baselineFitById={baselineFitById}
+        activeDrawer={activeDrawer}
+        onSelectDrawer={setActiveDrawer}
+        onSetWeightsOverride={setWeightsOverride}
+        onSetCalibrationPicks={setCalibrationPicks}
+        onResetCalibration={resetCalibration}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,733 @@
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { canonicalJson, sha256Hex } from '../src/lib/engine/sha256.ts';
+
+const ROOT = process.cwd();
+const ROLE_FIXTURE_PATH = path.join(ROOT, 'src/fixtures/demo/role.json');
+const CANDIDATES_DIR = path.join(ROOT, 'src/fixtures/demo/candidates');
+const OUTPUT_PATH = path.join(ROOT, 'src/fixtures/demo/recorded-demo.json');
+
+const BASE_URL = (process.env.RECORD_BASE_URL ?? 'http://127.0.0.1:3000').replace(
+  /\/+$/,
+  '',
+);
+const PACE_MS = 1800;
+
+type TraceStage = {
+  stage: string;
+  model: string | null;
+  latencyMs: number;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  estCostUsd: number | null;
+  cache: 'miss' | 'hit' | 'fixture';
+  promptVersion: string;
+  fallbackReason?: string;
+};
+
+type ApiEnvelope<T> =
+  | { ok: true; data: T; trace: TraceStage[] }
+  | {
+      ok: false;
+      error: { code: string; message: string; retryable: boolean };
+    };
+
+type ParseResult = {
+  text: string;
+  truncated: boolean;
+  pages: number | null;
+  kind: 'pdf' | 'docx' | 'paste';
+  quality: { level: 'ok' | 'warn' | 'fail'; flags: string[] };
+  sanitizer: { removedChars: number; directiveHits: number };
+  dedupe: {
+    emailKey: string | null;
+    phoneKey: string | null;
+    textHash: string;
+  };
+};
+
+type CriterionVerification = {
+  criterionId: string;
+  quoteState: 'verified_span' | 'unverified' | 'none';
+  span: { start: number; end: number; similarity: number } | null;
+  entailment:
+    | 'entails'
+    | 'partial'
+    | 'weak_or_unrelated'
+    | 'no_evidence'
+    | 'unchecked';
+  entailmentReason?: string | null;
+  strength:
+    | 'concrete_scope_or_metric'
+    | 'buzzword_only'
+    | 'artifact_verified'
+    | 'none';
+  artifact: 'verified_in_artifact' | 'claim_only' | 'contradiction' | 'none';
+};
+
+type LinkVerdict = {
+  url: string;
+  kind: 'github_repo' | 'github_profile' | 'web';
+  verdict:
+    | 'verified_in_artifact'
+    | 'claim_only'
+    | 'contradiction'
+    | 'profile_only'
+    | 'reachable'
+    | 'unverified_reachable'
+    | 'unreachable'
+    | 'blocked';
+  reasons: string[];
+  signals: Record<string, unknown>;
+  criterionIds: string[];
+  cache: 'live' | 'snapshot' | 'rate_limited';
+};
+
+type ScoreResponseData = {
+  llm: {
+    candidate: {
+      displayName: string;
+      headline: string;
+      yearsExperience: number | null;
+      location: string | null;
+      roleFamily: string;
+    };
+    criteria: Array<{
+      criterionId: string;
+      score: number;
+      evidenceState: 'present' | 'absent' | 'contradicted';
+      quote: string;
+      evidenceStrength: 'concrete_scope_or_metric' | 'buzzword_only' | 'none';
+      rationale: string;
+    }>;
+    roles: unknown[];
+    claimedExpertSkills: string[];
+    whyLine: string;
+  };
+  verification: CriterionVerification[];
+  consistency: Array<{ kind: string; detail: string }>;
+  links: Array<{
+    url: string;
+    kind: 'github_repo' | 'github_profile' | 'web';
+    claimText: string;
+    criterionIds: string[];
+  }>;
+  missingCriterionIds: string[];
+};
+
+type RecordedCandidate = {
+  id: string;
+  filename: string;
+  status: 'scored' | 'duplicate' | 'parse_failed';
+  parse: ParseResult;
+  duplicateOfId: string | null;
+  duplicateOfLabel: string | null;
+  scoreData: ScoreResponseData | null;
+  linkVerdicts: LinkVerdict[];
+  scoredAgainstHash: string | null;
+  traces: TraceStage[];
+};
+
+type RecordedDemo = {
+  version: 1;
+  recordedAt: string;
+  asOf: string;
+  jd: string;
+  hmNotes: string;
+  intake: unknown;
+  framingAnswers: Record<string, string>;
+  scorecard: {
+    version: 1;
+    roleTitle: string;
+    roleFamily: string;
+    seniority: 'senior';
+    summary: string;
+    criteria: Array<{
+      id: string;
+      name: string;
+      description: string;
+      priority: 'must' | 'nice';
+      dealbreaker: boolean;
+      gateMin: number;
+      weight: number;
+      anchors: { a0: string; a1: string; a2: string; a3: string };
+      source: 'jd' | 'hm_notes' | 'framing_answer';
+    }>;
+    topPriorities: string[];
+    impactNodes: Array<{
+      id: string;
+      label: string;
+      workflow: string;
+      criterionIds: string[];
+    }>;
+    lockedAt: string;
+    hash: string;
+  };
+  candidates: RecordedCandidate[];
+  traces: TraceStage[];
+};
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function normalizeTraces(traces: TraceStage[] | undefined): TraceStage[] {
+  if (!Array.isArray(traces)) return [];
+  return traces.map((t) => ({
+    stage: t.stage,
+    model: t.model ?? null,
+    latencyMs: t.latencyMs,
+    inputTokens: t.inputTokens ?? null,
+    outputTokens: t.outputTokens ?? null,
+    estCostUsd: t.estCostUsd ?? null,
+    cache: 'fixture',
+    promptVersion: t.promptVersion,
+    ...(t.fallbackReason ? { fallbackReason: t.fallbackReason } : {}),
+  }));
+}
+
+function buildCanonicalScorecard(roleTitle: string) {
+  const criteria = [
+    {
+      id: 'C1',
+      name: 'Shipped LLM features in production',
+      description:
+        'Has built and operated production LLM workflows (classification, extraction, routing, or eval checks) with real traffic rather than toy prototypes.',
+      priority: 'must' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 25,
+      anchors: {
+        a0: 'No LLM experience or only theoretical coursework.',
+        a1: 'Prompt templates, RAG demos, or unshipped internal experiments only.',
+        a2: 'Shipped at least one LLM workflow into production with defined handling.',
+        a3: 'Owned production LLM service with structured outputs, fallbacks, evals, or measurable volume.',
+      },
+      source: 'hm_notes' as const,
+    },
+    {
+      id: 'C2',
+      name: 'TypeScript full-stack (Next.js/APIs)',
+      description:
+        'Builds production web apps, typed APIs, and database-backed services end-to-end with TypeScript, Next.js, and Node.js.',
+      priority: 'must' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 20,
+      anchors: {
+        a0: 'No TypeScript, React, or Node.js backend delivery.',
+        a1: 'Frontend-only pages, templates, or minor endpoint edits.',
+        a2: 'Delivered full-stack TypeScript features and APIs in production.',
+        a3: 'Architected and scaled multi-tenant Next.js/Node APIs with automated testing.',
+      },
+      source: 'jd' as const,
+    },
+    {
+      id: 'C3',
+      name: 'Workflow automation & integrations',
+      description:
+        'Designs reliable CRM, ad-platform, and webhook automations (HubSpot, Salesforce, Zapier/n8n, or custom workers).',
+      priority: 'must' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 20,
+      anchors: {
+        a0: 'No integration or workflow automation experience.',
+        a1: 'Basic contact forms or ad-hoc no-code triggers without reliability handling.',
+        a2: 'Built CRM webhooks and background automation workflows for live clients.',
+        a3: 'Owned idempotent multi-system webhook pipelines with retry queues, monitoring, and volume metrics.',
+      },
+      source: 'hm_notes' as const,
+    },
+    {
+      id: 'C4',
+      name: 'Ownership in small remote teams',
+      description:
+        'Ships autonomously end-to-end in small remote teams with clear US Eastern overlap (>= 4h daily).',
+      priority: 'must' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 15,
+      anchors: {
+        a0: 'Only worked in heavily layered teams or with no remote ownership shown.',
+        a1: 'Executed scoped tickets under direct supervision without end-to-end ownership.',
+        a2: 'Owned features end-to-end in a small or remote engineering team.',
+        a3: 'Explicitly operated autonomously in an <=20-person remote team with >=4h US Eastern overlap.',
+      },
+      source: 'hm_notes' as const,
+    },
+    {
+      id: 'C5',
+      name: 'Data & reporting (SQL, attribution)',
+      description:
+        'Builds SQL reporting queries, client dashboards, or marketing attribution tracking views.',
+      priority: 'nice' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 10,
+      anchors: {
+        a0: 'No SQL or analytics reporting evidence.',
+        a1: 'Basic spreadsheets or read-only dashboard consumption.',
+        a2: 'Built SQL queries or dashboards supporting business reporting.',
+        a3: 'Delivered production SQL attribution dashboards measuring pipeline or paid-campaign ROI.',
+      },
+      source: 'jd' as const,
+    },
+    {
+      id: 'C6',
+      name: 'Growth/marketing domain',
+      description:
+        'Familiarity with lead generation, paid acquisition funnels, or local agency client operations.',
+      priority: 'nice' as const,
+      dealbreaker: false,
+      gateMin: 2,
+      weight: 10,
+      anchors: {
+        a0: 'No marketing, growth, or lead-gen domain exposure.',
+        a1: 'Built general websites or unrelated consumer apps.',
+        a2: 'Worked with CRM, ad platforms, or client funnels in a SaaS or agency context.',
+        a3: 'Shipped lead-gen, paid-acquisition, or attribution systems directly for local service or agency clients.',
+      },
+      source: 'jd' as const,
+    },
+    {
+      id: 'C7',
+      name: 'Hands-on coding in last 2 years',
+      description:
+        'Must have written hands-on production code within the last 2 years (not purely executive oversight).',
+      priority: 'must' as const,
+      dealbreaker: true,
+      gateMin: 2,
+      weight: 0,
+      anchors: {
+        a0: 'Explicitly stopped writing hands-on code more than 2 years ago.',
+        a1: 'Unclear recency or undocumented dates on recent engineering work.',
+        a2: 'Recent individual-contributor shipping shown within the last 2 years.',
+        a3: 'Continuous hands-on production coding commits or delivery through 2025–2026.',
+      },
+      source: 'hm_notes' as const,
+    },
+  ];
+
+  const canonicalPayload = criteria.map((c) => ({
+    anchors: {
+      a0: c.anchors.a0,
+      a1: c.anchors.a1,
+      a2: c.anchors.a2,
+      a3: c.anchors.a3,
+    },
+    dealbreaker: c.dealbreaker,
+    description: c.description,
+    gateMin: c.gateMin,
+    id: c.id,
+    name: c.name,
+    priority: c.priority,
+    source: c.source,
+    weight: c.weight,
+  }));
+
+  return {
+    version: 1 as const,
+    roleTitle,
+    roleFamily: 'software_engineering',
+    seniority: 'senior' as const,
+    summary:
+      'Hands-on remote full-stack builder owning production LLM lead-routing workflows, TypeScript/Next.js APIs, and CRM webhook integrations for Lanternfield Growth.',
+    criteria,
+    topPriorities: ['C1', 'C2', 'C3'],
+    impactNodes: [
+      {
+        id: 'N1',
+        label: 'Lead Routing',
+        workflow:
+          'Qualify and route inbound client leads in real time using LLM classification and CRM webhooks.',
+        criterionIds: ['C3', 'C1'],
+      },
+      {
+        id: 'N2',
+        label: 'Campaign Ops',
+        workflow:
+          'Keep ad-platform, landing-page, and CRM webhook syncs reliable across client accounts.',
+        criterionIds: ['C3', 'C2'],
+      },
+      {
+        id: 'N3',
+        label: 'Client Reporting',
+        workflow:
+          'Maintain TypeScript and SQL attribution dashboards showing pipeline conversion.',
+        criterionIds: ['C5', 'C2'],
+      },
+      {
+        id: 'N4',
+        label: 'Internal AI Tools',
+        workflow:
+          'Build small internal AI helpers that cut manual QA and briefing work for account managers.',
+        criterionIds: ['C1', 'C4'],
+      },
+    ],
+    lockedAt: '2026-12-01T12:00:00.000Z',
+    hash: sha256Hex(canonicalJson(canonicalPayload)),
+  };
+}
+
+const ARTIFACT_PRIORITY = {
+  none: 0,
+  claim_only: 1,
+  verified_in_artifact: 2,
+  contradiction: 3,
+} as const;
+
+function applyLinkVerdictsLocal(
+  verification: CriterionVerification[],
+  verdicts: LinkVerdict[],
+  criteriaEvals: ScoreResponseData['llm']['criteria'],
+): CriterionVerification[] {
+  const bestByCrit = new Map<
+    string,
+    'claim_only' | 'verified_in_artifact' | 'contradiction'
+  >();
+  for (const lv of verdicts) {
+    if (
+      lv.verdict !== 'contradiction' &&
+      lv.verdict !== 'verified_in_artifact' &&
+      lv.verdict !== 'claim_only'
+    ) {
+      continue;
+    }
+    for (const cid of lv.criterionIds) {
+      const cur = bestByCrit.get(cid) ?? 'none';
+      if (ARTIFACT_PRIORITY[lv.verdict] > ARTIFACT_PRIORITY[cur]) {
+        bestByCrit.set(cid, lv.verdict);
+      }
+    }
+  }
+
+  const evalById = new Map(criteriaEvals.map((e) => [e.criterionId, e]));
+  return verification.map((v) => {
+    const artifact = bestByCrit.get(v.criterionId);
+    if (!artifact) return { ...v };
+    const ev = evalById.get(v.criterionId);
+    const quote = ev?.quote ?? '';
+    const hasMetric =
+      /\d+(\.\d+)?\s?(%|x|k|m|users|clients|leads|hours|hrs|ms|requests|workflows)\b|\$\s?\d/i.test(
+        quote,
+      );
+    const strength =
+      artifact === 'verified_in_artifact'
+        ? 'artifact_verified'
+        : quote.trim().length === 0
+          ? 'none'
+          : ev?.evidenceStrength === 'concrete_scope_or_metric' || hasMetric
+            ? 'concrete_scope_or_metric'
+            : 'buzzword_only';
+    return { ...v, artifact, strength };
+  });
+}
+
+async function postJson<T>(
+  endpoint: string,
+  payload: unknown,
+): Promise<{ data: T; trace: TraceStage[] }> {
+  const url = `${BASE_URL}${endpoint}`;
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.status === 429) {
+      const retryHeader = res.headers.get('Retry-After');
+      const waitSec = retryHeader ? Math.max(5, Number.parseInt(retryHeader, 10) || 20) : 20;
+      console.warn(`  [429] ${endpoint} rate-limited; waiting ${waitSec}s (attempt ${attempt}/4)...`);
+      await sleep(waitSec * 1000);
+      continue;
+    }
+
+    const body = (await res.json()) as ApiEnvelope<T>;
+    if (body.ok) {
+      return { data: body.data, trace: body.trace };
+    }
+
+    if (body.error.retryable && attempt < 4) {
+      const waitMs = attempt * 4000;
+      console.warn(
+        `  [${body.error.code}] ${endpoint} retryable error; waiting ${waitMs}ms (attempt ${attempt}/4): ${body.error.message}`,
+      );
+      await sleep(waitMs);
+      continue;
+    }
+
+    throw new Error(`${endpoint} failed [${body.error.code}]: ${body.error.message}`);
+  }
+  throw new Error(`${endpoint} exhausted retries.`);
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const onlyIdx = args.indexOf('--only');
+  const onlyFile = onlyIdx >= 0 ? args[onlyIdx + 1] : null;
+  const fresh = args.includes('--fresh');
+
+  console.log(`Recording demo against: ${BASE_URL}`);
+  const healthRes = await fetch(`${BASE_URL}/api/health`);
+  const healthBody = (await healthRes.json()) as ApiEnvelope<{
+    keyConfigured: boolean;
+    fastModel: string;
+    strongModel: string;
+  }>;
+  if (!healthBody.ok || !healthBody.data.keyConfigured) {
+    throw new Error(
+      `Target ${BASE_URL} is not configured with an active LLM key (keyConfigured=${healthBody.ok ? healthBody.data.keyConfigured : 'error'}). Set RECORD_BASE_URL=https://proofline-blush.vercel.app if local server has no key.`,
+    );
+  }
+  console.log(
+    `Target healthy: fast=${healthBody.data.fastModel}, strong=${healthBody.data.strongModel}`,
+  );
+
+  const roleFixture = JSON.parse(await readFile(ROLE_FIXTURE_PATH, 'utf8')) as {
+    roleTitle: string;
+    asOf: string;
+    jd: string;
+    hmNotes: string;
+  };
+  const scorecard = buildCanonicalScorecard(roleFixture.roleTitle);
+
+  let existing: RecordedDemo | null = null;
+  if (!fresh) {
+    try {
+      existing = JSON.parse(
+        await readFile(OUTPUT_PATH, 'utf8'),
+      ) as RecordedDemo;
+    } catch {
+      existing = null;
+    }
+  }
+
+  let intake = existing?.intake ?? null;
+  let intakeTraces = existing?.traces ?? [];
+  if (!intake) {
+    console.log('Recording /api/intake...');
+    const intakeRes = await postJson<{
+      framingQuestions: Array<{ id: string; recommendedOption: string }>;
+    }>('/api/intake', {
+      jd: roleFixture.jd,
+      hmNotes: roleFixture.hmNotes,
+    });
+    intake = intakeRes.data;
+    intakeTraces = normalizeTraces(intakeRes.trace);
+    await sleep(PACE_MS);
+  }
+
+  const framingAnswers: Record<string, string> = {};
+  const intakeObj = intake as {
+    framingQuestions?: Array<{ id: string; recommendedOption: string }>;
+  };
+  for (const q of intakeObj.framingQuestions ?? []) {
+    framingAnswers[q.id] = q.recommendedOption;
+  }
+
+  const files = (await readdir(CANDIDATES_DIR))
+    .filter((f) => f.endsWith('.txt'))
+    .sort();
+  if (files.length !== 12) {
+    throw new Error(`Expected 12 candidate fixtures, found ${files.length}.`);
+  }
+
+  const recordedByFile = new Map<string, RecordedCandidate>();
+  for (const prevCand of existing?.candidates ?? []) {
+    recordedByFile.set(prevCand.filename, prevCand);
+  }
+
+  const saveCheckpoint = async () => {
+    const ordered = files
+      .map((f) => recordedByFile.get(f))
+      .filter((c): c is RecordedCandidate => c !== undefined);
+    const demoPayload: RecordedDemo = {
+      version: 1,
+      recordedAt: new Date().toISOString(),
+      asOf: roleFixture.asOf,
+      jd: roleFixture.jd,
+      hmNotes: roleFixture.hmNotes,
+      intake,
+      framingAnswers,
+      scorecard,
+      candidates: ordered,
+      traces: intakeTraces,
+    };
+    await writeFile(OUTPUT_PATH, `${JSON.stringify(demoPayload, null, 2)}\n`, 'utf8');
+  };
+
+  // Dedupe tracking over already-processed non-failed candidates
+  const seenCandidates: RecordedCandidate[] = [];
+
+  for (const filename of files) {
+    const id = `demo_${filename.replace(/\.txt$/, '').replace(/[^A-Za-z0-9_-]/g, '_')}`;
+    const existingCand = recordedByFile.get(filename);
+    const shouldSkip =
+      existingCand &&
+      existingCand.scoredAgainstHash ===
+        (existingCand.status === 'scored' ? scorecard.hash : null) &&
+      (!onlyFile || onlyFile !== filename);
+
+    if (shouldSkip) {
+      if (existingCand.status !== 'parse_failed') {
+        seenCandidates.push(existingCand);
+      }
+      console.log(`Skipping checkpointed ${filename} (${existingCand.status})`);
+      continue;
+    }
+
+    const rawText = await readFile(path.join(CANDIDATES_DIR, filename), 'utf8');
+    console.log(`Processing ${filename}...`);
+    const parseRes = await postJson<ParseResult>('/api/parse', {
+      pasteText: rawText,
+    });
+    const parseData = parseRes.data;
+    const traces = normalizeTraces(parseRes.trace);
+
+    if (parseData.quality.level === 'fail') {
+      const failRec: RecordedCandidate = {
+        id,
+        filename,
+        status: 'parse_failed',
+        parse: parseData,
+        duplicateOfId: null,
+        duplicateOfLabel: null,
+        scoreData: null,
+        linkVerdicts: [],
+        scoredAgainstHash: null,
+        traces,
+      };
+      recordedByFile.set(filename, failRec);
+      await saveCheckpoint();
+      console.log(`  -> parse_failed (0 LLM calls)`);
+      continue;
+    }
+
+    const dup = seenCandidates.find(
+      (prev) =>
+        (parseData.dedupe.emailKey &&
+          prev.parse.dedupe.emailKey === parseData.dedupe.emailKey) ||
+        (parseData.dedupe.phoneKey &&
+          prev.parse.dedupe.phoneKey === parseData.dedupe.phoneKey) ||
+        prev.parse.dedupe.textHash === parseData.dedupe.textHash,
+    );
+    if (dup) {
+      const dupRec: RecordedCandidate = {
+        id,
+        filename,
+        status: 'duplicate',
+        parse: parseData,
+        duplicateOfId: dup.id,
+        duplicateOfLabel: dup.filename,
+        scoreData: null,
+        linkVerdicts: [],
+        scoredAgainstHash: null,
+        traces,
+      };
+      recordedByFile.set(filename, dupRec);
+      seenCandidates.push(dupRec);
+      await saveCheckpoint();
+      console.log(`  -> duplicate of ${dup.filename} (0 LLM calls)`);
+      continue;
+    }
+
+    const scoreRes = await postJson<ScoreResponseData>('/api/score', {
+      scorecard,
+      candidateId: id,
+      text: parseData.text,
+      parseQuality: parseData.quality.level,
+      directiveHits: parseData.sanitizer.directiveHits,
+      asOf: roleFixture.asOf,
+    });
+    let scoreData = scoreRes.data;
+    const allTraces = [...traces, ...normalizeTraces(scoreRes.trace)];
+
+    let linkVerdicts: LinkVerdict[] = [];
+    if (scoreData.links.length > 0) {
+      const verifyRes = await postJson<LinkVerdict[]>('/api/verify-links', {
+        candidateId: id,
+        links: scoreData.links.slice(0, 3).map((l) => ({
+          url: l.url,
+          claimText: l.claimText,
+          criterionIds: l.criterionIds,
+        })),
+        claimedStack: scoreData.llm.claimedExpertSkills.slice(0, 20),
+      });
+      linkVerdicts = verifyRes.data;
+      allTraces.push(...normalizeTraces(verifyRes.trace));
+      scoreData = {
+        ...scoreData,
+        verification: applyLinkVerdictsLocal(
+          scoreData.verification,
+          linkVerdicts,
+          scoreData.llm.criteria,
+        ),
+      };
+    }
+
+    const rec: RecordedCandidate = {
+      id,
+      filename,
+      status: 'scored',
+      parse: parseData,
+      duplicateOfId: null,
+      duplicateOfLabel: null,
+      scoreData,
+      linkVerdicts,
+      scoredAgainstHash: scorecard.hash,
+      traces: allTraces,
+    };
+    recordedByFile.set(filename, rec);
+    seenCandidates.push(rec);
+    await saveCheckpoint();
+
+    const c1 = scoreData.verification.find((v) => v.criterionId === 'C1');
+    console.log(
+      `  -> scored (${scoreData.llm.candidate.displayName}) | links=${linkVerdicts.length} | C1=${c1?.quoteState}/${c1?.entailment}/${c1?.artifact}`,
+    );
+    await sleep(PACE_MS);
+  }
+
+  // Final assertions for Proof Lens + zero-cost guards
+  console.log('\n--- Recorded Demo Proof Lens Assertions ---');
+  const nadia = recordedByFile.get('01-nadia-haddad.txt');
+  const marcus = recordedByFile.get('04-marcus-vance.txt');
+  const jordan = recordedByFile.get('06-jordan-blake.txt');
+  const dup = recordedByFile.get('07-nadia-haddad-dup.txt');
+  const corrupt = recordedByFile.get('08-corrupt-scan.txt');
+
+  const checkArtifact = (
+    label: string,
+    rec: RecordedCandidate | undefined,
+    expected: string,
+  ) => {
+    const c1 = rec?.scoreData?.verification.find((v) => v.criterionId === 'C1');
+    const actual = c1?.artifact ?? 'missing';
+    console.log(`  ${label}: C1.artifact=${actual} (expected ${expected})`);
+    if (actual !== expected) {
+      throw new Error(
+        `Proof Lens assertion failed for ${label}: expected C1.artifact=${expected}, got ${actual}. Re-run with --only ${rec?.filename}.`,
+      );
+    }
+  };
+
+  checkArtifact('01 Nadia', nadia, 'verified_in_artifact');
+  checkArtifact('06 Jordan', jordan, 'claim_only');
+  checkArtifact('04 Marcus', marcus, 'contradiction');
+
+  if (dup?.status !== 'duplicate' || dup.duplicateOfLabel !== '01-nadia-haddad.txt') {
+    throw new Error(`Expected 07 duplicate of 01, got ${dup?.status} (${dup?.duplicateOfLabel})`);
+  }
+  if (corrupt?.status !== 'parse_failed') {
+    throw new Error(`Expected 08 parse_failed, got ${corrupt?.status}`);
+  }
+
+  console.log(`\nSaved ${OUTPUT_PATH} (${files.length} candidates, scorecard hash ${scorecard.hash.slice(0, 12)}).`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

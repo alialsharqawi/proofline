@@ -6,8 +6,10 @@ import {
   persist,
   type StateStorage,
 } from 'zustand/middleware';
+import recordedDemo from '@/fixtures/demo/recorded-demo.json';
 import roleFixture from '@/fixtures/demo/role.json';
 import { MAX_SESSION_CANDIDATES } from '@/lib/client/batch-queue';
+import type { CalibrationPick } from '@/lib/engine/calibration';
 import {
   computeScorecardHash,
   deriveTopPriorities,
@@ -17,6 +19,7 @@ import type {
   Criterion,
   ImpactNode,
   Intake,
+  LinkVerdict,
   ParseResult,
   Scorecard,
   ScoreResponseData,
@@ -41,6 +44,8 @@ export type CandidateQueueStatus =
   | 'parse_failed'
   | 'error';
 
+export type CandidateDecision = 'shortlist' | 'hold' | 'pass';
+
 export type CandidateRecord = {
   id: string;
   filename: string;
@@ -49,6 +54,8 @@ export type CandidateRecord = {
   duplicateOfId: string | null;
   duplicateOfLabel: string | null;
   scoreData: ScoreResponseData | null;
+  linkVerdicts: LinkVerdict[];
+  decision: CandidateDecision | null;
   scoredAgainstHash: string | null;
   traces: TraceStage[];
   errorMessage: string | null;
@@ -66,6 +73,9 @@ export type ProoflineState = {
   scorecard: Scorecard | null;
   candidates: CandidateRecord[];
   selectedCandidateId: string | null;
+  weightsOverride: Record<string, number> | null;
+  calibrationPicks: CalibrationPick[];
+  proofLensCollapsed: boolean;
   traces: TraceStage[];
   scoredCount: number;
   persistWarning: string | null;
@@ -75,6 +85,7 @@ export type ProoflineState = {
   setJd: (jd: string) => void;
   setHmNotes: (hmNotes: string) => void;
   loadRoleFixture: () => void;
+  loadSampleDemo: () => void;
   setIntake: (intake: Intake, trace?: TraceStage[]) => void;
   setFramingAnswer: (questionId: string, answer: string) => void;
   setScorecard: (scorecard: Scorecard, trace?: TraceStage[]) => void;
@@ -103,6 +114,14 @@ export type ProoflineState = {
   removeCandidate: (candidateId: string) => void;
   clearCandidates: () => void;
   setSelectedCandidateId: (candidateId: string | null) => void;
+  setCandidateDecision: (
+    candidateId: string,
+    decision: CandidateDecision | null,
+  ) => void;
+  setWeightsOverride: (weights: Record<string, number> | null) => void;
+  setCalibrationPicks: (picks: CalibrationPick[]) => void;
+  resetCalibration: () => void;
+  setProofLensCollapsed: (collapsed: boolean) => void;
   resetRole: () => void;
   setPersistWarning: (warning: string | null) => void;
   setHasHydrated: (hydrated: boolean) => void;
@@ -214,6 +233,9 @@ export const useProoflineStore = create<ProoflineState>()(
       scorecard: null,
       candidates: [],
       selectedCandidateId: null,
+      weightsOverride: null,
+      calibrationPicks: [],
+      proofLensCollapsed: false,
       traces: [],
       scoredCount: 0,
       persistWarning: null,
@@ -245,8 +267,51 @@ export const useProoflineStore = create<ProoflineState>()(
           scorecard: null,
           candidates: [],
           selectedCandidateId: null,
+          weightsOverride: null,
+          calibrationPicks: [],
           scoredCount: 0,
         }),
+
+      loadSampleDemo: () => {
+        const demoCandidates: CandidateRecord[] = recordedDemo.candidates.map(
+          (cand) => ({
+            id: cand.id,
+            filename: cand.filename,
+            status: cand.status as CandidateQueueStatus,
+            parse: cand.parse as ParseResult,
+            duplicateOfId: cand.duplicateOfId,
+            duplicateOfLabel: cand.duplicateOfLabel,
+            scoreData: cand.scoreData as ScoreResponseData | null,
+            linkVerdicts: (cand.linkVerdicts ?? []) as LinkVerdict[],
+            decision: null,
+            scoredAgainstHash: cand.scoredAgainstHash,
+            traces: (cand.traces ?? []) as TraceStage[],
+            errorMessage: null,
+            retryable: false,
+            attempts: cand.status === 'scored' ? 1 : 0,
+            addedAt: recordedDemo.recordedAt,
+          }),
+        );
+        const demoScorecard = recordedDemo.scorecard as Scorecard;
+        const demoIntake = recordedDemo.intake as Intake;
+        const demoTraces = (recordedDemo.traces ?? []) as TraceStage[];
+
+        set({
+          activeStep: 'review',
+          jd: recordedDemo.jd,
+          hmNotes: recordedDemo.hmNotes,
+          intake: demoIntake,
+          framingAnswers: { ...recordedDemo.framingAnswers },
+          scorecard: demoScorecard,
+          candidates: demoCandidates,
+          selectedCandidateId: null,
+          weightsOverride: null,
+          calibrationPicks: [],
+          proofLensCollapsed: false,
+          traces: demoTraces,
+          scoredCount: countScoredCandidates(demoCandidates),
+        });
+      },
 
       setIntake: (intake, trace = []) => {
         const defaults: Record<string, string> = {};
@@ -259,6 +324,8 @@ export const useProoflineStore = create<ProoflineState>()(
           scorecard: null,
           candidates: [],
           selectedCandidateId: null,
+          weightsOverride: null,
+          calibrationPicks: [],
           scoredCount: 0,
           traces: [...state.traces, ...trace].slice(-40),
         }));
@@ -278,6 +345,8 @@ export const useProoflineStore = create<ProoflineState>()(
         });
         set((state) => ({
           scorecard: normalized,
+          weightsOverride: null,
+          calibrationPicks: [],
           traces: [...state.traces, ...trace].slice(-40),
         }));
       },
@@ -456,6 +525,8 @@ export const useProoflineStore = create<ProoflineState>()(
               ...state.scorecard,
               lockedAt: null,
             },
+            weightsOverride: null,
+            calibrationPicks: [],
             activeStep: 'role',
           };
         }),
@@ -482,6 +553,8 @@ export const useProoflineStore = create<ProoflineState>()(
           duplicateOfId: null,
           duplicateOfLabel: null,
           scoreData: null,
+          linkVerdicts: [],
+          decision: null,
           scoredAgainstHash: null,
           traces: [],
           errorMessage: null,
@@ -554,10 +627,31 @@ export const useProoflineStore = create<ProoflineState>()(
           candidates: [],
           scoredCount: 0,
           selectedCandidateId: null,
+          calibrationPicks: [],
         }),
 
       setSelectedCandidateId: (selectedCandidateId) =>
         set({ selectedCandidateId }),
+
+      setCandidateDecision: (candidateId, decision) =>
+        set((state) => ({
+          candidates: state.candidates.map((cand) =>
+            cand.id === candidateId ? { ...cand, decision } : cand,
+          ),
+        })),
+
+      setWeightsOverride: (weightsOverride) => set({ weightsOverride }),
+
+      setCalibrationPicks: (calibrationPicks) => set({ calibrationPicks }),
+
+      resetCalibration: () =>
+        set({
+          weightsOverride: null,
+          calibrationPicks: [],
+        }),
+
+      setProofLensCollapsed: (proofLensCollapsed) =>
+        set({ proofLensCollapsed }),
 
       resetRole: () =>
         set({
@@ -568,6 +662,9 @@ export const useProoflineStore = create<ProoflineState>()(
           scorecard: null,
           candidates: [],
           selectedCandidateId: null,
+          weightsOverride: null,
+          calibrationPicks: [],
+          proofLensCollapsed: false,
           traces: [],
           scoredCount: 0,
         }),
@@ -577,16 +674,35 @@ export const useProoflineStore = create<ProoflineState>()(
     }),
     {
       name: 'proofline-store-v1',
-      version: 2,
+      version: 3,
       migrate: (persistedState: unknown) => {
         const prev = (persistedState ?? {}) as Partial<ProoflineState>;
         const candidates = Array.isArray(prev.candidates)
-          ? prev.candidates
+          ? prev.candidates.map((cand) => ({
+              ...cand,
+              linkVerdicts: Array.isArray(cand.linkVerdicts)
+                ? cand.linkVerdicts
+                : [],
+              decision:
+                cand.decision === 'shortlist' ||
+                cand.decision === 'hold' ||
+                cand.decision === 'pass'
+                  ? cand.decision
+                  : null,
+            }))
           : [];
         return {
           ...prev,
           candidates,
           selectedCandidateId: prev.selectedCandidateId ?? null,
+          weightsOverride:
+            prev.weightsOverride && typeof prev.weightsOverride === 'object'
+              ? prev.weightsOverride
+              : null,
+          calibrationPicks: Array.isArray(prev.calibrationPicks)
+            ? prev.calibrationPicks
+            : [],
+          proofLensCollapsed: Boolean(prev.proofLensCollapsed),
           scoredCount: countScoredCandidates(candidates),
         } as ProoflineState;
       },
@@ -600,6 +716,9 @@ export const useProoflineStore = create<ProoflineState>()(
         scorecard: state.scorecard,
         candidates: state.candidates,
         selectedCandidateId: state.selectedCandidateId,
+        weightsOverride: state.weightsOverride,
+        calibrationPicks: state.calibrationPicks,
+        proofLensCollapsed: state.proofLensCollapsed,
         traces: state.traces,
         scoredCount: state.scoredCount,
       }),
