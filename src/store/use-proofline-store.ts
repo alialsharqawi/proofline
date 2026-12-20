@@ -8,7 +8,10 @@ import {
 } from 'zustand/middleware';
 import recordedDemo from '@/fixtures/demo/recorded-demo.json';
 import roleFixture from '@/fixtures/demo/role.json';
-import { MAX_SESSION_CANDIDATES } from '@/lib/client/batch-queue';
+import {
+  clearClientScoreCache,
+  MAX_SESSION_CANDIDATES,
+} from '@/lib/client/batch-queue';
 import {
   getRecordedDemoPostings,
   getRecordedDemoScreenKits,
@@ -182,6 +185,7 @@ export type ProoflineState = {
   ) => void;
   clearPostings: () => void;
   resetRole: () => void;
+  resetSession: () => void;
   setPersistWarning: (warning: string | null) => void;
   setHasHydrated: (hydrated: boolean) => void;
 };
@@ -876,6 +880,32 @@ export const useProoflineStore = create<ProoflineState>()(
           traces: [],
           scoredCount: 0,
         }),
+
+      resetSession: () => {
+        clearClientScoreCache();
+        set({
+          activeStep: 'landing',
+          visitedSteps: [],
+          jd: '',
+          hmNotes: '',
+          intake: null,
+          framingAnswers: {},
+          scorecard: null,
+          candidates: [],
+          selectedCandidateId: null,
+          weightsOverride: null,
+          calibrationPicks: [],
+          proofLensCollapsed: false,
+          postingRegion: 'global_remote',
+          ...emptyPostingState(),
+          screenKits: {},
+          screenKitTraces: {},
+          traces: [],
+          scoredCount: 0,
+          persistWarning: null,
+        });
+        useProoflineStore.persist.clearStorage();
+      },
 
       setPersistWarning: (persistWarning) => set({ persistWarning }),
       setHasHydrated: (hasHydrated) => set({ hasHydrated }),

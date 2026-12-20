@@ -107,6 +107,25 @@ export function writeClientScoreCache(
   }
 }
 
+export function clearClientScoreCache(): number {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith(CLIENT_SCORE_CACHE_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      window.localStorage.removeItem(key);
+    }
+    return keysToRemove.length;
+  } catch {
+    return 0;
+  }
+}
+
 export function buildClientCacheHitTrace(modelId: string | null): TraceStage {
   return {
     stage: 'score',

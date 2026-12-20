@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  clearClientScoreCache,
   findDuplicateMatch,
   runConcurrentBatchQueue,
 } from '@/lib/client/batch-queue';
@@ -134,5 +135,30 @@ describe('client batch queue & dedup (T3)', () => {
     expect(sleepCalls).toContain(6000);
     expect(sleepCalls).toContain(1000);
     expect(sleepCalls).toContain(3000);
+  });
+
+  it('removes only proofline-score-cache-v1:* keys via clearClientScoreCache', () => {
+    const backing = new Map<string, string>([
+      ['proofline-score-cache-v1:abc', '{"ok":true}'],
+      ['proofline-score-cache-v1:def', '{"ok":true}'],
+      ['other-app-key', 'keep-me'],
+    ]);
+    const fakeStorage = {
+      get length() {
+        return backing.size;
+      },
+      key: (i: number) => Array.from(backing.keys())[i] ?? null,
+      removeItem: (k: string) => {
+        backing.delete(k);
+      },
+    };
+    vi.stubGlobal('window', { localStorage: fakeStorage });
+    try {
+      const removed = clearClientScoreCache();
+      expect(removed).toBe(2);
+      expect(Array.from(backing.keys())).toEqual(['other-app-key']);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

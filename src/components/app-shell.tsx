@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   CheckCircle2,
   Lock,
+  RotateCcw,
 } from 'lucide-react';
 import { BriefStudio } from '@/components/brief/brief-studio';
 import { LandingHero } from '@/components/landing/landing-hero';
@@ -48,10 +49,33 @@ export function AppShell() {
     hasHydrated,
     setActiveStep,
     loadSampleDemo,
+    resetSession,
     setPersistWarning,
   } = useProoflineStore();
 
   const [health, setHealth] = useState<HealthData | null>(null);
+  const [sessionResetDone, setSessionResetDone] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  function handleResetSession() {
+    resetSession();
+    setSessionResetDone(true);
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setSessionResetDone(false);
+      resetTimerRef.current = null;
+    }, 1800);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -330,12 +354,33 @@ export function AppShell() {
           <span>
             Proofline · Local browser session storage · Fictional fixtures only
           </span>
-          <Link
-            href="/debug"
-            className="underline-offset-4 hover:text-foreground hover:underline"
-          >
-            System diagnostics
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              data-testid="reset-session-btn"
+              onClick={handleResetSession}
+              title="Clear saved local session and score cache, then return to Landing"
+              className="inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {sessionResetDone ? (
+                <>
+                  <CheckCircle2 className="size-3.5 text-evidence-solid" />
+                  <span className="text-evidence-ink">Session cleared</span>
+                </>
+              ) : (
+                <>
+                  <RotateCcw className="size-3" />
+                  <span>Reset session</span>
+                </>
+              )}
+            </button>
+            <Link
+              href="/debug"
+              className="underline-offset-4 hover:text-foreground hover:underline"
+            >
+              System diagnostics
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
