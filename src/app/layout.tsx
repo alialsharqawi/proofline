@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
-const ibmPlexSans = IBM_Plex_Sans({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-sans',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={cn(
         'font-sans',
-        ibmPlexSans.variable,
+        inter.variable,
         ibmPlexMono.variable,
       )}
     >
