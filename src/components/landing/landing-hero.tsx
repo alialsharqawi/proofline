@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import type { WorkflowRouteStep } from '@/store/use-proofline-store';
 
 type PreviewTab = 'proof' | 'role' | 'posting';
 
@@ -115,7 +116,7 @@ const SHOWCASE_TABS: Array<{
 ];
 
 type LandingHeroProps = {
-  onRunDemo: () => void;
+  onRunDemo: (targetStep?: WorkflowRouteStep) => void;
   onStartRole: () => void;
 };
 
@@ -176,7 +177,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
           <Button
             size="lg"
             data-testid="run-sample-demo-btn"
-            onClick={onRunDemo}
+            onClick={() => onRunDemo('role')}
             className="h-12 rounded-xl px-7 text-[15px] font-semibold shadow-[0_8px_20px_-8px_rgba(19,78,74,0.48)] transition-transform duration-200 hover:-translate-y-0.5"
           >
             <Sparkles className="size-4" />
@@ -194,7 +195,15 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
         </div>
 
         <p className="pl-stagger-3 mt-3.5 text-xs text-muted-foreground">
-          Pre-recorded 12-candidate fictional demo · Zero API keys required · $0 live calls
+          Pre-recorded 12-candidate fictional demo · Zero API keys required · $0 live calls ·{' '}
+          <button
+            type="button"
+            data-testid="run-sample-demo-review-btn"
+            onClick={() => onRunDemo('review')}
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Jump straight to Review →
+          </button>
         </p>
 
         {/* Interactive 3-Tab Showcase Frame */}
@@ -245,7 +254,15 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                 </div>
                 <button
                   type="button"
-                  onClick={onRunDemo}
+                  onClick={() =>
+                    onRunDemo(
+                      activeTab === 'proof'
+                        ? 'review'
+                        : activeTab === 'posting'
+                          ? 'posting'
+                          : 'role',
+                    )
+                  }
                   className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
                   <span>Open full demo</span>
@@ -554,7 +571,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
         </div>
         <Button
           size="lg"
-          onClick={onRunDemo}
+          onClick={() => onRunDemo('role')}
           className="h-11 shrink-0 rounded-xl px-6 text-sm font-semibold shadow-[0_6px_16px_-8px_rgba(19,78,74,0.45)]"
         >
           Try the $0 demo

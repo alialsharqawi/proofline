@@ -41,6 +41,24 @@ export type WorkflowStep =
   | 'review'
   | 'brief';
 
+export type WorkflowRouteStep = Exclude<WorkflowStep, 'landing'>;
+
+const VALID_ROUTE_STEPS: ReadonlySet<WorkflowRouteStep> = new Set([
+  'role',
+  'posting',
+  'screen',
+  'review',
+  'brief',
+]);
+
+function addVisitedStep(
+  visited: ReadonlyArray<WorkflowRouteStep>,
+  step: WorkflowStep,
+): WorkflowRouteStep[] {
+  if (step === 'landing') return [...visited];
+  return visited.includes(step) ? [...visited] : [...visited, step];
+}
+
 export type CandidateQueueStatus =
   | 'queued'
   | 'parsing'
@@ -78,6 +96,7 @@ export type PostingTracesState = {
 
 export type ProoflineState = {
   activeStep: WorkflowStep;
+  visitedSteps: WorkflowRouteStep[];
   jd: string;
   hmNotes: string;
   intake: Intake | null;
@@ -105,7 +124,7 @@ export type ProoflineState = {
   setJd: (jd: string) => void;
   setHmNotes: (hmNotes: string) => void;
   loadRoleFixture: () => void;
-  loadSampleDemo: () => void;
+  loadSampleDemo: (targetStep?: WorkflowRouteStep) => void;
   setIntake: (intake: Intake, trace?: TraceStage[]) => void;
   setFramingAnswer: (questionId: string, answer: string) => void;
   setScorecard: (scorecard: Scorecard, trace?: TraceStage[]) => void;
@@ -279,6 +298,7 @@ export const useProoflineStore = create<ProoflineState>()(
   persist(
     (set, get) => ({
       activeStep: 'landing',
+      visitedSteps: [],
       jd: '',
       hmNotes: '',
       intake: null,
@@ -299,7 +319,7 @@ export const useProoflineStore = create<ProoflineState>()(
       hasHydrated: false,
 
       setActiveStep: (step) => {
-        const { scorecard, scoredCount } = get();
+        const { scorecard, scoredCount, visitedSteps } = get();
         const isLocked = Boolean(scorecard?.lockedAt);
         if ((step === 'posting' || step === 'screen') && !isLocked) {
           return;
@@ -307,7 +327,10 @@ export const useProoflineStore = create<ProoflineState>()(
         if ((step === 'review' || step === 'brief') && scoredCount < 1) {
           return;
         }
-        set({ activeStep: step });
+        set({
+          activeStep: step,
+          visitedSteps: addVisitedStep(visitedSteps, step),
+        });
       },
 
       setJd: (jd) => set({ jd }),
@@ -317,6 +340,7 @@ export const useProoflineStore = create<ProoflineState>()(
       loadRoleFixture: () =>
         set({
           activeStep: 'role',
+          visitedSteps: ['role'],
           jd: roleFixture.jd,
           hmNotes: roleFixture.hmNotes,
           intake: null,
@@ -332,7 +356,7 @@ export const useProoflineStore = create<ProoflineState>()(
           scoredCount: 0,
         }),
 
-      loadSampleDemo: () => {
+      loadSampleDemo: (targetStep = 'role') => {
         const demoCandidates: CandidateRecord[] = recordedDemo.candidates.map(
           (cand) => ({
             id: cand.id,
@@ -370,7 +394,8 @@ export const useProoflineStore = create<ProoflineState>()(
         }
 
         set({
-          activeStep: 'review',
+          activeStep: targetStep,
+          visitedSteps: [targetStep],
           jd: recordedDemo.jd,
           hmNotes: recordedDemo.hmNotes,
           intake: demoIntake,
@@ -637,6 +662,7 @@ export const useProoflineStore = create<ProoflineState>()(
             weightsOverride: null,
             calibrationPicks: [],
             activeStep: 'role',
+            visitedSteps: ['role'],
           };
         }),
 
@@ -832,6 +858,7 @@ export const useProoflineStore = create<ProoflineState>()(
 
       resetRole: () =>
         set({
+          visitedSteps: [],
           jd: '',
           hmNotes: '',
           intake: null,
@@ -855,9 +882,18 @@ export const useProoflineStore = create<ProoflineState>()(
     }),
     {
       name: 'proofline-store-v1',
-      version: 5,
+      version: 6,
       migrate: (persistedState: unknown) => {
         const prev = (persistedState ?? {}) as Partial<ProoflineState>;
+        const rawVisited = Array.isArray(prev.visitedSteps)
+          ? prev.visitedSteps.filter((s): s is WorkflowRouteStep =>
+              VALID_ROUTE_STEPS.has(s as WorkflowRouteStep),
+            )
+          : [];
+        const visitedSteps =
+          prev.activeStep && prev.activeStep !== 'landing'
+            ? addVisitedStep(rawVisited, prev.activeStep)
+            : rawVisited;
         const candidates = Array.isArray(prev.candidates)
           ? prev.candidates.map((cand) => ({
               ...cand,
@@ -891,6 +927,7 @@ export const useProoflineStore = create<ProoflineState>()(
             : {};
         return {
           ...prev,
+          visitedSteps,
           candidates,
           selectedCandidateId: prev.selectedCandidateId ?? null,
           weightsOverride:
@@ -934,6 +971,7 @@ export const useProoflineStore = create<ProoflineState>()(
       storage: createJSONStorage(() => safeLocalStorage),
       partialize: (state) => ({
         activeStep: state.activeStep,
+        visitedSteps: state.visitedSteps,
         jd: state.jd,
         hmNotes: state.hmNotes,
         intake: state.intake,

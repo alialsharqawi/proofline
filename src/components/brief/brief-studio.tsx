@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink, Link2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy, ExternalLink, Link2 } from 'lucide-react';
 import { BriefView } from '@/components/brief/brief-view';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,7 @@ type BriefStudioProps = {
 };
 
 export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
-  const { weightsOverride, screenKits } = useProoflineStore();
+  const { weightsOverride, screenKits, setActiveStep } = useProoflineStore();
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const briefPayload = useMemo<BriefPayload>(() => {
@@ -232,6 +232,15 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
+            <Button
+              size="xs"
+              variant="ghost"
+              data-testid="brief-back-to-review-btn"
+              onClick={() => setActiveStep('review')}
+            >
+              <ArrowLeft className="size-3.5" />
+              Back to Review
+            </Button>
             <Badge
               variant="outline"
               data-testid="brief-hash-budget-badge"

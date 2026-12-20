@@ -745,7 +745,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
               variant="secondary"
               data-testid="screen-load-demo-btn"
               disabled={batchActive}
-              onClick={loadSampleDemo}
+              onClick={() => loadSampleDemo('screen')}
             >
               Load 12-candidate sample demo ($0)
             </Button>

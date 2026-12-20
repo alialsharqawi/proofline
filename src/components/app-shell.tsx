@@ -19,11 +19,12 @@ import type { ApiEnvelope } from '@/lib/api/envelope';
 import type { HealthData } from '@/lib/schemas';
 import {
   useProoflineStore,
+  type WorkflowRouteStep,
   type WorkflowStep,
 } from '@/store/use-proofline-store';
 
 const STEPPER_ITEMS: Array<{
-  id: Exclude<WorkflowStep, 'landing'>;
+  id: WorkflowRouteStep;
   label: string;
 }> = [
   { id: 'role', label: 'Role' },
@@ -36,6 +37,7 @@ const STEPPER_ITEMS: Array<{
 export function AppShell() {
   const {
     activeStep,
+    visitedSteps,
     scorecard,
     candidates,
     scoredCount,
@@ -77,23 +79,94 @@ export function AppShell() {
     (Object.keys(baselinePostings).length > 0 ||
       Object.keys(rewrittenPostings).length > 0);
 
-  function isStepEnabled(stepId: Exclude<WorkflowStep, 'landing'>): boolean {
+  function isStepEnabled(stepId: WorkflowRouteStep): boolean {
     if (stepId === 'role') return true;
     if (stepId === 'posting' || stepId === 'screen') return isLocked;
     if (stepId === 'review' || stepId === 'brief') return scoredCount >= 1;
     return false;
   }
 
-  function stepTooltip(stepId: Exclude<WorkflowStep, 'landing'>): string {
-    if (stepId === 'role') return 'Intake reality-check and scorecard lock';
-    if (stepId === 'posting' || stepId === 'screen') {
+  function hasStepData(stepId: WorkflowRouteStep): boolean {
+    return (
+      (stepId === 'role' && isLocked) ||
+      (stepId === 'posting' && hasPostingForScorecard) ||
+      (stepId === 'screen' && scoredCount >= 1)
+    );
+  }
+
+  function stepTooltip(stepId: WorkflowRouteStep): string {
+    if (stepId === 'role') {
+      return 'Intake reality-check and scorecard lock (unlocks Posting & Screen together)';
+    }
+    if (stepId === 'posting') {
+      if (!isLocked) {
+        return 'Lock the scorecard in Role to unlock (parallel with Screen)';
+      }
+      return scoredCount >= 1
+        ? 'Open Posting — pool diagnostics ready for rewrite'
+        : 'Open Posting (unlocked in parallel with Screen)';
+    }
+    if (stepId === 'screen') {
       return isLocked
-        ? `Open ${stepId}`
-        : 'Lock the scorecard in Role to unlock';
+        ? 'Open Screen (unlocked in parallel with Posting)'
+        : 'Lock the scorecard in Role to unlock (parallel with Posting)';
     }
     return scoredCount >= 1
       ? `Open ${stepId}`
       : 'Requires at least 1 scored candidate';
+  }
+
+  function renderStepButton(
+    item: { id: WorkflowRouteStep; label: string },
+    idx: number,
+  ) {
+    const enabled = isStepEnabled(item.id);
+    const isActive = displayedStep === item.id;
+    const isVisited = visitedSteps.includes(item.id);
+    const hasData = hasStepData(item.id);
+    const isCompleted = isVisited && hasData && !isActive;
+    const isReadyUnvisited = !isVisited && hasData && !isActive;
+
+    return (
+      <button
+        key={item.id}
+        type="button"
+        data-testid={`stepper-${item.id}`}
+        disabled={!enabled}
+        title={
+          isReadyUnvisited
+            ? `${stepTooltip(item.id)} (data ready)`
+            : stepTooltip(item.id)
+        }
+        onClick={() => setActiveStep(item.id)}
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
+          isActive
+            ? 'border-primary bg-primary text-primary-foreground'
+            : isCompleted
+              ? 'border-evidence-border bg-evidence text-evidence-ink hover:bg-evidence/80'
+              : enabled
+                ? 'border-transparent text-foreground hover:border-border hover:bg-muted'
+                : 'cursor-not-allowed border-transparent text-muted-foreground/65'
+        }`}
+      >
+        {isCompleted ? (
+          <CheckCircle2 className="size-3.5 text-evidence-solid" />
+        ) : !enabled ? (
+          <Lock className="size-3" />
+        ) : (
+          <span className="font-mono text-xs tabular-nums opacity-75">
+            {idx + 1}
+          </span>
+        )}
+        <span>{item.label}</span>
+        {isReadyUnvisited && (
+          <span
+            aria-label="data ready"
+            className="size-1.5 rounded-full bg-evidence-solid"
+          />
+        )}
+      </button>
+    );
   }
 
   const displayedStep: WorkflowStep = !hasHydrated
@@ -130,54 +203,48 @@ export function AppShell() {
           </button>
 
           <nav aria-label="Workflow steps" className="flex flex-wrap items-center gap-1">
-            {STEPPER_ITEMS.map((item, idx) => {
-              const enabled = isStepEnabled(item.id);
-              const isActive = displayedStep === item.id;
-              const isCompleted =
-                (item.id === 'role' && isLocked) ||
-                (item.id === 'posting' && hasPostingForScorecard) ||
-                (item.id === 'screen' && scoredCount >= 1);
-
-              return (
-                <div key={item.id} className="flex items-center">
-                  <button
-                    type="button"
-                    data-testid={`stepper-${item.id}`}
-                    disabled={!enabled}
-                    title={stepTooltip(item.id)}
-                    onClick={() => setActiveStep(item.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
-                      isActive
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : isCompleted
-                          ? 'border-evidence-border bg-evidence text-evidence-ink hover:bg-evidence/80'
-                          : enabled
-                            ? 'border-transparent text-foreground hover:border-border hover:bg-muted'
-                            : 'cursor-not-allowed border-transparent text-muted-foreground/65'
-                    }`}
-                  >
-                    {isCompleted ? (
-                      <CheckCircle2 className="size-3.5 text-evidence-solid" />
-                    ) : !enabled ? (
-                      <Lock className="size-3" />
-                    ) : (
-                      <span className="font-mono text-xs tabular-nums opacity-75">
-                        {idx + 1}
-                      </span>
-                    )}
-                    <span>{item.label}</span>
-                  </button>
-                  {idx < STEPPER_ITEMS.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="mx-0.5 text-xs text-muted-foreground/45"
-                    >
-                      →
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+            {renderStepButton(STEPPER_ITEMS[0]!, 0)}
+            <div className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="mx-0.5 text-xs text-muted-foreground/45"
+              >
+                →
+              </span>
+              <div
+                role="group"
+                aria-label="Unlocked in parallel after Role lock"
+                title="Unlocked in parallel once Role is locked — run either or both before Review"
+                className="flex items-center gap-0.5 rounded-full border border-dashed border-border/90 bg-surface-subtle/60 px-1 py-0.5"
+              >
+                {renderStepButton(STEPPER_ITEMS[1]!, 1)}
+                <span
+                  aria-hidden="true"
+                  className="px-0.5 text-xs text-muted-foreground/55"
+                >
+                  ·
+                </span>
+                {renderStepButton(STEPPER_ITEMS[2]!, 2)}
+              </div>
+            </div>
+            <div className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="mx-0.5 text-xs text-muted-foreground/45"
+              >
+                →
+              </span>
+              {renderStepButton(STEPPER_ITEMS[3]!, 3)}
+            </div>
+            <div className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="mx-0.5 text-xs text-muted-foreground/45"
+              >
+                →
+              </span>
+              {renderStepButton(STEPPER_ITEMS[4]!, 4)}
+            </div>
           </nav>
 
           <div className="flex items-center gap-2">
