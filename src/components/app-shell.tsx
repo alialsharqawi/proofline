@@ -3,12 +3,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
   CheckCircle2,
   Lock,
-  Sparkles,
 } from 'lucide-react';
 import { BriefStudio } from '@/components/brief/brief-studio';
+import { LandingHero } from '@/components/landing/landing-hero';
 import { PostingStudio } from '@/components/posting/posting-studio';
 import { ReviewWorkbench } from '@/components/review/review-workbench';
 import { RoleIntakeFlow } from '@/components/role-intake-flow';
@@ -16,7 +15,6 @@ import { ScreenBatchView } from '@/components/screen/screen-batch-view';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import type { ApiEnvelope } from '@/lib/api/envelope';
 import type { HealthData } from '@/lib/schemas';
 import {
@@ -111,7 +109,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Top Bar + 5-Stage Stepper */}
-      <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-border/75 bg-card/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
@@ -192,6 +190,12 @@ export function AppShell() {
                     : 'border-duplicate-border bg-duplicate text-[12.5px] font-medium text-duplicate-ink'
                 }
               >
+                {health.keyConfigured && (
+                  <span className="relative mr-1 inline-flex size-2 items-center justify-center">
+                    <span className="pl-beacon-ring absolute inline-flex size-full rounded-full bg-evidence-solid" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-evidence-solid" />
+                  </span>
+                )}
                 {health.keyConfigured ? 'Live AI Ready' : 'Offline Mode'}
               </Badge>
             )}
@@ -217,186 +221,10 @@ export function AppShell() {
         )}
 
         {displayedStep === 'landing' && (
-          <section className="pl-stage-enter mx-auto flex w-full max-w-4xl flex-col gap-7 py-6 sm:py-12">
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="w-fit border-primary/30 bg-accent font-mono text-[12.5px] font-semibold text-accent-foreground"
-                >
-                  Proofline · Auditable Candidate Screening
-                </Badge>
-                <Badge
-                  variant="outline"
-                  className="w-fit border-border bg-card font-mono text-[12.5px] text-muted-foreground"
-                >
-                  LLMs extract · TypeScript scores
-                </Badge>
-              </div>
-              <h1 className="text-balance text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-[2.75rem]">
-                Don&apos;t just shortlist talent.{' '}
-                <span className="text-primary sm:block">
-                  Build the case for the hire.
-                </span>
-              </h1>
-
-              {/* 3-line narrative strip */}
-              <div className="divide-y divide-border/70 overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_3px_rgba(17,19,21,0.05)]">
-                {[
-                  {
-                    num: '01',
-                    lead: 'Three identical claims.',
-                    body: 'Three resumes all claim “Built AI automations”—so Proofline verifies quotes verbatim, tests entailment blind, and checks public artifacts.',
-                  },
-                  {
-                    num: '02',
-                    lead: 'Reality-check before screening.',
-                    body: 'Compare your JD against hiring manager notes to catch office/tenure contradictions, vague buzzwords, and unicorn traps upfront.',
-                  },
-                  {
-                    num: '03',
-                    lead: 'Deterministic, auditable math.',
-                    body: 'Lock an anchored scorecard with weight-0 dealbreaker gates and a SHA-256 hash to unlock Posting, Screen, Review, and Brief.',
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.num}
-                    className="flex items-start gap-3.5 px-5 py-3.5 text-sm leading-relaxed text-muted-foreground"
-                  >
-                    <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-accent font-mono text-xs font-bold text-primary">
-                      {item.num}
-                    </span>
-                    <p>
-                      <strong className="font-semibold text-foreground">
-                        {item.lead}
-                      </strong>{' '}
-                      {item.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button
-                  size="lg"
-                  className="px-5 shadow-[0_1px_3px_rgba(19,78,74,0.28)]"
-                  data-testid="run-sample-demo-btn"
-                  onClick={loadSampleDemo}
-                >
-                  <Sparkles className="size-4" />
-                  Run sample demo
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="px-5"
-                  onClick={() => setActiveStep('role')}
-                >
-                  Start a new role
-                  <ArrowRight className="size-4" />
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Loads the pre-recorded 12-candidate fictional{' '}
-                <strong className="font-semibold text-foreground">
-                  Lanternfield Growth
-                </strong>{' '}
-                demo directly into Review at $0 (zero live LLM calls).
-              </p>
-            </div>
-
-            {/* Compact static Proof Lens teaser */}
-            <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                {
-                  top: 'border-t-evidence-solid',
-                  title: 'Verified in Artifact',
-                  quote:
-                    '“Built AI automations…” → live repo, README, commits & tests.',
-                  chips: [
-                    {
-                      label: '✓ span',
-                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
-                    },
-                    {
-                      label: 'entails',
-                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
-                    },
-                    {
-                      label: 'artifact ✓',
-                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
-                    },
-                  ],
-                },
-                {
-                  top: 'border-t-duplicate-solid',
-                  title: 'Claim Only',
-                  quote:
-                    '“Built AI automations…” → private/unreachable link, unverified.',
-                  chips: [
-                    {
-                      label: '✓ span',
-                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
-                    },
-                    {
-                      label: 'unchecked',
-                      cls: 'border-trace-border bg-trace text-trace-ink',
-                    },
-                    {
-                      label: 'claim only',
-                      cls: 'border-duplicate-border bg-duplicate text-duplicate-ink',
-                    },
-                  ],
-                },
-                {
-                  top: 'border-t-gate-solid',
-                  title: 'Contradiction',
-                  quote:
-                    '“Built AI automations…” → forked repo with 0 owner commits.',
-                  chips: [
-                    {
-                      label: '✓ span',
-                      cls: 'border-evidence-border bg-evidence text-evidence-ink',
-                    },
-                    {
-                      label: 'unchecked',
-                      cls: 'border-trace-border bg-trace text-trace-ink',
-                    },
-                    {
-                      label: '✗ contradiction',
-                      cls: 'border-gate-border bg-gate text-gate-ink',
-                    },
-                  ],
-                },
-              ].map((card) => (
-                <Card
-                  key={card.title}
-                  className={`border border-border border-t-[3px] ${card.top} bg-card shadow-[0_1px_3px_rgba(17,19,21,0.05)] ring-0 transition-shadow hover:shadow-[0_4px_12px_rgba(17,19,21,0.08)]`}
-                >
-                  <CardContent className="flex h-full flex-col justify-between gap-3 py-4">
-                    <div>
-                      <div className="text-xs font-bold uppercase tracking-[0.05em] text-foreground">
-                        {card.title}
-                      </div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-                        {card.quote}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {card.chips.map((chip) => (
-                        <span
-                          key={chip.label}
-                          className={`rounded-full border px-2 py-0.5 font-mono text-xs font-semibold ${chip.cls}`}
-                        >
-                          {chip.label}
-                        </span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
+          <LandingHero
+            onRunDemo={loadSampleDemo}
+            onStartRole={() => setActiveStep('role')}
+          />
         )}
 
         {displayedStep === 'role' && (
