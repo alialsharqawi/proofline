@@ -44,6 +44,12 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --color-surface-subtle: var(--surface-subtle);
+    --color-surface-frame: var(--surface-frame);
+
+    --shadow-card: var(--pl-shadow-card);
+    --shadow-control: var(--pl-shadow-control);
+    --shadow-primary-cta: var(--pl-shadow-primary-cta);
+    --shadow-pill-active: var(--pl-shadow-pill-active);
 
     /* Semantic Evidence Status Tokens */
     --color-evidence: var(--evidence-bg);
@@ -92,8 +98,16 @@
     --card: #FFFFFF;
     --card-foreground: #14171A;
     --surface-subtle: #F5F3EE;
+    --surface-frame: #F2EFE8;
     --popover: #FFFFFF;
     --popover-foreground: #14171A;
+
+    /* Shared Elevation Tokens */
+    --pl-shadow-card: 0 2px 10px -4px rgba(20, 23, 26, 0.06), 0 1px 2px rgba(20, 23, 26, 0.03);
+    --pl-shadow-card-hover: 0 12px 30px -12px rgba(19, 78, 74, 0.14), 0 4px 10px -4px rgba(20, 23, 26, 0.06);
+    --pl-shadow-control: 0 1px 2px rgba(20, 23, 26, 0.04);
+    --pl-shadow-primary-cta: 0 6px 16px -6px rgba(19, 78, 74, 0.42);
+    --pl-shadow-pill-active: 0 1px 2px rgba(19, 78, 74, 0.12);
 
     /* Restrained Deep Spruce Primary */
     --primary: #134E4A;
@@ -167,8 +181,15 @@
     --card: #1C1F21;
     --card-foreground: #F3F2EE;
     --surface-subtle: #181B1D;
+    --surface-frame: #1A1D1F;
     --popover: #1C1F21;
     --popover-foreground: #F3F2EE;
+
+    --pl-shadow-card: 0 2px 10px -4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --pl-shadow-card-hover: 0 12px 30px -12px rgba(0, 0, 0, 0.45), 0 4px 10px -4px rgba(0, 0, 0, 0.3);
+    --pl-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.22);
+    --pl-shadow-primary-cta: 0 6px 16px -6px rgba(94, 234, 212, 0.24);
+    --pl-shadow-pill-active: 0 1px 2px rgba(0, 0, 0, 0.28);
 
     --primary: #5EEAD4;
     --primary-hover: #99F6E4;
@@ -373,7 +394,7 @@
 
 .pl-hover-lift:hover {
   transform: translate3d(0, -3px, 0);
-  box-shadow: 0 12px 30px -12px rgba(19, 78, 74, 0.14), 0 4px 10px -4px rgba(20, 23, 26, 0.06);
+  box-shadow: var(--pl-shadow-card-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

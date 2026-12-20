@@ -2,7 +2,6 @@
 
 import { ChevronDown, ChevronUp, Eye } from 'lucide-react';
 import { ProofChips } from '@/components/review/proof-chips';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatProofChips } from '@/lib/engine/evidence';
 import { formatDisplayName } from '@/lib/engine/intake-display';
@@ -133,23 +132,20 @@ export function ProofLens({
   return (
     <section
       data-testid="proof-lens"
-      className="rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="rounded-2xl border border-border/80 bg-card shadow-card"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Eye className="size-4 shrink-0 text-primary" />
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
+          <h2 className="text-sm font-semibold tracking-[-0.015em] text-foreground">
             Proof Lens
           </h2>
           <span className="text-xs text-muted-foreground">
             Same criterion, different proof.
           </span>
-          <Badge
-            variant="outline"
-            className="max-w-full whitespace-normal border-border bg-surface-subtle text-left font-mono text-xs tabular-nums text-foreground"
-          >
+          <span className="max-w-full rounded-md bg-surface-subtle px-2 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
             {topCriterion.id} · {topCriterion.name} ({topWeight})
-          </Badge>
+          </span>
         </div>
         <Button
           size="xs"
@@ -170,11 +166,21 @@ export function ProofLens({
       </div>
 
       {!collapsed && (
-        <div className="grid gap-3 border-t border-border p-4 md:grid-cols-3">
+        <div className="grid gap-3 border-t border-border/70 p-5 md:grid-cols-3">
           {entries.map((entry) => {
             const isSelected = entry.record.id === selectedCandidateId;
             const isContradiction = entry.chips.artifact === '✗ contradiction';
             const isVerified = entry.chips.artifact === 'artifact ✓';
+            const topBar = isContradiction
+              ? 'border-t-gate-solid'
+              : isVerified
+                ? 'border-t-evidence-solid'
+                : 'border-t-duplicate-solid';
+            const activeSurface = isContradiction
+              ? 'border-gate-border bg-gate/35 shadow-card'
+              : isVerified
+                ? 'border-evidence-border bg-evidence/35 shadow-card'
+                : 'border-border bg-surface-subtle shadow-card';
 
             return (
               <button
@@ -182,30 +188,28 @@ export function ProofLens({
                 type="button"
                 data-testid={`proof-lens-card-${entry.record.id}`}
                 onClick={() => onSelectCandidate(entry.record.id)}
-                className={`flex h-full min-w-0 flex-col gap-2.5 rounded-lg border border-t-[3px] p-3.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                className={`pl-hover-lift flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl border border-t-[3px] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${topBar} ${
                   isSelected
-                    ? 'border-primary border-t-primary bg-accent/40 shadow-[0_2px_6px_rgba(19,78,74,0.1)]'
-                    : isContradiction
-                      ? 'border-gate-border/80 border-t-gate-solid bg-gate/30 hover:bg-gate/45'
-                      : isVerified
-                        ? 'border-evidence-border/80 border-t-evidence-solid bg-evidence/30 hover:bg-evidence/45'
-                        : 'border-border border-t-duplicate-solid bg-surface-subtle hover:bg-muted/70'
+                    ? activeSurface
+                    : 'border-border/75 bg-card hover:border-border'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-bold text-foreground">
-                    {formatDisplayName(
-                      entry.record.scoreData!.llm.candidate.displayName,
-                    )}
-                  </span>
-                  <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                    #{entry.rank}
-                  </span>
-                </div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-sm font-semibold tracking-[-0.015em] text-foreground">
+                      {formatDisplayName(
+                        entry.record.scoreData!.llm.candidate.displayName,
+                      )}
+                    </span>
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                      #{entry.rank}
+                    </span>
+                  </div>
 
-                <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-foreground/90">
-                  &ldquo;{entry.quote}&rdquo;
-                </p>
+                  <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+                    &ldquo;{entry.quote}&rdquo;
+                  </p>
+                </div>
 
                 <ProofChips chips={entry.chips} compact />
               </button>

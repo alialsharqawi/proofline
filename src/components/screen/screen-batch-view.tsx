@@ -18,7 +18,7 @@ import { LockedScorecardSummary } from '@/components/locked-step-views';
 import { RankedCandidatesCard } from '@/components/screen/ranked-candidates-card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -623,10 +623,10 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <LockedScorecardSummary scorecard={scorecard} />
 
-      <Alert className="border-border bg-surface-subtle">
+      <Alert className="border-transparent bg-surface-subtle">
         <AlertTitle className="text-xs font-semibold text-foreground">
           Privacy notice (Google AI Studio)
         </AlertTitle>
@@ -638,7 +638,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
       </Alert>
 
       {/* Batch Upload & Queue Card */}
-      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+      <Card>
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -680,7 +680,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <label
-              className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted ${
+              className={`${buttonVariants({ variant: 'outline', size: 'sm' })} cursor-pointer ${
                 batchActive || counts.total >= MAX_SESSION_CANDIDATES
                   ? 'pointer-events-none opacity-50'
                   : ''
@@ -769,7 +769,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
           </div>
 
           {standalonePasteOpen && (
-            <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
+            <div className="flex flex-col gap-2.5 rounded-xl bg-surface-subtle p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-foreground">
                   Paste Synthetic Resume Text
@@ -831,7 +831,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
           {candidates.length > 0 && (
             <div
               data-testid="queue-summary-strip"
-              className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-subtle px-3.5 py-2.5 text-xs"
+              className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-subtle px-4 py-2.5 text-xs"
             >
               <Badge
                 variant="outline"
@@ -892,10 +892,10 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                   <div
                     key={cand.id}
                     data-testid={`queue-item-${cand.filename}`}
-                    className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-3"
+                    className="flex flex-col gap-2.5 rounded-xl border border-border/80 bg-card p-3.5"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-xs">
                         <span className="font-medium text-foreground">
                           {cand.filename}
                         </span>
@@ -944,7 +944,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'duplicate' && (
                           <Badge
                             variant="outline"
-                            className="h-auto max-w-full whitespace-normal break-words border-duplicate-border bg-duplicate py-0.5 text-left text-xs text-duplicate-ink"
+                            className="h-auto max-w-full whitespace-normal break-words rounded-lg border-duplicate-border bg-duplicate py-0.5 text-left text-xs text-duplicate-ink"
                           >
                             <Copy className="mr-1 size-3 shrink-0 text-duplicate-solid" />
                             <span>
@@ -956,10 +956,12 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         {cand.status === 'parse_failed' && (
                           <Badge
                             variant="outline"
-                            className="border-gate-border bg-gate text-xs text-gate-ink"
+                            className="h-auto max-w-full whitespace-normal break-words rounded-lg border-gate-border bg-gate py-0.5 text-left text-xs text-gate-ink"
                           >
-                            <FileWarning className="mr-1 size-3 text-gate-solid" />
-                            Unreadable file ({cand.parse?.quality.flags.join(', ') || 'fail'})
+                            <FileWarning className="mr-1 size-3 shrink-0 text-gate-solid" />
+                            <span>
+                              Unreadable file ({cand.parse?.quality.flags.join(', ') || 'fail'})
+                            </span>
                           </Badge>
                         )}
 
@@ -1010,7 +1012,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         {((cand.status === 'error' && cand.parse) ||
                           (cand.status === 'scored' &&
                             cand.scoredAgainstHash !== null &&
@@ -1046,7 +1048,7 @@ export function ScreenBatchView({ scorecard, health }: ScreenBatchViewProps) {
                     {cand.status === 'parse_failed' && (
                       <div
                         data-testid={`paste-fallback-${cand.filename}`}
-                        className="flex flex-col gap-2 rounded-md border border-gate-border bg-surface-subtle p-3"
+                        className="flex flex-col gap-2 rounded-xl border border-gate-border/80 bg-gate/35 p-3.5"
                       >
                         <p className="text-xs font-medium text-gate-ink">
                           We couldn&apos;t read this file reliably. Paste the

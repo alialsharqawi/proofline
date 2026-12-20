@@ -340,14 +340,14 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
   }
 
   return (
-    <div data-testid="posting-studio" className="flex flex-col gap-5">
+    <div data-testid="posting-studio" className="flex flex-col gap-6">
       <LockedScorecardSummary scorecard={scorecard} />
 
       {/* Pool Diagnostics Banner (shown whenever >= 1 active scored candidate exists) */}
       {diagnostics.poolSize >= 1 && (
         <div
           data-testid="pool-diagnostics-banner"
-          className="flex flex-col gap-3 rounded-xl border border-primary/25 bg-accent/45 p-4"
+          className="flex flex-col gap-3 rounded-2xl bg-accent/65 p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 space-y-1">
@@ -448,7 +448,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
       )}
 
       {/* Region Controls & Header Card */}
-      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+      <Card>
         <CardHeader className="pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
@@ -490,7 +490,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
             <div
               role="group"
               aria-label="Target hiring region"
-              className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface-subtle p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/80 bg-surface-subtle p-1 sm:rounded-full"
             >
               {REGIONS.map((region) => {
                 const active = postingRegion === region;
@@ -502,10 +502,10 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     data-testid={`region-toggle-${region}`}
                     aria-pressed={active}
                     onClick={() => handleRegionSwitch(region)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                       active
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-muted'
+                        ? 'bg-card font-semibold text-primary shadow-pill-active'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     <span>{REGION_LABELS[region]}</span>
@@ -525,17 +525,17 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                 <div
                   role="group"
                   aria-label="Posting version"
-                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-subtle p-1"
+                  className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-surface-subtle p-1"
                 >
                   <button
                     type="button"
                     data-testid="version-toggle-v2"
                     aria-pressed={effectiveVersion === 'v2'}
                     onClick={() => setPostingVersionView('v2')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                       effectiveVersion === 'v2'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-muted'
+                        ? 'bg-card font-semibold text-primary shadow-pill-active'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     Rewritten v2
@@ -545,10 +545,10 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     data-testid="version-toggle-v1"
                     aria-pressed={effectiveVersion === 'v1'}
                     onClick={() => setPostingVersionView('v1')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                       effectiveVersion === 'v1'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-muted'
+                        ? 'bg-card font-semibold text-primary shadow-pill-active'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     Original v1
@@ -607,7 +607,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
           )}
 
           {loadingMode !== null && !activePosting && (
-            <div className="space-y-2.5 rounded-lg border border-border bg-surface-subtle p-4">
+            <div className="space-y-2.5 rounded-xl bg-surface-subtle p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-foreground">
                 <Loader2 className="size-3.5 animate-spin text-primary" />
                 <span>
@@ -623,7 +623,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
           {!activePosting && loadingMode === null && (
             <div
               data-testid="posting-empty-state"
-              className="flex flex-col gap-3 rounded-lg border border-dashed border-border bg-surface-subtle p-5 text-sm text-muted-foreground"
+              className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-surface-subtle p-5 text-sm text-muted-foreground"
             >
               <p>
                 No posting generated yet for{' '}
@@ -674,12 +674,12 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
         activePosting.changelog.length > 0 && (
           <div
             data-testid="rewrite-changelog-card"
-            className="min-w-0 space-y-3 rounded-lg border border-evidence-border bg-evidence/50 p-4"
+            className="min-w-0 space-y-3 rounded-2xl bg-evidence/55 p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-evidence-solid" />
-                <h3 className="text-sm font-semibold text-evidence-ink">
+                <h3 className="text-sm font-semibold tracking-[-0.015em] text-evidence-ink">
                   Validated Rewrite Changelog ({activePosting.changelog.length})
                 </h3>
               </div>
@@ -695,7 +695,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   <li
                     key={`${item.diagnosticKey}-${idx}`}
                     data-testid={`changelog-item-${item.diagnosticKey}`}
-                    className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-md border border-evidence-border/80 border-l-[3px] border-l-evidence-solid bg-card px-3.5 py-2.5 text-xs shadow-[0_1px_2px_rgba(17,19,21,0.03)]"
+                    className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-xl border-l-[3px] border-l-evidence-solid bg-card px-4 py-3 text-xs shadow-control"
                   >
                     <p className="min-w-0 flex-1 break-words leading-relaxed text-foreground">
                       {item.change}
@@ -725,13 +725,13 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
           {/* Left: 3 Output Tabs */}
           <div className="min-w-0 space-y-4">
-            <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+            <Card>
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div
                     role="tablist"
                     aria-label="Posting output formats"
-                    className="flex flex-wrap items-center gap-1"
+                    className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/80 bg-surface-subtle p-1 sm:rounded-full"
                   >
                     {[
                       { id: 'linkedin' as const, label: 'LinkedIn Post' },
@@ -747,10 +747,10 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                           aria-selected={active}
                           data-testid={`output-tab-${tab.id}`}
                           onClick={() => setOutputTab(tab.id)}
-                          className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                             active
-                              ? 'border-primary bg-primary text-primary-foreground'
-                              : 'border-border bg-surface-subtle text-foreground hover:bg-muted'
+                              ? 'bg-card font-semibold text-primary shadow-pill-active'
+                              : 'text-muted-foreground hover:text-foreground'
                           }`}
                         >
                           {tab.label}
@@ -786,8 +786,9 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
               <CardContent className="min-w-0">
                 {outputTab === 'linkedin' && (
                   <div
+                    key="output-linkedin"
                     data-testid="output-panel-linkedin"
-                    className="min-w-0 space-y-3 rounded-lg border border-border bg-surface-subtle p-4 text-sm"
+                    className="pl-panel-swap min-w-0 space-y-3 rounded-xl bg-surface-subtle p-4 text-sm"
                   >
                     <p className="break-words font-semibold leading-snug text-foreground">
                       {activePosting.linkedinPost.hook}
@@ -816,11 +817,12 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
 
                 {outputTab === 'job_board' && (
                   <div
+                    key="output-job-board"
                     data-testid="output-panel-job-board"
-                    className="min-w-0 space-y-4 rounded-lg border border-border bg-surface-subtle p-4 text-sm"
+                    className="pl-panel-swap min-w-0 space-y-4 rounded-xl bg-surface-subtle p-4 text-sm"
                   >
                     <div className="space-y-1.5">
-                      <h3 className="break-words text-base font-semibold text-foreground">
+                      <h3 className="break-words text-base font-semibold tracking-[-0.015em] text-foreground">
                         {activePosting.jobBoard.title}
                       </h3>
                       <p className="break-words leading-relaxed text-foreground/90">
@@ -829,7 +831,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     </div>
 
                     <div className="grid gap-2 text-xs sm:grid-cols-2">
-                      <div className="min-w-0 rounded-md border border-border bg-card p-2.5">
+                      <div className="min-w-0 rounded-xl bg-card p-3 shadow-control">
                         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                           Location Policy
                         </div>
@@ -837,7 +839,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                           {activePosting.jobBoard.locationPolicy}
                         </div>
                       </div>
-                      <div className="min-w-0 rounded-md border border-border bg-card p-2.5">
+                      <div className="min-w-0 rounded-xl bg-card p-3 shadow-control">
                         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                           Compensation
                         </div>
@@ -892,7 +894,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                       </div>
                     )}
 
-                    <div className="rounded-md border border-border bg-card p-3 text-xs">
+                    <div className="rounded-xl bg-card p-3 text-xs shadow-control">
                       <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                         How to Apply
                       </div>
@@ -905,14 +907,15 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
 
                 {outputTab === 'hn' && (
                   <div
+                    key="output-hn"
                     data-testid="output-panel-hn"
-                    className="min-w-0 space-y-2"
+                    className="pl-panel-swap min-w-0 space-y-2"
                   >
                     <p className="text-xs text-muted-foreground">
                       Ready to paste directly into the monthly Hacker News
                       &ldquo;Who is hiring?&rdquo; thread.
                     </p>
-                    <div className="min-w-0 overflow-x-auto rounded-lg border border-border bg-surface-subtle p-3.5">
+                    <div className="min-w-0 overflow-x-auto rounded-xl bg-surface-subtle p-4">
                       <code className="block whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-foreground">
                         {activePosting.hnLine}
                       </code>
@@ -924,10 +927,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
 
             {/* Deterministic Lint & Scrubbed JD Conflicts Panel */}
             {lintResult && (
-              <Card
-                data-testid="posting-lint-panel"
-                className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0"
-              >
+              <Card data-testid="posting-lint-panel">
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <CardTitle className="text-base">
@@ -968,7 +968,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                 </CardHeader>
                 <CardContent className="min-w-0 space-y-4">
                   {lintResult.findings.length === 0 ? (
-                    <div className="flex items-center gap-2 rounded-md border border-evidence-border bg-evidence/60 p-3 text-xs text-evidence-ink">
+                    <div className="flex items-center gap-2 rounded-xl bg-evidence/65 p-3.5 text-xs text-evidence-ink">
                       <CheckCircle2 className="size-4 shrink-0 text-evidence-solid" />
                       <span>
                         No inclusive-language warnings, seniority contradictions,
@@ -984,7 +984,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                           <li
                             key={`${finding.rule}-${idx}`}
                             data-testid={`lint-finding-${finding.rule}`}
-                            className={`flex min-w-0 items-start gap-2 rounded-md border p-3 text-xs ${
+                            className={`flex min-w-0 items-start gap-2 rounded-xl border p-3.5 text-xs ${
                               isError
                                 ? 'border-gate-border bg-gate text-gate-ink'
                                 : isWarn
@@ -1026,16 +1026,16 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                         {lintResult.scrubbedConflicts.map((c, idx) => (
                           <li
                             key={idx}
-                            className="min-w-0 rounded-md border border-border border-l-[3px] border-l-conflict-solid bg-surface-subtle p-3 text-xs"
+                            className="min-w-0 rounded-xl border-l-[3px] border-l-conflict-solid bg-surface-subtle p-3.5 text-xs"
                           >
-                            <div className="flex flex-wrap items-center gap-1.5">
+                            <div className="min-w-0 leading-relaxed">
                               <Badge
                                 variant="outline"
-                                className="border-evidence-border bg-evidence px-1.5 py-0 text-xs text-evidence-ink"
+                                className="mr-1.5 border-evidence-border bg-evidence px-1.5 py-0 align-middle text-xs text-evidence-ink"
                               >
                                 Scrubbed
                               </Badge>
-                              <span className="break-words text-muted-foreground/85 line-through">
+                              <span className="break-words align-middle text-muted-foreground/85 line-through">
                                 {c.jdSays}
                               </span>
                             </div>
@@ -1055,7 +1055,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
           {/* Right: Ranked Platform Recommendations */}
           <Card
             data-testid="platform-recommendations-card"
-            className="h-fit min-w-0 border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0"
+            className="h-fit min-w-0"
           >
             <CardHeader className="pb-3">
               <CardTitle className="text-base">
@@ -1074,22 +1074,22 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   <div
                     key={rec.platformId}
                     data-testid={`platform-card-${rec.platformId}`}
-                    className="min-w-0 space-y-2 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                    className="min-w-0 space-y-2 rounded-xl bg-surface-subtle p-4 text-xs"
                   >
                     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className={`inline-flex size-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums ${
+                          className={`inline-flex size-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold tabular-nums ${
                             rec.rank === 1
-                              ? 'border-primary bg-primary text-primary-foreground'
+                              ? 'bg-primary text-primary-foreground'
                               : rec.rank === 2
-                                ? 'border-primary/35 bg-accent text-primary'
-                                : 'border-border bg-card text-foreground'
+                                ? 'bg-accent text-primary'
+                                : 'bg-card text-foreground shadow-control'
                           }`}
                         >
                           #{rec.rank}
                         </span>
-                        <span className="min-w-0 break-words text-sm font-semibold text-foreground">
+                        <span className="min-w-0 break-words text-sm font-semibold tracking-[-0.015em] text-foreground">
                           {meta.label}
                         </span>
                       </div>
@@ -1103,7 +1103,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                     <p className="break-words leading-relaxed text-foreground/90">
                       {rec.why}
                     </p>
-                    <div className="rounded border border-border bg-card px-2.5 py-1.5 text-xs text-muted-foreground">
+                    <div className="rounded-lg bg-card px-3 py-2 text-xs text-muted-foreground shadow-control">
                       <span className="font-semibold text-foreground">Tip:</span>{' '}
                       <span className="break-words">{rec.postingTip}</span>
                     </div>
@@ -1118,7 +1118,7 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
       {(activePosting || diagnostics.poolSize >= 1) && (
         <div
           data-testid="posting-next-step-bar"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card px-5 py-3.5 shadow-card"
         >
           <p className="text-xs text-muted-foreground">
             {diagnostics.poolSize === 0

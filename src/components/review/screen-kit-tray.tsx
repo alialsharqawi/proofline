@@ -30,7 +30,7 @@ export function ScreenKitTray({
       <div
         data-testid="screen-kit-loading"
         aria-busy="true"
-        className="pl-stage-enter mt-2 space-y-2 rounded-md border border-trace-border bg-trace/50 p-3 text-xs text-trace-ink"
+        className="pl-stage-enter mt-2 space-y-2 rounded-xl bg-trace/60 p-4 text-xs text-trace-ink"
       >
         <div className="flex items-center gap-2">
           <RefreshCw className="size-3.5 animate-spin text-trace-solid" />
@@ -55,7 +55,7 @@ export function ScreenKitTray({
     return (
       <div
         data-testid="screen-kit-error"
-        className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-gate-border bg-gate p-3 text-xs text-gate-ink"
+        className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gate-border bg-gate p-3.5 text-xs text-gate-ink"
       >
         <span className="min-w-0 break-words">{errorMessage}</span>
         <Button size="xs" variant="outline" onClick={onRetry}>
@@ -71,7 +71,7 @@ export function ScreenKitTray({
   return (
     <div
       data-testid="screen-kit-tray"
-      className="pl-stage-enter mt-2 space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5"
+      className="pl-stage-enter mt-2 space-y-3 rounded-xl bg-surface-subtle p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
@@ -90,10 +90,10 @@ export function ScreenKitTray({
             <li
               key={`${idx}-${q.criterionId}`}
               data-testid={`screen-kit-q${idx + 1}`}
-              className={`rounded-md border p-3 text-xs ${
+              className={`rounded-xl p-3.5 text-xs shadow-control ${
                 isFlipQ
-                  ? 'border-primary/35 bg-accent/45'
-                  : 'border-border bg-card'
+                  ? 'border-l-[3px] border-l-primary bg-accent/60'
+                  : 'bg-card'
               }`}
             >
               <div className="flex flex-wrap items-center gap-1.5">

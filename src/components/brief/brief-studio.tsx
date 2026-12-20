@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, Check, Copy, ExternalLink, Link2 } from 'lucide-react';
 import { BriefView } from '@/components/brief/brief-view';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   BRIEF_MAX_HASH_CHARS,
   buildTopTwoCompare,
@@ -214,7 +214,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
   return (
     <div data-testid="brief-studio" className="flex flex-col gap-5">
       {/* Shareable URL Hash Control Bar */}
-      <section className="print-hidden mx-auto w-full max-w-3xl space-y-3 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+      <section className="print-hidden mx-auto w-full max-w-3xl space-y-3 rounded-2xl border border-border/80 bg-card p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Link2 className="size-4 text-primary" />
@@ -271,7 +271,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-muted-foreground">
+          <div className="min-w-0 flex-1 truncate rounded-xl bg-surface-subtle px-3.5 py-2 font-mono text-xs text-muted-foreground">
             {sharePath.length > 68
               ? `${sharePath.slice(0, 44)}…${sharePath.slice(-18)}`
               : sharePath}
@@ -297,7 +297,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
               target="_blank"
               rel="noreferrer noopener"
               data-testid="brief-open-preview-link"
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+              className={`${buttonVariants({ variant: 'outline', size: 'sm' })} shrink-0`}
             >
               <span>Open /brief preview</span>
               <ExternalLink className="size-3.5" />
@@ -305,11 +305,11 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
           )}
         </div>
 
-        <details className="rounded-md border border-border/80 bg-surface-subtle/60 px-3 py-2 text-xs text-muted-foreground">
+        <details className="rounded-xl bg-surface-subtle/75 px-3.5 py-2.5 text-xs text-muted-foreground">
           <summary className="cursor-pointer select-none font-semibold hover:text-foreground">
             Inspect raw #d= payload ({encoded.charLength.toLocaleString()} chars)
           </summary>
-          <div className="mt-2 max-h-36 overflow-y-auto break-all font-mono text-[12px] text-muted-foreground">
+          <div className="mt-2 max-h-36 overflow-y-auto break-all font-mono text-xs text-muted-foreground">
             {sharePath}
           </div>
         </details>

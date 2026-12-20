@@ -27,7 +27,7 @@ export function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
       {trace.fallbackReason && (
         <Badge
           variant="secondary"
-          className="h-auto max-w-full whitespace-normal break-words border border-trace-border bg-trace py-0.5 text-left text-xs text-trace-ink"
+          className="h-auto max-w-full whitespace-normal break-words rounded-lg border border-trace-border bg-trace py-0.5 text-left text-xs text-trace-ink"
           title={trace.fallbackReason}
         >
           Fallback to fast ({trace.fallbackReason})

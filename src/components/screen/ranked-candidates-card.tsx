@@ -116,10 +116,7 @@ export function RankedCandidatesCard({
   }
 
   return (
-    <Card
-      data-testid="ranked-candidates-card"
-      className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0"
-    >
+    <Card data-testid="ranked-candidates-card">
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div>
           <CardTitle className="text-lg">
@@ -144,7 +141,7 @@ export function RankedCandidatesCard({
 
       <CardContent className="flex flex-col gap-3">
         {ranked.length === 0 ? (
-          <p className="rounded-lg border border-border bg-surface-subtle p-4 text-xs text-muted-foreground">
+          <p className="rounded-xl bg-surface-subtle p-4 text-xs text-muted-foreground">
             No candidates have completed scoring yet. Resolve failed parses or
             upload a valid PDF/DOCX resume above.
           </p>
@@ -176,18 +173,18 @@ export function RankedCandidatesCard({
                       setSelectedCandidateId(record.id);
                     }
                   }}
-                  className={`flex cursor-pointer flex-col gap-3 rounded-lg border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:flex-row sm:items-center sm:justify-between ${
+                  className={`flex cursor-pointer flex-col gap-3 rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:flex-row sm:items-center sm:justify-between ${
                     isSelected
-                      ? 'border-primary bg-accent/35'
-                      : 'border-border bg-surface-subtle/60 hover:bg-surface-subtle'
+                      ? 'border-primary bg-accent/40 shadow-control'
+                      : 'border-transparent bg-surface-subtle/80 hover:border-border/80 hover:bg-surface-subtle'
                   }`}
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <span
-                      className={`inline-flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums ${
+                      className={`inline-flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold tabular-nums ${
                         ev.tier === 'strong_yes'
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border bg-card text-foreground'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-card text-foreground shadow-control'
                       }`}
                     >
                       #{ev.rank}
@@ -195,7 +192,7 @@ export function RankedCandidatesCard({
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-foreground">
+                        <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">
                           {formatDisplayName(llm.candidate.displayName)}
                         </span>
                         <TierBadge tier={ev.tier} />
@@ -276,7 +273,7 @@ export function RankedCandidatesCard({
                       value={ev.displayCoverage}
                       tone="evidence"
                     />
-                    <div className="flex min-w-[54px] flex-col items-end rounded-md border border-border bg-card px-2 py-1 font-mono text-xs tabular-nums">
+                    <div className="flex min-w-[56px] flex-col items-end rounded-lg bg-card px-2.5 py-1.5 font-mono text-xs tabular-nums shadow-control">
                       <span className="text-xs uppercase tracking-[0.04em] text-muted-foreground">
                         Upside
                       </span>
@@ -302,7 +299,7 @@ export function RankedCandidatesCard({
                   key={dup.id}
                   variant="outline"
                   data-testid="excluded-duplicate-badge"
-                  className="h-auto max-w-full whitespace-normal break-words border-duplicate-border bg-duplicate py-1 text-left text-xs text-duplicate-ink"
+                  className="h-auto max-w-full whitespace-normal break-words rounded-lg border-duplicate-border bg-duplicate py-1 text-left text-xs text-duplicate-ink"
                 >
                   <Copy className="mr-1.5 size-3 shrink-0 text-duplicate-solid" />
                   <span>
@@ -316,7 +313,7 @@ export function RankedCandidatesCard({
                   key={failed.id}
                   variant="outline"
                   data-testid="excluded-parse-fail-badge"
-                  className="h-auto max-w-full whitespace-normal break-words border-gate-border bg-gate py-1 text-left text-xs text-gate-ink"
+                  className="h-auto max-w-full whitespace-normal break-words rounded-lg border-gate-border bg-gate py-1 text-left text-xs text-gate-ink"
                 >
                   <FileWarning className="mr-1.5 size-3 shrink-0 text-gate-solid" />
                   <span>

@@ -53,7 +53,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
   return (
     <section
       data-testid="impact-map-strip"
-      className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="rounded-2xl border border-border/80 bg-card p-5 shadow-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
@@ -90,9 +90,9 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
                     nodeId: isOpen ? null : node.id,
                   })
                 }
-                className={`flex w-full min-w-0 flex-col gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                className={`flex w-full min-w-0 flex-col gap-1 rounded-xl border px-3.5 py-2.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isOpen
-                    ? 'border-primary bg-accent/45 ring-1 ring-primary/30'
+                    ? 'border-primary bg-accent/50 shadow-pill-active'
                     : meta.nodeClass
                 }`}
               >
@@ -137,7 +137,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
       {activeNode && (
         <div
           data-testid="impact-node-tray"
-          className="mt-3 rounded-lg border border-border bg-surface-subtle p-3.5"
+          className="pl-panel-swap mt-3 rounded-xl bg-surface-subtle p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-semibold text-foreground">
@@ -164,7 +164,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
               activeNode.verifiedQuotes.map((vq) => (
                 <div
                   key={vq.criterionId}
-                  className="rounded-md border border-border bg-card p-2.5"
+                  className="rounded-lg bg-card p-3 shadow-control"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="font-mono text-xs font-medium text-foreground">

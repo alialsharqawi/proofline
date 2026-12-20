@@ -42,19 +42,24 @@ export function BriefHashClient() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="print-hidden border-b border-border bg-card/95 backdrop-blur">
+      <div className="print-hidden sticky top-0 z-20 border-b border-border/75 bg-card/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex size-7 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground shadow-primary-cta">
               P
             </span>
-            <span className="text-sm font-semibold tracking-tight text-foreground">
-              Proofline Brief
-            </span>
+            <div>
+              <div className="text-sm font-semibold leading-none tracking-[-0.02em] text-foreground">
+                Proofline
+              </div>
+              <div className="mt-1 text-xs font-medium text-muted-foreground">
+                Hiring Manager Brief
+              </div>
+            </div>
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-control transition-colors hover:bg-surface-subtle"
           >
             <ArrowLeft className="size-3.5" />
             Open Proofline

@@ -137,7 +137,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
           className="pl-float-slow pointer-events-none absolute -top-10 left-1/2 -z-10 h-64 w-[min(90vw,780px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(19,78,74,0.09)_0%,rgba(19,78,74,0)_70%)] blur-2xl"
         />
 
-        <div className="pl-stagger-1 inline-flex items-center gap-2 rounded-full border border-border/90 bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-[0_1px_2px_rgba(20,23,26,0.04)] backdrop-blur-sm">
+        <div className="pl-stagger-1 inline-flex items-center gap-2 rounded-full border border-border/90 bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-control backdrop-blur-sm">
           <span className="size-1.5 rounded-full bg-evidence-solid" />
           <span>Evidence-backed hiring · No black-box match scores</span>
         </div>
@@ -178,7 +178,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
             size="lg"
             data-testid="run-sample-demo-btn"
             onClick={() => onRunDemo('role')}
-            className="h-12 rounded-xl px-7 text-[15px] font-semibold shadow-[0_8px_20px_-8px_rgba(19,78,74,0.48)] transition-transform duration-200 hover:-translate-y-0.5"
+            className="h-12 rounded-xl px-7 text-sm font-semibold shadow-primary-cta transition-transform duration-200 hover:-translate-y-0.5"
           >
             <Sparkles className="size-4" />
             Run sample demo
@@ -187,7 +187,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
             size="lg"
             variant="outline"
             onClick={onStartRole}
-            className="h-12 rounded-xl border-border bg-card px-7 text-[15px] font-semibold shadow-[0_1px_2px_rgba(20,23,26,0.04)] transition-transform duration-200 hover:-translate-y-0.5"
+            className="h-12 rounded-xl border-border bg-card px-7 text-sm font-semibold shadow-control transition-transform duration-200 hover:-translate-y-0.5"
           >
             Start a new role
             <ArrowRight className="size-4" />
@@ -211,7 +211,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
           <div
             role="tablist"
             aria-label="Product preview"
-            className="mx-auto mb-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-border/80 bg-card p-1 shadow-[0_1px_3px_rgba(20,23,26,0.05)]"
+            className="mx-auto mb-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-border/80 bg-card p-1 shadow-control sm:rounded-full"
           >
             {SHOWCASE_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -224,9 +224,9 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                   aria-selected={isActive}
                   data-testid={`landing-preview-tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-accent text-primary shadow-[0_1px_2px_rgba(19,78,74,0.12)]'
+                      ? 'bg-accent text-primary shadow-pill-active'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -237,12 +237,12 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
             })}
           </div>
 
-          <div className="relative overflow-hidden rounded-[22px] bg-[#F2EFE8] p-3 text-left shadow-[0_24px_60px_-28px_rgba(20,23,26,0.22),0_0_0_1px_rgba(20,23,26,0.05)] sm:p-6">
+          <div className="relative overflow-hidden rounded-[22px] bg-surface-frame p-3 text-left shadow-[0_24px_60px_-28px_rgba(20,23,26,0.22),0_0_0_1px_rgba(20,23,26,0.05)] sm:p-6">
             <div className="overflow-hidden rounded-2xl bg-card shadow-[0_8px_28px_-12px_rgba(20,23,26,0.14),0_0_0_1px_rgba(20,23,26,0.06)]">
               {/* Mock app top chrome */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-background/80 px-4 py-2.5 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex size-5 items-center justify-center rounded bg-primary font-mono text-[10.5px] font-bold text-primary-foreground">
+                  <span className="inline-flex size-5 items-center justify-center rounded bg-primary font-mono text-xs font-bold text-primary-foreground">
                     P
                   </span>
                   <span className="text-xs font-semibold text-foreground">
@@ -300,20 +300,20 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                           onClick={() => setSelectedProof(card.key)}
                           className={`pl-hover-lift flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl border border-t-[3px] p-4 text-left ${card.topBar} ${
                             isSelected
-                              ? `${card.activeRing} shadow-[0_6px_16px_-10px_rgba(19,78,74,0.22)]`
+                              ? `${card.activeRing} shadow-card`
                               : 'border-border/75 bg-card hover:border-border'
                           }`}
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[13.5px] font-semibold text-foreground">
+                              <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">
                                 {card.name}
                               </span>
                               <span className="font-mono text-xs tabular-nums text-muted-foreground">
                                 {card.rank}
                               </span>
                             </div>
-                            <p className="text-[13px] leading-[1.55] text-muted-foreground">
+                            <p className="text-xs leading-relaxed text-muted-foreground">
                               &ldquo;{card.quote}&rdquo;
                             </p>
                           </div>
@@ -332,7 +332,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                     })}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-subtle px-4 py-2.5 text-[13px] text-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-subtle px-4 py-2.5 text-xs text-foreground">
                     <span>
                       <strong className="font-semibold text-primary">
                         {activeProofCard.name}:
@@ -390,17 +390,23 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                         className="flex flex-col gap-2 rounded-xl bg-surface-subtle p-4"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[13.5px] font-semibold text-foreground">
+                          <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">
                             {row.topic}
                           </span>
-                          <span className="rounded-full border border-conflict-border bg-conflict px-2 py-0.5 font-mono text-xs font-semibold text-conflict-ink">
+                          <span
+                            className={`rounded-full border px-2 py-0.5 font-mono text-xs font-medium ${
+                              row.sev === 'HIGH'
+                                ? 'border-unicorn-border bg-unicorn text-unicorn-ink'
+                                : 'border-conflict-border bg-conflict text-conflict-ink'
+                            }`}
+                          >
                             {row.sev}
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground line-through">
                           {row.jd}
                         </p>
-                        <p className="text-[13px] font-medium text-primary">
+                        <p className="text-xs font-medium text-primary">
                           → {row.real}
                         </p>
                       </div>
@@ -426,21 +432,21 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                 >
                   <div className="space-y-3 rounded-xl bg-surface-subtle p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[13px] font-semibold text-foreground">
+                      <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">
                         LinkedIn Post · Rewritten v2
                       </span>
-                      <span className="rounded-full border border-evidence-border bg-evidence px-2.5 py-0.5 text-xs font-semibold text-evidence-ink">
+                      <span className="rounded-full border border-evidence-border bg-evidence px-2.5 py-0.5 text-xs font-medium text-evidence-ink">
                         0 errors · 0 warnings
                       </span>
                     </div>
-                    <p className="text-[13.5px] leading-[1.68] text-foreground">
+                    <p className="text-sm leading-relaxed text-foreground">
                       <strong>
                         Own production LLM workflows end-to-end. We are hiring a
                         Senior Full-Stack Engineer for a high-autonomy, 100%
                         remote role.
                       </strong>
                     </p>
-                    <p className="text-[13px] leading-[1.65] text-muted-foreground">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       All 4 resolved JD conflicts removed automatically — no
                       Austin office line, no CS degree filter, no &ldquo;rockstar&rdquo;
                       buzzwords, and realistic 1–2 year production LLM scope.
@@ -490,7 +496,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                           {plat.rank}
                         </span>
                         <div>
-                          <div className="text-[13px] font-semibold text-foreground">
+                          <div className="text-sm font-semibold text-foreground">
                             {plat.name}
                           </div>
                           <div className="text-xs text-muted-foreground">
@@ -540,7 +546,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
               key={item.step}
               className="pl-hover-lift flex flex-col gap-3 rounded-2xl bg-surface-subtle p-6"
             >
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-card font-mono text-xs font-bold text-primary shadow-[0_1px_2px_rgba(20,23,26,0.06)]">
+              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-card font-mono text-xs font-bold text-primary shadow-control">
                 {item.step}
               </span>
               <h3 className="text-[1.125rem] font-semibold tracking-[-0.02em] text-foreground">
@@ -572,7 +578,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
         <Button
           size="lg"
           onClick={() => onRunDemo('role')}
-          className="h-11 shrink-0 rounded-xl px-6 text-sm font-semibold shadow-[0_6px_16px_-8px_rgba(19,78,74,0.45)]"
+          className="h-11 shrink-0 rounded-xl px-6 text-sm font-semibold shadow-primary-cta"
         >
           Try the $0 demo
           <ArrowRight className="size-4" />

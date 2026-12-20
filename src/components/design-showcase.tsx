@@ -32,18 +32,19 @@ import {
 } from '@/components/ui/card';
 
 const CORE_SWATCHES = [
-  { name: 'Canvas', token: '--background', hex: '#F7F6F3', note: 'Warm archival paper', darkText: true },
+  { name: 'Canvas', token: '--background', hex: '#FCFBFA', note: 'Open warm alabaster', darkText: true },
   { name: 'Surface', token: '--card', hex: '#FFFFFF', note: 'Primary document cards', darkText: true },
-  { name: 'Subtle Surface', token: '--surface-subtle', hex: '#FAF9F7', note: 'Nested quote & form trays', darkText: true },
-  { name: 'Muted Tray', token: '--muted', hex: '#EFECE6', note: 'Narrative strips & lock bar', darkText: true },
-  { name: 'Ink', token: '--foreground', hex: '#16181A', note: '16.47:1 on canvas', darkText: false },
-  { name: 'Subtle Ink', token: '--muted-foreground', hex: '#545B63', note: '6.36:1 on canvas', darkText: false },
-  { name: 'Border', token: '--border', hex: '#DFDCD4', note: '1px structural hairline', darkText: true },
-  { name: 'Input Border', token: '--input', hex: '#CCC8BD', note: 'Controls & textareas', darkText: true },
+  { name: 'Subtle Surface', token: '--surface-subtle', hex: '#F5F3EE', note: 'Borderless tonal trays', darkText: true },
+  { name: 'Frame Surface', token: '--surface-frame', hex: '#F2EFE8', note: 'Recessed showcase stage', darkText: true },
+  { name: 'Muted / Secondary', token: '--secondary', hex: '#EFECE6', note: 'Recessed controls', darkText: true },
+  { name: 'Ink', token: '--foreground', hex: '#14171A', note: '17.41:1 on canvas', darkText: false },
+  { name: 'Subtle Ink', token: '--muted-foreground', hex: '#4E5660', note: '7.19:1 on canvas', darkText: false },
+  { name: 'Border', token: '--border', hex: '#E5E2DB', note: '1px structural hairline', darkText: true },
+  { name: 'Input Border', token: '--input', hex: '#D2CEC4', note: 'Controls & textareas', darkText: true },
   { name: 'Primary (Spruce)', token: '--primary', hex: '#134E4A', note: '9.06:1 w/ #F8FAFC', darkText: false },
   { name: 'Primary Hover', token: '--primary-hover', hex: '#0F3F3C', note: '11.17:1 w/ #F8FAFC', darkText: false },
-  { name: 'Accent Tint', token: '--accent', hex: '#EAF2F1', note: 'Selected option wash', darkText: true },
-  { name: 'Destructive', token: '--destructive', hex: '#B91C1C', note: '5.45:1 on 10% tint', darkText: false },
+  { name: 'Accent Tint', token: '--accent', hex: '#EAF3F2', note: '10.35:1 w/ #0F3F3C', darkText: true },
+  { name: 'Destructive', token: '--destructive', hex: '#B91C1C', note: '6.47:1 on card', darkText: false },
 ] as const;
 
 const SEMANTIC_PAIRS = [
@@ -128,13 +129,13 @@ const SEMANTIC_PAIRS = [
 ] as const;
 
 const TYPE_SCALE = [
-  { role: 'Display Hero', spec: 'IBM Plex Sans · 36px · 600 · -0.025em', sample: 'Build the case for the hire.', className: 'text-3xl font-semibold tracking-tight sm:text-4xl leading-[1.12]' },
-  { role: 'Page Title', spec: 'IBM Plex Sans · 24px · 600 · -0.02em', sample: 'Intake Reality-Check & Rubric Lock', className: 'text-2xl font-semibold tracking-tight leading-[1.22]' },
-  { role: 'Card Heading', spec: 'IBM Plex Sans · 18px · 600 · -0.015em', sample: '2. JD vs. Hiring Manager Contradictions', className: 'text-lg font-semibold tracking-[-0.015em] leading-[1.3]' },
-  { role: 'Subheading', spec: 'IBM Plex Sans · 14px · 600 · -0.005em', sample: 'Business Workflow Impact Nodes (4)', className: 'text-sm font-semibold leading-[1.4]' },
-  { role: 'Body Copy', spec: 'IBM Plex Sans · 14px · 400 · 1.6 lh', sample: 'Three fictional resumes all claim "Built AI automations"—Proofline verifies every quote verbatim before computing a single tier.', className: 'text-sm leading-relaxed text-foreground' },
-  { role: 'Subtle Meta', spec: 'IBM Plex Sans · 13px · 400 · #545B63', sample: 'Deterministic 100-point weights recomputed outside the LLM; no hidden boosts.', className: 'text-[13px] leading-snug text-muted-foreground' },
-  { role: 'Micro Eyebrow', spec: 'IBM Plex Sans · 11px · 600 · +0.06em', sample: 'EVIDENCE AUDIT LEDGER · FICTIONAL FIXTURE', className: 'text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground' },
+  { role: 'Display Hero', spec: 'Inter · 36px+ · 600 · -0.038em', sample: 'Build the case for the hire.', className: 'text-3xl font-semibold tracking-[-0.038em] sm:text-4xl leading-[1.08]' },
+  { role: 'Page Title', spec: 'Inter · 24px · 600 · -0.025em', sample: 'Intake Reality-Check & Rubric Lock', className: 'text-2xl font-semibold tracking-[-0.025em] leading-[1.22]' },
+  { role: 'Card Heading', spec: 'Inter · 18px · 600 · -0.02em', sample: '2. JD vs. Hiring Manager Contradictions', className: 'text-lg font-semibold tracking-[-0.02em] leading-[1.3]' },
+  { role: 'Subheading', spec: 'Inter · 14px · 600 · -0.015em', sample: 'Business Workflow Impact Nodes (4)', className: 'text-sm font-semibold tracking-[-0.015em] leading-[1.4]' },
+  { role: 'Body Copy', spec: 'Inter · 14px · 400 · 1.6 lh', sample: 'Three fictional resumes all claim "Built AI automations"—Proofline verifies every quote verbatim before computing a single tier.', className: 'text-sm leading-relaxed text-foreground' },
+  { role: 'Subtle Meta', spec: 'Inter · 12px · 400 · #4E5660', sample: 'Deterministic 100-point weights recomputed outside the LLM; no hidden boosts.', className: 'text-xs leading-relaxed text-muted-foreground' },
+  { role: 'Micro Eyebrow', spec: 'Inter · 12px · 600 · +0.06em', sample: 'EVIDENCE AUDIT LEDGER · FICTIONAL FIXTURE', className: 'text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground' },
   { role: 'Mono Data', spec: 'IBM Plex Mono · 12px · 500 · tabular-nums', sample: 'sha256:a391cbf760e73d91  ·  wt 30/100  ·  12,229 ms  ·  1288→2903 tok', className: 'font-mono text-xs font-medium tabular-nums text-foreground break-all sm:break-normal' },
 ] as const;
 
@@ -229,7 +230,7 @@ export function DesignShowcase() {
             {CORE_SWATCHES.map((swatch) => (
               <div
                 key={swatch.token}
-                className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+                className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-card"
               >
                 <div
                   className="flex h-16 items-end justify-between border-b border-border/60 p-2.5"
@@ -274,7 +275,7 @@ export function DesignShowcase() {
             {SEMANTIC_PAIRS.map((pair) => (
               <div
                 key={pair.name}
-                className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
               >
                 <div className="flex flex-col gap-2">
                   <div
@@ -324,12 +325,12 @@ export function DesignShowcase() {
               </span>
             </h2>
             <p className="text-xs text-muted-foreground">
-              <strong className="text-foreground">IBM Plex Sans</strong> for UI and narrative clarity;{' '}
+              <strong className="text-foreground">Inter</strong> for UI and narrative clarity;{' '}
               <strong className="text-foreground">IBM Plex Mono</strong> for hashes, weights, timings, and verbatim quotes.
             </p>
           </div>
 
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardContent className="divide-y divide-border p-0">
               {TYPE_SCALE.map((row) => (
                 <div
@@ -353,13 +354,13 @@ export function DesignShowcase() {
 
         {/* 4. Buttons & Badges */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardHeader>
               <CardTitle className="text-base font-semibold">
                 4a. Button Variants &amp; Sizes
               </CardTitle>
               <CardDescription className="text-xs">
-                Crisp 8px controls with restrained spruce primary and quiet secondary chrome.
+                Crisp rounded-lg / rounded-xl controls with restrained spruce primary elevation.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
@@ -390,7 +391,7 @@ export function DesignShowcase() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardHeader>
               <CardTitle className="text-base font-semibold">
                 4b. Badge &amp; Status Pills
@@ -451,7 +452,7 @@ export function DesignShowcase() {
               Completed (evidence check), Active (deep spruce), Enabled (neutral interactive), and Locked (muted slate).
             </p>
           </div>
-          <div className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-card">
             <nav aria-label="Preview workflow steps" className="flex flex-wrap items-center gap-1.5">
               {STEPPER_DEMO.map((step, idx) => (
                 <div key={step.id} className="flex items-center gap-1.5">
@@ -514,7 +515,7 @@ export function DesignShowcase() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-5 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <ShieldAlert className="size-4 text-conflict-solid" />
@@ -553,7 +554,7 @@ export function DesignShowcase() {
           </div>
 
           {/* Interactive Criterion Row — Collapsed by default */}
-          <div className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -659,7 +660,7 @@ export function DesignShowcase() {
           </div>
 
           {/* Expanded Reference Card */}
-          <div className="rounded-lg border border-evidence-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <div className="rounded-2xl border border-evidence-border bg-card p-5 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
@@ -707,7 +708,7 @@ export function DesignShowcase() {
 
         {/* 8. Evidence-Quote Pill & Transparent AI Fallback */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardHeader>
               <CardTitle className="text-base font-semibold">
                 7a. Evidence-Quote Pills
@@ -752,7 +753,7 @@ export function DesignShowcase() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardHeader>
               <CardTitle className="text-base font-semibold">
                 7b. Transparent AI Fallback Trace
@@ -801,7 +802,7 @@ export function DesignShowcase() {
         {/* 9. Loading Skeleton, Empty & Error States */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Skeleton */}
-          <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+          <Card>
             <CardHeader>
               <CardTitle className="text-sm font-semibold">
                 8a. Loading Skeleton
@@ -888,7 +889,7 @@ export function DesignShowcase() {
       <footer className="mt-6 border-t border-border bg-card/60 py-5">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:px-6">
           <span>Proofline Design System v1.0 · Fictional placeholder data only</span>
-          <span className="font-mono tabular-nums">IBM Plex Sans + IBM Plex Mono · WCAG AA verified</span>
+          <span className="font-mono tabular-nums">Inter + IBM Plex Mono · WCAG AA verified</span>
         </div>
       </footer>
     </div>
