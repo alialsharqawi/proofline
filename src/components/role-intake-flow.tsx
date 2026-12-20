@@ -279,9 +279,17 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
       <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="text-lg">
-              1. Job Description &amp; Hiring Manager Notes
-            </CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge
+                variant="outline"
+                className="font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground"
+              >
+                Input
+              </Badge>
+              <CardTitle className="text-lg">
+                Job Description &amp; Hiring Manager Notes
+              </CardTitle>
+            </div>
             <CardDescription>
               Paste the JD and any messy Slack/intake notes. Proofline checks
               for contradictions, vague buzzwords, and unicorn traps before
@@ -447,8 +455,14 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
+                <Badge
+                  variant="outline"
+                  className="font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground"
+                >
+                  Analysis
+                </Badge>
                 <CardTitle className="text-lg">
-                  2. Intake Reality-Check
+                  Intake Reality-Check
                 </CardTitle>
                 <Badge variant="default">{intake.roleTitle}</Badge>
                 <Badge variant="secondary">
@@ -767,8 +781,14 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
+                <Badge
+                  variant="outline"
+                  className="font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground"
+                >
+                  Rubric Lock
+                </Badge>
                 <CardTitle className="text-lg">
-                  3. Anchored Scorecard &amp; Impact Nodes
+                  Anchored Scorecard &amp; Impact Nodes
                 </CardTitle>
                 {isLocked ? (
                   <Badge className="border border-evidence-border bg-evidence text-evidence-ink">
@@ -1171,7 +1191,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     <>
                       <Lock className="size-4 text-evidence-solid" />
                       <span className="text-evidence-ink">
-                        Scorecard locked — Posting &amp; Screen unlocked
+                        Scorecard locked — Posting &amp; Screen unlocked in parallel
                       </span>
                     </>
                   ) : (

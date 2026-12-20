@@ -1272,6 +1272,24 @@ export function ReviewWorkbench({
           <EvalPanel snapshot={RECORDED_EVAL_SNAPSHOT} />
         )}
       </section>
+
+      <div
+        data-testid="review-next-step-bar"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      >
+        <p className="text-xs text-muted-foreground">
+          Ready to share? Package top picks, flip questions, and compare card
+          into a zero-PII Hiring Manager Brief.
+        </p>
+        <Button
+          size="sm"
+          data-testid="review-goto-brief-btn"
+          onClick={() => setActiveStep('brief')}
+        >
+          <span>Open Hiring Manager Brief</span>
+          <ArrowRight className="size-3.5" />
+        </Button>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -652,13 +653,15 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
                   <Sparkles className="size-3.5" />
                   Generate Posting
                 </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setActiveStep('screen')}
-                >
-                  Skip to Screen
-                </Button>
+                {diagnostics.poolSize === 0 && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setActiveStep('screen')}
+                  >
+                    Skip to Screen
+                  </Button>
+                )}
               </div>
             </div>
           )}
@@ -1109,6 +1112,68 @@ export function PostingStudio({ scorecard, health }: PostingStudioProps) {
               })}
             </CardContent>
           </Card>
+        </div>
+      )}
+
+      {(activePosting || diagnostics.poolSize >= 1) && (
+        <div
+          data-testid="posting-next-step-bar"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+        >
+          <p className="text-xs text-muted-foreground">
+            {diagnostics.poolSize === 0
+              ? 'Publish this posting alongside screening — or proceed directly to Screen.'
+              : effectiveVersion === 'v2'
+                ? 'Rewritten v2 ready. Return to Review or package the shortlist into a Hiring Manager Brief.'
+                : 'Scored pool already available. Inspect or rewrite above, then return to Review.'}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {diagnostics.poolSize >= 1 ? (
+              <>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  data-testid="posting-goto-screen-btn"
+                  onClick={() => setActiveStep('screen')}
+                >
+                  Open Screen
+                </Button>
+                <Button
+                  key={
+                    effectiveVersion === 'v2'
+                      ? 'review-outline'
+                      : 'review-primary'
+                  }
+                  size="sm"
+                  variant={effectiveVersion === 'v2' ? 'outline' : 'default'}
+                  data-testid="posting-goto-review-btn"
+                  onClick={() => setActiveStep('review')}
+                >
+                  <span>Continue to Review</span>
+                  <ArrowRight className="size-3.5" />
+                </Button>
+                {effectiveVersion === 'v2' && (
+                  <Button
+                    size="sm"
+                    data-testid="posting-goto-brief-btn"
+                    onClick={() => setActiveStep('brief')}
+                  >
+                    <span>Open Brief</span>
+                    <ArrowRight className="size-3.5" />
+                  </Button>
+                )}
+              </>
+            ) : (
+              <Button
+                size="sm"
+                data-testid="posting-goto-screen-btn"
+                onClick={() => setActiveStep('screen')}
+              >
+                <span>Continue to Screen</span>
+                <ArrowRight className="size-3.5" />
+              </Button>
+            )}
+          </div>
         </div>
       )}
     </div>
