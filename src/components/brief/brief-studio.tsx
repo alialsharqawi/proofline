@@ -235,7 +235,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
             <Badge
               variant="outline"
               data-testid="brief-hash-budget-badge"
-              className={`font-mono text-[12.5px] tabular-nums ${
+              className={`font-mono text-xs tabular-nums ${
                 encoded.withinLimit
                   ? 'border-evidence-border bg-evidence text-evidence-ink'
                   : 'border-gate-border bg-gate text-gate-ink'
@@ -262,7 +262,7 @@ export function BriefStudio({ scorecard, candidates }: BriefStudioProps) {
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-[12.5px] text-muted-foreground">
+          <div className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-muted-foreground">
             {sharePath.length > 68
               ? `${sharePath.slice(0, 44)}…${sharePath.slice(-18)}`
               : sharePath}

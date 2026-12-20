@@ -73,7 +73,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
       <header className="brief-card rounded-lg border border-border border-t-4 border-t-primary bg-card p-5 shadow-[0_1px_3px_rgba(17,19,21,0.05)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
-            <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
+            <div className="text-xs font-semibold uppercase tracking-[0.06em] text-primary">
               Proofline · Hiring Manager Brief
             </div>
             <h1
@@ -82,7 +82,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
             >
               {payload.role.title}
             </h1>
-            <p className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
+            <p className="font-mono text-xs tabular-nums text-muted-foreground">
               Generated {payload.generatedAt}
             </p>
           </div>
@@ -117,14 +117,14 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
 
         {payload.role.priorities.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-border pt-3">
-            <span className="mr-1 text-[12.5px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">
               Top Priorities:
             </span>
             {payload.role.priorities.map((p, idx) => (
               <Badge
                 key={`${p.name}-${idx}`}
                 variant="outline"
-                className="border-border bg-surface-subtle text-[12.5px]"
+                className="border-border bg-surface-subtle text-xs"
               >
                 <span>{p.name}</span>
                 <span className="ml-1 font-mono tabular-nums text-muted-foreground">
@@ -165,13 +165,13 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
                   </h3>
                   <Badge
                     variant="outline"
-                    className={`text-[12.5px] ${tierBadgeClass(cand.tier)}`}
+                    className={`text-xs ${tierBadgeClass(cand.tier)}`}
                   >
                     {formatBriefTierLabel(cand.tier)}
                   </Badge>
                 </div>
 
-                <div className="flex shrink-0 items-center divide-x divide-border rounded border border-border bg-surface-subtle font-mono text-[12.5px] tabular-nums">
+                <div className="flex shrink-0 items-center divide-x divide-border rounded border border-border bg-surface-subtle font-mono text-xs tabular-nums">
                   <div className="px-2.5 py-1 text-center">
                     <span className="mr-1 text-xs uppercase text-muted-foreground">
                       Fit
@@ -215,7 +215,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
               {(cand.flip || cand.q1) && (
                 <div className="mt-3 space-y-1.5 border-t border-border/70 pt-2.5 text-xs">
                   {cand.flip && (
-                    <p className="font-mono text-[12.5px] text-accent-foreground">
+                    <p className="font-mono text-xs text-accent-foreground">
                       <strong>Flip:</strong> {cand.flip}
                     </p>
                   )}
@@ -240,7 +240,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
           data-testid="brief-compare-card"
           className="brief-card rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
         >
-          <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Head-to-Head Comparison
           </div>
           <h2 className="mt-1 text-sm font-bold text-foreground sm:text-base">
@@ -262,7 +262,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
           className="brief-card space-y-3 rounded-lg border border-primary/25 bg-accent/25 p-4"
         >
           <div>
-            <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-primary">
+            <div className="text-xs font-semibold uppercase tracking-[0.06em] text-primary">
               Borderline Watchlist
             </div>
             <h2 className="mt-0.5 text-sm font-semibold text-foreground">
@@ -279,7 +279,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[12.5px] font-semibold text-foreground">
+                    <span className="font-mono text-xs font-semibold text-foreground">
                       #{item.rank}
                     </span>
                     <span className="font-semibold text-foreground">
@@ -292,11 +292,11 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
                       {formatBriefTierLabel(item.tier)}
                     </Badge>
                   </div>
-                  <span className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
                     Fit {item.fit}
                   </span>
                 </div>
-                <p className="mt-1.5 font-mono text-[12.5px] text-accent-foreground">
+                <p className="mt-1.5 font-mono text-xs text-accent-foreground">
                   {item.flip}
                 </p>
                 {item.q1 && (
@@ -313,7 +313,7 @@ export function BriefView({ payload, showActions = true }: BriefViewProps) {
         </section>
       )}
 
-      <footer className="rounded-md border border-border bg-surface-subtle px-4 py-3 text-[12.5px] leading-relaxed text-muted-foreground">
+      <footer className="rounded-md border border-border bg-surface-subtle px-4 py-3 text-xs leading-relaxed text-muted-foreground">
         Shared directly inside the URL fragment (<span className="font-mono">#d=</span>) with zero database, zero emails/phones, and zero raw resume text. Scores and ranks are computed deterministically by Proofline TypeScript rules.
       </footer>
     </div>

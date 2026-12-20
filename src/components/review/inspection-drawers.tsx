@@ -226,7 +226,7 @@ export function InspectionDrawers({
     >
       {/* Inline Drawer Toggle Strip */}
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
-        <span className="mr-1 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
           Inspect
         </span>
         {DRAWER_TABS.map((tab) => {
@@ -271,7 +271,7 @@ export function InspectionDrawers({
             </div>
             <Badge
               variant="outline"
-              className="border-border bg-surface-subtle font-mono text-[12.5px] tabular-nums"
+              className="border-border bg-surface-subtle font-mono text-xs tabular-nums"
             >
               Σw = {effectiveWeightSum}
             </Badge>
@@ -280,7 +280,7 @@ export function InspectionDrawers({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-border text-[12.5px] uppercase tracking-[0.04em] text-muted-foreground">
+                <tr className="border-b border-border text-xs uppercase tracking-[0.04em] text-muted-foreground">
                   <th className="py-2 pr-3 font-semibold">Criterion</th>
                   <th className="py-2 px-2 text-right font-semibold">Wt</th>
                   <th className="py-2 px-2 text-right font-semibold">s / s&prime;</th>
@@ -303,7 +303,7 @@ export function InspectionDrawers({
                     <tr key={c.id} className="align-top">
                       <td className="py-3 pr-3">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono text-[12.5px] font-semibold text-primary">
+                          <span className="font-mono text-xs font-semibold text-primary">
                             {c.id}
                           </span>
                           <span className="font-medium text-foreground">
@@ -366,7 +366,7 @@ export function InspectionDrawers({
                         <p className="text-foreground/90">
                           {ev?.rationale ?? 'No rationale recorded.'}
                         </p>
-                        <p className="mt-1 font-mono text-[12.5px] text-muted-foreground">
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">
                           Anchor {ev?.score ?? 0}: {c.anchors[activeAnchorKey]}
                         </p>
                       </td>
@@ -412,7 +412,7 @@ export function InspectionDrawers({
                       href={lv.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex min-w-0 max-w-full items-center gap-1 break-all font-mono text-[12.5px] font-medium text-primary hover:underline"
+                      className="inline-flex min-w-0 max-w-full items-center gap-1 break-all font-mono text-xs font-medium text-primary hover:underline"
                     >
                       <span className="min-w-0 break-all">{lv.url}</span>
                       <ExternalLink className="size-3 shrink-0" />
@@ -513,7 +513,7 @@ export function InspectionDrawers({
                   >
                     <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-conflict-solid" />
                     <div className="min-w-0">
-                      <div className="font-mono text-[12.5px] font-semibold">
+                      <div className="font-mono text-xs font-semibold">
                         {flag.kind}
                       </div>
                       <p className="mt-0.5 leading-relaxed">{flag.detail}</p>
@@ -627,10 +627,10 @@ export function InspectionDrawers({
             {/* Manual Sliders */}
             <div className="space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5">
               <div className="flex items-center justify-between">
-                <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                   Manual Weight Sliders
                 </div>
-                <span className="font-mono text-[12.5px] tabular-nums text-foreground">
+                <span className="font-mono text-xs tabular-nums text-foreground">
                   Sum: {effectiveWeightSum}
                 </span>
               </div>
@@ -648,7 +648,7 @@ export function InspectionDrawers({
                           htmlFor={`slider-${c.id}`}
                           className="flex min-w-0 items-center gap-1.5 font-medium text-foreground"
                         >
-                          <span className="font-mono text-[12.5px] text-primary">
+                          <span className="font-mono text-xs text-primary">
                             {c.id}
                           </span>
                           <span className="truncate">{c.name}</span>
@@ -662,7 +662,7 @@ export function InspectionDrawers({
                             </Badge>
                           )}
                         </label>
-                        <span className="shrink-0 font-mono text-[12.5px] tabular-nums text-foreground">
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-foreground">
                           {value}
                           {delta !== 0 && (
                             <span
@@ -703,10 +703,10 @@ export function InspectionDrawers({
             {/* Pairwise Calibration (3 picks) */}
             <div className="space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                   Pairwise Calibration (0.5×–1.8×)
                 </div>
-                <span className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
                   {calibrationPicks.length} / {calibrationPairs.length} picked
                 </span>
               </div>

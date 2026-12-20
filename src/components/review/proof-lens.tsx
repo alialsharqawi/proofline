@@ -146,7 +146,7 @@ export function ProofLens({
           </span>
           <Badge
             variant="outline"
-            className="max-w-full whitespace-normal border-border bg-surface-subtle text-left font-mono text-[12.5px] tabular-nums text-foreground"
+            className="max-w-full whitespace-normal border-border bg-surface-subtle text-left font-mono text-xs tabular-nums text-foreground"
           >
             {topCriterion.id} · {topCriterion.name} ({topWeight})
           </Badge>
@@ -198,7 +198,7 @@ export function ProofLens({
                       entry.record.scoreData!.llm.candidate.displayName,
                     )}
                   </span>
-                  <span className="shrink-0 font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                  <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                     #{entry.rank}
                   </span>
                 </div>

@@ -45,7 +45,7 @@ function MetricBar({
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div className="flex min-w-[108px] flex-col gap-1">
-      <div className="flex items-center justify-between font-mono text-[12.5px] tabular-nums">
+      <div className="flex items-center justify-between font-mono text-xs tabular-nums">
         <span className="text-muted-foreground">{label}</span>
         <span className="font-semibold text-foreground">{clamped}</span>
       </div>
@@ -202,7 +202,7 @@ export function RankedCandidatesCard({
                         {hasFailedGate && (
                           <Badge
                             variant="outline"
-                            className="border-gate-border bg-gate text-[12.5px] text-gate-ink"
+                            className="border-gate-border bg-gate text-xs text-gate-ink"
                           >
                             <ShieldAlert className="mr-1 size-3 text-gate-solid" />
                             Gate failed
@@ -211,7 +211,7 @@ export function RankedCandidatesCard({
                         {!hasFailedGate && hasUnknownGate && (
                           <Badge
                             variant="outline"
-                            className="border-conflict-border bg-conflict text-[12.5px] text-conflict-ink"
+                            className="border-conflict-border bg-conflict text-xs text-conflict-ink"
                           >
                             Gate unverified
                           </Badge>
@@ -219,7 +219,7 @@ export function RankedCandidatesCard({
                         {ev.parseQuality === 'warn' && (
                           <Badge
                             variant="outline"
-                            className="border-conflict-border bg-conflict text-[12.5px] text-conflict-ink"
+                            className="border-conflict-border bg-conflict text-xs text-conflict-ink"
                           >
                             Parse warn
                           </Badge>
@@ -228,7 +228,7 @@ export function RankedCandidatesCard({
                           <Badge
                             variant="outline"
                             title={`${links.length} extracted artifact link(s)`}
-                            className="border-border bg-card font-mono text-[12.5px] tabular-nums text-muted-foreground"
+                            className="border-border bg-card font-mono text-xs tabular-nums text-muted-foreground"
                           >
                             <Link2 className="mr-1 size-3" />
                             {links.length}
@@ -238,7 +238,7 @@ export function RankedCandidatesCard({
                           <Badge
                             variant="outline"
                             title={consistency.map((c) => c.detail).join(' | ')}
-                            className="border-conflict-border bg-conflict font-mono text-[12.5px] tabular-nums text-conflict-ink"
+                            className="border-conflict-border bg-conflict font-mono text-xs tabular-nums text-conflict-ink"
                           >
                             <AlertTriangle className="mr-1 size-3 text-conflict-solid" />
                             {consistency.length}
@@ -254,7 +254,7 @@ export function RankedCandidatesCard({
                         {llm.candidate.yearsExperience !== null
                           ? ` · ${llm.candidate.yearsExperience} yrs`
                           : ''}{' '}
-                        <span className="font-mono text-[12.5px] opacity-75">
+                        <span className="font-mono text-xs opacity-75">
                           ({record.filename})
                         </span>
                       </div>
@@ -276,7 +276,7 @@ export function RankedCandidatesCard({
                       value={ev.displayCoverage}
                       tone="evidence"
                     />
-                    <div className="flex min-w-[54px] flex-col items-end rounded-md border border-border bg-card px-2 py-1 font-mono text-[12.5px] tabular-nums">
+                    <div className="flex min-w-[54px] flex-col items-end rounded-md border border-border bg-card px-2 py-1 font-mono text-xs tabular-nums">
                       <span className="text-xs uppercase tracking-[0.04em] text-muted-foreground">
                         Upside
                       </span>
@@ -293,7 +293,7 @@ export function RankedCandidatesCard({
 
         {(duplicates.length > 0 || parseFailures.length > 0) && (
           <div className="flex flex-col gap-2 border-t border-border pt-3">
-            <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Excluded From Ranking (Zero LLM Spend)
             </div>
             <div className="flex flex-wrap gap-2">

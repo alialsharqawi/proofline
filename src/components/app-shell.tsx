@@ -123,7 +123,7 @@ export function AppShell() {
               <div className="text-sm font-bold leading-none tracking-tight text-foreground">
                 Proofline
               </div>
-              <div className="mt-1 text-[12.5px] font-medium text-muted-foreground">
+              <div className="mt-1 text-xs font-medium text-muted-foreground">
                 Evidence-backed hiring
               </div>
             </div>
@@ -186,8 +186,8 @@ export function AppShell() {
                 variant="outline"
                 className={
                   health.keyConfigured
-                    ? 'border-evidence-border bg-evidence text-[12.5px] font-medium text-evidence-ink'
-                    : 'border-duplicate-border bg-duplicate text-[12.5px] font-medium text-duplicate-ink'
+                    ? 'border-evidence-border bg-evidence text-xs font-medium text-evidence-ink'
+                    : 'border-duplicate-border bg-duplicate text-xs font-medium text-duplicate-ink'
                 }
               >
                 {health.keyConfigured && (

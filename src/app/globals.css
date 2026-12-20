@@ -240,6 +240,16 @@
     @apply font-sans;
     font-size: 16.5px;
   }
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 19.5px;
+    }
+  }
   body {
     @apply bg-background text-foreground;
     font-weight: 400;

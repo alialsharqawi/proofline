@@ -552,7 +552,7 @@ export function ReviewWorkbench({
           className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
         >
           <div className="flex items-center justify-between gap-2 px-1">
-            <h2 className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Ranked List ({effectiveRanked.length})
             </h2>
             {weightsOverride !== null && (
@@ -596,7 +596,7 @@ export function ReviewWorkbench({
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <span className="shrink-0 font-mono text-[12.5px] font-bold tabular-nums text-foreground">
+                      <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-foreground">
                         #{ev.rank}
                       </span>
                       <span className="truncate text-xs font-semibold text-foreground">
@@ -674,7 +674,7 @@ export function ReviewWorkbench({
                 <div
                   key={dup.id}
                   data-testid="review-excluded-duplicate"
-                  className="flex items-center gap-1.5 rounded border border-duplicate-border bg-duplicate px-2 py-1 text-[12.5px] text-duplicate-ink"
+                  className="flex items-center gap-1.5 rounded border border-duplicate-border bg-duplicate px-2 py-1 text-xs text-duplicate-ink"
                 >
                   <Copy className="size-3 shrink-0 text-duplicate-solid" />
                   <span className="min-w-0 truncate">
@@ -686,7 +686,7 @@ export function ReviewWorkbench({
                 <div
                   key={failed.id}
                   data-testid="review-excluded-parse-fail"
-                  className="flex items-center gap-1.5 rounded border border-gate-border bg-gate px-2 py-1 text-[12.5px] text-gate-ink"
+                  className="flex items-center gap-1.5 rounded border border-gate-border bg-gate px-2 py-1 text-xs text-gate-ink"
                 >
                   <FileWarning className="size-3 shrink-0 text-gate-solid" />
                   <span className="min-w-0 truncate">
@@ -701,7 +701,7 @@ export function ReviewWorkbench({
             <button
               type="button"
               onClick={resetCalibration}
-              className="inline-flex items-center justify-center gap-1 text-[12.5px] font-medium text-primary underline-offset-2 hover:underline"
+              className="inline-flex items-center justify-center gap-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
             >
               <RotateCcw className="size-3" />
               Reset to locked weights
@@ -728,7 +728,7 @@ export function ReviewWorkbench({
                   <Badge
                     key={c.id}
                     variant="outline"
-                    className="border-border bg-card px-2 py-0.5 text-[12.5px]"
+                    className="border-border bg-card px-2 py-0.5 text-xs"
                   >
                     <span className="max-w-[160px] truncate">{c.name}</span>
                     <span className="ml-1 font-mono tabular-nums text-muted-foreground">
@@ -744,7 +744,7 @@ export function ReviewWorkbench({
                 <Badge
                   variant="outline"
                   data-testid="calibrated-badge"
-                  className="border-primary/35 bg-accent text-[12.5px] text-accent-foreground"
+                  className="border-primary/35 bg-accent text-xs text-accent-foreground"
                 >
                   Calibrated
                 </Badge>
@@ -781,7 +781,7 @@ export function ReviewWorkbench({
                   {failedGateIds.length > 0 && (
                     <Badge
                       variant="outline"
-                      className="border-gate-border bg-gate text-[12.5px] text-gate-ink"
+                      className="border-gate-border bg-gate text-xs text-gate-ink"
                     >
                       <ShieldAlert className="mr-1 size-3 text-gate-solid" />
                       Gate failed ({failedGateIds.join(', ')})
@@ -790,7 +790,7 @@ export function ReviewWorkbench({
                   {failedGateIds.length === 0 && unknownGateIds.length > 0 && (
                     <Badge
                       variant="outline"
-                      className="border-conflict-border bg-conflict text-[12.5px] text-conflict-ink"
+                      className="border-conflict-border bg-conflict text-xs text-conflict-ink"
                     >
                       Gate unknown ({unknownGateIds.join(', ')})
                     </Badge>
@@ -800,7 +800,7 @@ export function ReviewWorkbench({
                     gateEntries.length > 0 && (
                       <Badge
                         variant="outline"
-                        className="border-evidence-border bg-evidence text-[12.5px] text-evidence-ink"
+                        className="border-evidence-border bg-evidence text-xs text-evidence-ink"
                       >
                         Gate passed
                       </Badge>
@@ -808,7 +808,7 @@ export function ReviewWorkbench({
                   {selectedRanked.parseQuality === 'warn' && (
                     <Badge
                       variant="outline"
-                      className="border-conflict-border bg-conflict text-[12.5px] text-conflict-ink"
+                      className="border-conflict-border bg-conflict text-xs text-conflict-ink"
                     >
                       Parse warn
                     </Badge>
@@ -865,7 +865,7 @@ export function ReviewWorkbench({
 
             {/* Beat 3 · Proof (Top-3 Evidence Lines) */}
             <div data-testid="beat-3-proof" className="space-y-3 p-5">
-              <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Top Evidence ({topEvidence.length})
               </div>
 
@@ -886,7 +886,7 @@ export function ReviewWorkbench({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="font-mono text-[12.5px] font-semibold text-primary">
+                          <span className="font-mono text-xs font-semibold text-primary">
                             {item.criterionId}
                           </span>
                           <span className="font-medium text-foreground">
@@ -913,7 +913,7 @@ export function ReviewWorkbench({
               className="flex flex-col gap-2 p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                   Uncertainty &amp; Flip Condition
                 </div>
                 <Button
@@ -990,7 +990,7 @@ export function ReviewWorkbench({
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                  <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                     Decision
                   </span>
                   {DECISION_OPTIONS.map((opt) => {
@@ -1021,7 +1021,7 @@ export function ReviewWorkbench({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-0.5 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                  <span className="mr-0.5 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                     Message
                   </span>
                   <Button
@@ -1058,7 +1058,7 @@ export function ReviewWorkbench({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[12.5px] font-semibold uppercase tracking-[0.05em] text-primary">
+                      <span className="text-xs font-semibold uppercase tracking-[0.05em] text-primary">
                         Next Step Draft (approved evidence only)
                       </span>
                       <TraceBadge
@@ -1126,7 +1126,7 @@ export function ReviewWorkbench({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[12.5px] font-semibold uppercase tracking-[0.05em] text-foreground">
+                      <span className="text-xs font-semibold uppercase tracking-[0.05em] text-foreground">
                         Not Selected Draft
                       </span>
                       <Badge
@@ -1200,7 +1200,7 @@ export function ReviewWorkbench({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Global Pool
             </span>
             <Button

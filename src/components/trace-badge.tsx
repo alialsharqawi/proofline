@@ -12,14 +12,14 @@ export function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
       {trace.model && (
         <Badge
           variant="outline"
-          className="border-trace-border bg-trace/70 font-mono text-[12.5px] tabular-nums text-trace-ink"
+          className="border-trace-border bg-trace/70 font-mono text-xs tabular-nums text-trace-ink"
         >
           {trace.model}
         </Badge>
       )}
       <Badge
         variant="outline"
-        className="border-border bg-surface-subtle font-mono text-[12.5px] tabular-nums text-muted-foreground"
+        className="border-border bg-surface-subtle font-mono text-xs tabular-nums text-muted-foreground"
         title={pill.title}
       >
         {pill.text}
@@ -27,7 +27,7 @@ export function TraceBadge({ trace }: { trace: TraceStage | undefined }) {
       {trace.fallbackReason && (
         <Badge
           variant="secondary"
-          className="h-auto max-w-full whitespace-normal break-words border border-trace-border bg-trace py-0.5 text-left text-[12.5px] text-trace-ink"
+          className="h-auto max-w-full whitespace-normal break-words border border-trace-border bg-trace py-0.5 text-left text-xs text-trace-ink"
           title={trace.fallbackReason}
         >
           Fallback to fast ({trace.fallbackReason})

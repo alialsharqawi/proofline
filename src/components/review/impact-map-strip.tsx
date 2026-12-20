@@ -56,10 +56,10 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
       className="rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
           Impact Map · Role Workflows
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>
             <span className="text-evidence-solid">●</span> Evidenced
           </span>
@@ -167,7 +167,7 @@ export function ImpactMapStrip({ nodes, candidateKey }: ImpactMapStripProps) {
                   className="rounded-md border border-border bg-card p-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="font-mono text-[12.5px] font-medium text-foreground">
+                    <span className="font-mono text-xs font-medium text-foreground">
                       {vq.criterionId} · {vq.criterionName}
                     </span>
                     <ProofChips chips={formatProofChips(vq)} compact />
