@@ -11,7 +11,7 @@ type ProofChipsProps = {
 export function ProofChips({ chips, compact = false }: ProofChipsProps) {
   const sizeClass = compact
     ? 'px-1.5 py-0 text-xs leading-4'
-    : 'px-2 py-0.5 text-[12.5px] leading-4';
+    : 'px-2 py-0.5 text-xs leading-4';
 
   const hasAny = chips.span || chips.entailment || chips.artifact;
   if (!hasAny) {

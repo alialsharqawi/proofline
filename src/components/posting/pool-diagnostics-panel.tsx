@@ -142,7 +142,7 @@ export function PoolDiagnosticsPanel({
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Tier Mix
             </span>
             <span className="font-mono text-xs tabular-nums text-muted-foreground">
@@ -168,7 +168,7 @@ export function PoolDiagnosticsPanel({
                       style={{ width: `${share}%` }}
                     />
                   </div>
-                  <span className="w-16 shrink-0 whitespace-nowrap text-right font-mono text-[12.5px] tabular-nums text-foreground">
+                  <span className="w-16 shrink-0 whitespace-nowrap text-right font-mono text-xs tabular-nums text-foreground">
                     {row.count} ({pct(diagnostics.poolSize === 0 ? 0 : row.count / denom)})
                   </span>
                 </div>
@@ -179,7 +179,7 @@ export function PoolDiagnosticsPanel({
 
         {/* Mismatch Rates */}
         <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
-          <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Targeting Mismatches
           </div>
           <div className="space-y-2.5 text-xs">
@@ -222,7 +222,7 @@ export function PoolDiagnosticsPanel({
       {/* Dealbreaker Gate Rates & Must Criterion Gaps */}
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
-          <div className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             <ShieldAlert className="size-3.5 text-gate-solid" />
             <span>Dealbreaker Gate Rates</span>
           </div>
@@ -239,12 +239,12 @@ export function PoolDiagnosticsPanel({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 break-words font-medium text-foreground">
-                      <span className="mr-1 font-mono text-[12.5px] text-gate-ink">
+                      <span className="mr-1 font-mono text-xs text-gate-ink">
                         {db.criterionId}
                       </span>
                       {db.name}
                     </span>
-                    <span className="font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
                       leak {pct(db.leakScore)}
                     </span>
                   </div>
@@ -265,7 +265,7 @@ export function PoolDiagnosticsPanel({
         </div>
 
         <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
-          <div className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Must Criterion Gaps (s&prime; &le; 1)
           </div>
           {diagnostics.mustGaps.length === 0 ? (
@@ -281,12 +281,12 @@ export function PoolDiagnosticsPanel({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 break-words font-medium text-foreground">
-                      <span className="mr-1 font-mono text-[12.5px] text-primary">
+                      <span className="mr-1 font-mono text-xs text-primary">
                         {m.criterionId}
                       </span>
                       {m.name}
                     </span>
-                    <span className="shrink-0 font-mono text-[12.5px] font-semibold tabular-nums text-foreground">
+                    <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-foreground">
                       {m.gapCount}/{diagnostics.poolSize} ({pct(m.gapRate)})
                     </span>
                   </div>

@@ -47,7 +47,7 @@ export function AgentTracePanel({
         <Badge
           variant="outline"
           data-testid="trace-cost-badge"
-          className="border-trace-border bg-trace font-mono text-[12.5px] tabular-nums text-trace-ink"
+          className="border-trace-border bg-trace font-mono text-xs tabular-nums text-trace-ink"
         >
           Cost: {summary.costLabel}
         </Badge>
@@ -143,10 +143,10 @@ export function AgentTracePanel({
                       : 'tokens only';
                 return (
                   <tr key={`${t.stage}-${idx}`} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2 font-mono text-[12.5px] font-medium text-primary">
+                    <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-medium text-primary">
                       {t.stage}
                     </td>
-                    <td className="px-3 py-2 font-mono text-[12.5px] text-foreground">
+                    <td className="px-3 py-2 font-mono text-xs text-foreground">
                       {t.model ?? 'deterministic'}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2">
@@ -163,18 +163,18 @@ export function AgentTracePanel({
                         {t.cache}
                       </Badge>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-xs tabular-nums text-foreground">
                       {t.latencyMs} ms
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-xs tabular-nums text-muted-foreground">
                       {t.inputTokens !== null || t.outputTokens !== null
                         ? `${t.inputTokens ?? '—'} / ${t.outputTokens ?? '—'}`
                         : '—'}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[12.5px] tabular-nums text-foreground">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-xs tabular-nums text-foreground">
                       {rowCost}
                     </td>
-                    <td className="px-3 py-2 text-[12.5px] text-muted-foreground">
+                    <td className="px-3 py-2 text-xs text-muted-foreground">
                       <span className="font-mono">{t.promptVersion}</span>
                       {t.fallbackReason && (
                         <span className="mt-0.5 block break-words text-trace-ink">

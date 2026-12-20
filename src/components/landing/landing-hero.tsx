@@ -141,7 +141,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
           <span>Evidence-backed hiring · No black-box match scores</span>
         </div>
 
-        <h1 className="pl-stagger-2 mt-6 max-w-4xl text-balance text-[2.45rem] font-semibold leading-[1.06] tracking-[-0.038em] text-foreground sm:text-[3.45rem] lg:text-[4rem]">
+        <h1 className="pl-stagger-2 mt-5 max-w-4xl text-balance text-[2.3rem] font-semibold leading-[1.06] tracking-[-0.038em] text-foreground sm:text-[3rem] lg:text-[3.35rem]">
           Don&apos;t just shortlist talent.
           <span className="mt-1 block text-primary">
             Build the case for the{' '}
@@ -380,7 +380,7 @@ export function LandingHero({ onRunDemo, onStartRole }: LandingHeroProps) {
                             {row.sev}
                           </span>
                         </div>
-                        <p className="text-[12.5px] text-muted-foreground line-through">
+                        <p className="text-xs text-muted-foreground line-through">
                           {row.jd}
                         </p>
                         <p className="text-[13px] font-medium text-primary">

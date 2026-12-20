@@ -660,7 +660,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                       className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-surface-subtle p-3.5"
                     >
                       <div>
-                        <div className="font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                        <div className="font-mono text-xs tabular-nums text-muted-foreground">
                           Question {idx + 1} · {q.id}
                         </div>
                         <p className="mt-1 text-sm font-medium leading-snug text-foreground">
@@ -988,7 +988,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                         <div className="flex items-center gap-1">
                           <label
                             htmlFor={`weight-${criterion.id}`}
-                            className="text-[12.5px] text-muted-foreground"
+                            className="text-xs text-muted-foreground"
                           >
                             Wt
                           </label>
@@ -1055,7 +1055,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                               >
                                 <label
                                   htmlFor={`${criterion.id}-${anchorKey}`}
-                                  className="font-mono text-[12.5px] font-semibold tabular-nums text-primary"
+                                  className="font-mono text-xs font-semibold tabular-nums text-primary"
                                 >
                                   Score {level}
                                 </label>
@@ -1105,7 +1105,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                     className="flex flex-col gap-2 rounded-lg border border-border bg-surface-subtle p-3"
                   >
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="font-mono text-[12.5px]">
+                      <Badge variant="outline" className="font-mono text-xs">
                         {node.id}
                       </Badge>
                       <input
@@ -1140,7 +1140,7 @@ export function RoleIntakeFlow({ health }: RoleIntakeFlowProps) {
                             type="button"
                             disabled={isLocked}
                             onClick={() => toggleNodeCriterion(node.id, c.id)}
-                            className={`rounded-full border px-2 py-0.5 font-mono text-[12.5px] transition-colors ${
+                            className={`rounded-full border px-2 py-0.5 font-mono text-xs transition-colors ${
                               active
                                 ? 'border-primary bg-primary text-primary-foreground'
                                 : 'border-border bg-background text-muted-foreground hover:text-foreground'
