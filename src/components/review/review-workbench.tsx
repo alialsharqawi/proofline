@@ -532,7 +532,7 @@ export function ReviewWorkbench({
   }
 
   return (
-    <div data-testid="review-workbench" className="flex flex-col gap-4">
+    <div data-testid="review-workbench" className="flex flex-col gap-5">
       {/* Proof Lens (top of Review, collapsible) */}
       <ProofLens
         scorecard={scorecard}
@@ -545,11 +545,11 @@ export function ReviewWorkbench({
       />
 
       {/* Responsive 2-Column Decision Workbench */}
-      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
         {/* Left: Compact Ranked List */}
         <aside
           aria-label="Ranked candidates"
-          className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-4 shadow-card"
         >
           <div className="flex items-center justify-between gap-2 px-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
@@ -588,10 +588,10 @@ export function ReviewWorkbench({
                   data-testid={`review-rank-row-${rec.id}`}
                   aria-pressed={isSelected}
                   onClick={() => setSelectedCandidateId(rec.id)}
-                  className={`flex w-full flex-col gap-1.5 rounded-lg border px-2.5 py-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                  className={`flex w-full flex-col gap-1.5 rounded-xl border px-3 py-2.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                     isSelected
-                      ? 'border-primary border-l-[3px] border-l-primary bg-accent/45 shadow-[0_1px_2px_rgba(19,78,74,0.08)]'
-                      : 'border-border/80 bg-surface-subtle/50 hover:bg-surface-subtle'
+                      ? 'border-primary border-l-[3px] border-l-primary bg-accent/50 shadow-pill-active'
+                      : 'border-transparent bg-surface-subtle/60 hover:bg-surface-subtle'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
@@ -710,11 +710,11 @@ export function ReviewWorkbench({
         </aside>
 
         {/* Right: 5 Decision-Story Beats + Impact Map Strip */}
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* Beat 1 · Role strip */}
           <div
             data-testid="beat-1-role-strip"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface-subtle px-4 py-2.5 text-xs"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface-subtle px-4 py-3 text-xs"
           >
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-semibold text-foreground">
@@ -760,7 +760,7 @@ export function ReviewWorkbench({
           </div>
 
           {/* Beats 2–5 Decision Card */}
-          <article className="flex flex-col divide-y divide-border rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
+          <article className="flex flex-col divide-y divide-border/70 rounded-2xl border border-border/80 bg-card shadow-card">
             {/* Beat 2 · Reveal */}
             <div
               data-testid="beat-2-reveal"
@@ -768,11 +768,17 @@ export function ReviewWorkbench({
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-border bg-surface-subtle px-1.5 font-mono text-xs font-semibold tabular-nums text-foreground">
+                  <span
+                    className={`inline-flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 font-mono text-xs font-bold tabular-nums ${
+                      selectedRanked.tier === 'strong_yes'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-surface-subtle text-foreground'
+                    }`}
+                  >
                     #{selectedRanked.rank}
                   </span>
                   <RankDeltaBadge delta={selectedRankDelta} />
-                  <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                  <h2 className="text-lg font-semibold tracking-[-0.025em] text-foreground sm:text-xl">
                     {formatDisplayName(
                       selectedRecord.scoreData.llm.candidate.displayName,
                     )}
@@ -826,7 +832,7 @@ export function ReviewWorkbench({
                 </p>
               </div>
 
-              <div className="flex shrink-0 self-start items-center divide-x divide-border overflow-hidden rounded-lg border border-border bg-surface-subtle font-mono tabular-nums">
+              <div className="flex shrink-0 self-start items-center divide-x divide-border/80 overflow-hidden rounded-xl bg-surface-subtle font-mono tabular-nums">
                 {[
                   { label: 'Fit', value: selectedRanked.displayFit, accent: true },
                   {
@@ -878,10 +884,10 @@ export function ReviewWorkbench({
                   {topEvidence.map((item) => (
                     <div
                       key={item.criterionId}
-                      className={`rounded-lg border p-3 ${
+                      className={`rounded-xl p-3.5 ${
                         item.isWarning
-                          ? 'border-conflict-border bg-conflict/45'
-                          : 'border-border bg-surface-subtle'
+                          ? 'border border-conflict-border bg-conflict/45'
+                          : 'bg-surface-subtle'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -931,7 +937,7 @@ export function ReviewWorkbench({
               </div>
 
               {flipCondition ? (
-                <div className="rounded-md border border-primary/25 bg-accent/45 px-3.5 py-2.5 text-xs font-medium text-accent-foreground">
+                <div className="rounded-xl border-l-[3px] border-l-primary bg-accent/55 px-4 py-2.5 text-xs font-medium text-accent-foreground">
                   <span className="font-mono">{flipCondition.copy}</span>
                 </div>
               ) : failedGateIds.length > 0 ? (
@@ -1054,7 +1060,7 @@ export function ReviewWorkbench({
               {activeMessageMode === 'next_step' && (
                 <div
                   data-testid="message-panel-next-step"
-                  className="pl-stage-enter space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                  className="pl-panel-swap space-y-2.5 rounded-xl bg-surface-subtle p-4 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1122,7 +1128,7 @@ export function ReviewWorkbench({
               {activeMessageMode === 'not_selected' && (
                 <div
                   data-testid="message-panel-not-selected"
-                  className="pl-stage-enter space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5 text-xs"
+                  className="pl-panel-swap space-y-2.5 rounded-xl bg-surface-subtle p-4 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1198,37 +1204,47 @@ export function ReviewWorkbench({
         data-testid="global-pool-tabs"
         className="flex flex-col gap-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/80 bg-card px-4 py-3 shadow-card">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Global Pool
             </span>
-            <Button
-              size="xs"
-              variant={activePoolTab === 'diagnostics' ? 'default' : 'outline'}
-              data-testid="global-tab-pool-diagnostics"
-              aria-expanded={activePoolTab === 'diagnostics'}
-              onClick={() =>
-                setActivePoolTab((prev) =>
-                  prev === 'diagnostics' ? null : 'diagnostics',
-                )
-              }
-            >
-              <BarChart3 className="size-3.5" />
-              <span>Pool Diagnostics</span>
-            </Button>
-            <Button
-              size="xs"
-              variant={activePoolTab === 'eval' ? 'default' : 'outline'}
-              data-testid="global-tab-eval"
-              aria-expanded={activePoolTab === 'eval'}
-              onClick={() =>
-                setActivePoolTab((prev) => (prev === 'eval' ? null : 'eval'))
-              }
-            >
-              <FlaskConical className="size-3.5" />
-              <span>Eval</span>
-            </Button>
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/80 bg-surface-subtle p-1 sm:rounded-full">
+              <button
+                type="button"
+                data-testid="global-tab-pool-diagnostics"
+                aria-expanded={activePoolTab === 'diagnostics'}
+                onClick={() =>
+                  setActivePoolTab((prev) =>
+                    prev === 'diagnostics' ? null : 'diagnostics',
+                  )
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-all ${
+                  activePoolTab === 'diagnostics'
+                    ? 'bg-card font-semibold text-primary shadow-pill-active'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <BarChart3 className="size-3.5" />
+                <span>Pool Diagnostics</span>
+              </button>
+              <button
+                type="button"
+                data-testid="global-tab-eval"
+                aria-expanded={activePoolTab === 'eval'}
+                onClick={() =>
+                  setActivePoolTab((prev) => (prev === 'eval' ? null : 'eval'))
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-all ${
+                  activePoolTab === 'eval'
+                    ? 'bg-card font-semibold text-primary shadow-pill-active'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <FlaskConical className="size-3.5" />
+                <span>Eval</span>
+              </button>
+            </div>
           </div>
           {poolDiagnostics.poolSize >= 1 && (
             <Button
@@ -1275,7 +1291,7 @@ export function ReviewWorkbench({
 
       <div
         data-testid="review-next-step-bar"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card px-5 py-3.5 shadow-card"
       >
         <p className="text-xs text-muted-foreground">
           Ready to share? Package top picks, flip questions, and compare card

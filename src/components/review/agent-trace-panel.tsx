@@ -32,7 +32,7 @@ export function AgentTracePanel({
   return (
     <div
       data-testid="drawer-panel-trace"
-      className="pl-stage-enter min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="pl-stage-enter min-w-0 space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
@@ -55,7 +55,7 @@ export function AgentTracePanel({
 
       {/* KPI Summary Strip */}
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Quote Verified Rate
           </div>
@@ -70,7 +70,7 @@ export function AgentTracePanel({
             )}
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Entailment Rate
           </div>
@@ -85,7 +85,7 @@ export function AgentTracePanel({
             )}
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Recorded Latency
           </div>
@@ -93,7 +93,7 @@ export function AgentTracePanel({
             {summary.totalLatencyMs.toLocaleString()} ms
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Tokens (In / Out)
           </div>
@@ -106,7 +106,7 @@ export function AgentTracePanel({
       </div>
 
       {summary.hasFallback && (
-        <div className="flex items-start gap-2 rounded-md border border-trace-border bg-trace p-2.5 text-xs text-trace-ink">
+        <div className="flex items-start gap-2 rounded-xl bg-trace p-3 text-xs text-trace-ink">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-trace-solid" />
           <span>
             At least one stage used a transparent model fallback; see the
@@ -120,7 +120,7 @@ export function AgentTracePanel({
           No stage traces were recorded for this candidate.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div className="overflow-x-auto rounded-xl border border-border/80">
           <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
               <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">

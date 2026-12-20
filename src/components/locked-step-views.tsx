@@ -45,7 +45,7 @@ export function LockedScorecardSummary({
         : null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-evidence-border bg-evidence/60 px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-evidence/65 px-4 py-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <Badge className="border border-evidence-border bg-evidence text-evidence-ink">
           <Lock className="mr-1 size-3 text-evidence-solid" />
@@ -101,7 +101,7 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
   return (
     <div className="flex flex-col gap-5">
       <LockedScorecardSummary scorecard={scorecard} />
-      <Card className="border border-border bg-card shadow-[0_1px_2px_rgba(22,24,26,0.04)] ring-0">
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <FileText className="size-4 text-primary" />
@@ -118,7 +118,7 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
+            <div className="rounded-xl bg-surface-subtle p-4">
               <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Locked Priorities
               </div>
@@ -153,7 +153,7 @@ export function PostingUnlockedView({ scorecard }: { scorecard: Scorecard }) {
               </ul>
             </div>
 
-            <div className="rounded-lg border border-border bg-surface-subtle p-3.5">
+            <div className="rounded-xl bg-surface-subtle p-4">
               <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 Role Impact Workflows
               </div>

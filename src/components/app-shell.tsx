@@ -139,13 +139,13 @@ export function AppShell() {
             : stepTooltip(item.id)
         }
         onClick={() => setActiveStep(item.id)}
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all sm:px-3 ${
           isActive
-            ? 'border-primary bg-primary text-primary-foreground'
+            ? 'border-primary bg-primary text-primary-foreground shadow-pill-active'
             : isCompleted
               ? 'border-evidence-border bg-evidence text-evidence-ink hover:bg-evidence/80'
               : enabled
-                ? 'border-transparent text-foreground hover:border-border hover:bg-muted'
+                ? 'border-transparent text-foreground hover:border-border/80 hover:bg-surface-subtle'
                 : 'cursor-not-allowed border-transparent text-muted-foreground/65'
         }`}
       >
@@ -189,11 +189,11 @@ export function AppShell() {
             onClick={() => setActiveStep('landing')}
             className="group flex items-center gap-2.5 text-left"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground shadow-[0_1px_2px_rgba(19,78,74,0.28)] transition-transform group-hover:scale-[1.04]">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground shadow-primary-cta transition-transform group-hover:scale-[1.04]">
               P
             </span>
             <div>
-              <div className="text-sm font-bold leading-none tracking-tight text-foreground">
+              <div className="text-sm font-semibold leading-none tracking-[-0.02em] text-foreground">
                 Proofline
               </div>
               <div className="mt-1 text-xs font-medium text-muted-foreground">
@@ -215,7 +215,7 @@ export function AppShell() {
                 role="group"
                 aria-label="Unlocked in parallel after Role lock"
                 title="Unlocked in parallel once Role is locked — run either or both before Review"
-                className="flex items-center gap-0.5 rounded-full border border-dashed border-border/90 bg-surface-subtle/60 px-1 py-0.5"
+                className="flex items-center gap-0.5 rounded-full border border-border/80 bg-surface-subtle p-0.5 shadow-control"
               >
                 {renderStepButton(STEPPER_ITEMS[1]!, 1)}
                 <span
@@ -295,19 +295,19 @@ export function AppShell() {
         )}
 
         {displayedStep === 'role' && (
-          <div key="role" className="pl-stage-enter">
+          <div key="role" className="pl-stage-enter mx-auto w-full max-w-5xl">
             <RoleIntakeFlow health={health} />
           </div>
         )}
 
         {displayedStep === 'posting' && scorecard && isLocked && (
-          <div key="posting" className="pl-stage-enter">
+          <div key="posting" className="pl-stage-enter mx-auto w-full max-w-5xl">
             <PostingStudio scorecard={scorecard} health={health} />
           </div>
         )}
 
         {displayedStep === 'screen' && scorecard && isLocked && (
-          <div key="screen" className="pl-stage-enter">
+          <div key="screen" className="pl-stage-enter mx-auto w-full max-w-5xl">
             <ScreenBatchView scorecard={scorecard} health={health} />
           </div>
         )}

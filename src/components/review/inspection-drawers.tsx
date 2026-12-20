@@ -225,37 +225,43 @@ export function InspectionDrawers({
       className="flex flex-col gap-3"
     >
       {/* Inline Drawer Toggle Strip */}
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-[0_1px_2px_rgba(22,24,26,0.04)]">
-        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-border/80 bg-card px-4 py-3 shadow-card">
+        <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
           Inspect
         </span>
-        {DRAWER_TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isOpen = activeDrawer === tab.id;
-          return (
-            <Button
-              key={tab.id}
-              size="xs"
-              variant={isOpen ? 'default' : 'outline'}
-              data-testid={`drawer-tab-${tab.id}`}
-              aria-expanded={isOpen}
-              onClick={() => onSelectDrawer(isOpen ? null : tab.id)}
-            >
-              <Icon className="size-3.5" />
-              <span>{tab.label}</span>
-              {tab.id === 'calibrate' && weightsOverride !== null && (
-                <span className="ml-0.5 size-1.5 rounded-full bg-current opacity-85" />
-              )}
-            </Button>
-          );
-        })}
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/80 bg-surface-subtle p-1 sm:rounded-full">
+          {DRAWER_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isOpen = activeDrawer === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                data-testid={`drawer-tab-${tab.id}`}
+                aria-expanded={isOpen}
+                onClick={() => onSelectDrawer(isOpen ? null : tab.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                  isOpen
+                    ? 'bg-card font-semibold text-primary shadow-pill-active'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Icon className="size-3.5" />
+                <span>{tab.label}</span>
+                {tab.id === 'calibrate' && weightsOverride !== null && (
+                  <span className="ml-0.5 size-1.5 rounded-full bg-primary opacity-85" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Single Collapsible Drawer Panel (closed by default) */}
       {activeDrawer === 'rubric' && (
         <div
           data-testid="drawer-panel-rubric"
-          className="pl-stage-enter min-w-0 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter min-w-0 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div>
@@ -382,7 +388,7 @@ export function InspectionDrawers({
       {activeDrawer === 'proof' && (
         <div
           data-testid="drawer-panel-proof"
-          className="pl-stage-enter grid gap-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)] lg:grid-cols-2"
+          className="pl-stage-enter grid gap-4 rounded-2xl border border-border/80 bg-card p-5 shadow-card lg:grid-cols-2"
         >
           <div className="space-y-3 min-w-0">
             <div>
@@ -405,7 +411,7 @@ export function InspectionDrawers({
               record.linkVerdicts.map((lv) => (
                 <div
                   key={lv.url}
-                  className="min-w-0 rounded-lg border border-border bg-surface-subtle p-3 text-xs"
+                  className="min-w-0 rounded-xl bg-surface-subtle p-4 text-xs"
                 >
                   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                     <a
@@ -529,7 +535,7 @@ export function InspectionDrawers({
       {activeDrawer === 'source' && (
         <div
           data-testid="drawer-panel-source"
-          className="pl-stage-enter rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter rounded-2xl border border-border/80 bg-card p-5 shadow-card"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div>
@@ -576,7 +582,7 @@ export function InspectionDrawers({
               Evaluation results remain intact.
             </p>
           ) : (
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-md border border-border bg-surface-subtle p-4 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-surface-subtle p-4 font-mono text-xs leading-relaxed text-foreground">
               {highlightSegments.map((seg, idx) =>
                 seg.criterionIds.length > 0 ? (
                   <mark
@@ -598,7 +604,7 @@ export function InspectionDrawers({
       {activeDrawer === 'calibrate' && (
         <div
           data-testid="drawer-panel-calibrate"
-          className="pl-stage-enter flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+          className="pl-stage-enter flex min-w-0 flex-col gap-5 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -625,7 +631,7 @@ export function InspectionDrawers({
 
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Manual Sliders */}
-            <div className="space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5">
+            <div className="space-y-3 rounded-xl bg-surface-subtle p-4">
               <div className="flex items-center justify-between">
                 <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                   Manual Weight Sliders
@@ -692,7 +698,7 @@ export function InspectionDrawers({
                             Number.parseInt(e.target.value, 10),
                           )
                         }
-                        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-border accent-[#134E4A] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-border accent-primary disabled:cursor-not-allowed disabled:opacity-50"
                       />
                     </div>
                   );
@@ -701,7 +707,7 @@ export function InspectionDrawers({
             </div>
 
             {/* Pairwise Calibration (3 picks) */}
-            <div className="space-y-3 rounded-lg border border-border bg-surface-subtle p-3.5">
+            <div className="space-y-3 rounded-xl bg-surface-subtle p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                   Pairwise Calibration (0.5×–1.8×)
@@ -730,7 +736,7 @@ export function InspectionDrawers({
                       <div
                         key={pair.pairId}
                         data-testid={`calibration-pair-${idx + 1}`}
-                        className="rounded-md border border-border bg-card p-3"
+                        className="rounded-xl bg-card p-3.5 shadow-control"
                       >
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
                           <span className="font-semibold uppercase tracking-[0.05em]">

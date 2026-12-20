@@ -49,7 +49,7 @@ export function PoolDiagnosticsPanel({
   return (
     <div
       data-testid="pool-diagnostics-panel"
-      className="pl-stage-enter min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="pl-stage-enter min-w-0 space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
     >
       {/* Header Stats */}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -73,7 +73,7 @@ export function PoolDiagnosticsPanel({
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center divide-x divide-border rounded-md border border-border bg-surface-subtle font-mono tabular-nums">
+        <div className="flex shrink-0 flex-wrap items-center divide-x divide-border/80 rounded-xl bg-surface-subtle font-mono tabular-nums">
           <div className="px-3 py-1.5 text-center">
             <div className="text-xs uppercase tracking-[0.05em] text-muted-foreground">
               Scored (N)
@@ -111,7 +111,7 @@ export function PoolDiagnosticsPanel({
       {diagnostics.topLeak ? (
         <div
           data-testid="diag-top-leak"
-          className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-md border border-conflict-border bg-conflict/65 px-3.5 py-2.5 text-xs text-conflict-ink"
+          className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-conflict/70 px-4 py-2.5 text-xs text-conflict-ink"
         >
           <div className="flex min-w-0 items-center gap-2">
             <AlertTriangle className="size-4 shrink-0 text-conflict-solid" />
@@ -133,14 +133,14 @@ export function PoolDiagnosticsPanel({
           </div>
         </div>
       ) : (
-        <div className="rounded-md border border-evidence-border bg-evidence/60 px-3.5 py-2.5 text-xs text-evidence-ink">
+        <div className="rounded-xl bg-evidence/65 px-4 py-2.5 text-xs text-evidence-ink">
           No active funnel leak detected across scored candidates.
         </div>
       )}
 
       {/* Tier Mix + Exclusions */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
+        <div className="min-w-0 space-y-2.5 rounded-xl bg-surface-subtle p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
               Tier Mix
@@ -178,12 +178,12 @@ export function PoolDiagnosticsPanel({
         </div>
 
         {/* Mismatch Rates */}
-        <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
+        <div className="min-w-0 space-y-2.5 rounded-xl bg-surface-subtle p-4">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Targeting Mismatches
           </div>
           <div className="space-y-2.5 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card px-3 py-2.5 shadow-control">
               <div className="min-w-0">
                 <div className="font-medium text-foreground">
                   Role family mismatch
@@ -198,7 +198,7 @@ export function PoolDiagnosticsPanel({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card px-3 py-2.5 shadow-control">
               <div className="min-w-0">
                 <div className="font-medium text-foreground">
                   Seniority band mismatch
@@ -221,7 +221,7 @@ export function PoolDiagnosticsPanel({
 
       {/* Dealbreaker Gate Rates & Must Criterion Gaps */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
+        <div className="min-w-0 space-y-2.5 rounded-xl bg-surface-subtle p-4">
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             <ShieldAlert className="size-3.5 text-gate-solid" />
             <span>Dealbreaker Gate Rates</span>
@@ -235,7 +235,7 @@ export function PoolDiagnosticsPanel({
               {diagnostics.dealbreakerRates.map((db) => (
                 <div
                   key={db.criterionId}
-                  className="min-w-0 rounded-md border border-border bg-card px-3 py-2 text-xs"
+                  className="min-w-0 rounded-lg bg-card px-3 py-2.5 text-xs shadow-control"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 break-words font-medium text-foreground">
@@ -264,7 +264,7 @@ export function PoolDiagnosticsPanel({
           )}
         </div>
 
-        <div className="min-w-0 space-y-2.5 rounded-lg border border-border bg-surface-subtle p-3.5">
+        <div className="min-w-0 space-y-2.5 rounded-xl bg-surface-subtle p-4">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Must Criterion Gaps (s&prime; &le; 1)
           </div>
@@ -277,7 +277,7 @@ export function PoolDiagnosticsPanel({
               {diagnostics.mustGaps.map((m) => (
                 <div
                   key={m.criterionId}
-                  className="min-w-0 space-y-1 rounded-md border border-border bg-card px-3 py-2 text-xs"
+                  className="min-w-0 space-y-1 rounded-lg bg-card px-3 py-2.5 text-xs shadow-control"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 break-words font-medium text-foreground">

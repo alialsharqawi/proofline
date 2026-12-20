@@ -31,7 +31,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
   return (
     <div
       data-testid="global-panel-eval"
-      className="pl-stage-enter min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 shadow-[0_1px_2px_rgba(22,24,26,0.04)]"
+      className="pl-stage-enter min-w-0 space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-card"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -60,7 +60,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
 
       {/* Stability KPI Strip */}
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Spearman <span className="normal-case">ρ</span>
           </div>
@@ -71,7 +71,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             {snapshot.stability.spearmanRho.toFixed(3)}
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Top-5 Overlap
           </div>
@@ -82,7 +82,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             {Math.round(snapshot.stability.top5Overlap * 100)}%
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Exact s&prime; Agree
           </div>
@@ -90,7 +90,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             {Math.round(snapshot.stability.exactScoreAgreement * 100)}%
           </div>
         </div>
-        <div className="rounded-md border border-border bg-surface-subtle p-3">
+        <div className="rounded-xl bg-surface-subtle p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
             Mean |Δs&prime;|
           </div>
@@ -98,7 +98,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
             {snapshot.stability.meanAbsScoreDelta.toFixed(2)}
           </div>
         </div>
-        <div className="rounded-md border border-border border-t-2 border-t-primary bg-accent/40 p-3">
+        <div className="rounded-xl border-t-[3px] border-t-primary bg-accent/55 p-3.5">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-primary">
             Noise Floor <span className="normal-case">ν</span>
           </div>
@@ -123,7 +123,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div className="overflow-x-auto rounded-xl border border-border/80">
           <table className="w-full min-w-[540px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
               <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">
@@ -177,7 +177,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
         <h4 className="text-xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">
           Per-Criterion Run A vs. Run B Agreement
         </h4>
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div className="overflow-x-auto rounded-xl border border-border/80">
           <table className="w-full min-w-[480px] border-collapse text-left text-xs">
             <thead className="bg-surface-subtle">
               <tr className="border-b border-border text-xs uppercase tracking-[0.05em] text-muted-foreground">
@@ -238,7 +238,7 @@ export function EvalPanel({ snapshot }: EvalPanelProps) {
         </div>
       </div>
 
-      <p className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+      <p className="rounded-xl bg-surface-subtle px-4 py-2.5 text-xs leading-relaxed text-muted-foreground">
         <strong>Method note:</strong> {snapshot.caption} Recorded offline via{' '}
         <span className="font-mono text-foreground">scripts/run-eval.ts</span>{' '}
         with deterministic substitutions in{' '}
